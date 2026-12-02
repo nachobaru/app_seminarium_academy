@@ -207,3 +207,22 @@ a.ch[aria-current=true] .gen { color: #f3dede; }
 .tabla table.usos th { white-space: normal; width: 40%; color: var(--tinta); font-size: .82rem; }
 .tabla table.usos td i { display: block; }
 .tabla table.usos td span { display: block; font: .85rem/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--suave); }
+/* Traducción guiada */
+.nivel-frase { text-align: center; font-size: .78rem; color: var(--suave); margin: 0 0 4px; letter-spacing: .04em; }
+.frase { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 6px 4px; margin: 6px 0 2px; }
+.pal { font: 600 1.45rem/1.15 var(--serif); color: var(--granate); background: none; border: 1px solid transparent; border-bottom: 2px dotted var(--borde);
+  border-radius: 8px; padding: 4px 6px 2px; cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; min-height: 44px; }
+.pal[aria-pressed=true] { background: var(--granate); color: #fff; border-color: var(--granate); }
+.pal.hecha { background: var(--oro-claro); color: var(--oro-tinta); border-bottom-color: var(--oro); }
+.pal.actual { border: 2px solid var(--oro); background: var(--oro-claro); }
+.pal small { font: 700 .62rem/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--suave); margin-top: 2px; }
+.punt { font: 600 1.45rem/1.15 var(--serif); color: var(--granate); margin: 4px 4px 0 -4px; }
+.trad-final { text-align: center; margin: 8px 0 0; font-weight: 600; }
+.paso-trad { margin: 4px 0; }
+.paso-trad .pregunta { margin: 2px 0 8px; }
+.paso-trad .lat { font-family: var(--serif); font-size: 1.15rem; color: var(--granate); }
+.fila.columna { flex-direction: column; }
+.fila.columna .ch { text-align: left; width: 100%; }
+.paso-trad textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--borde);
+  background: var(--tarjeta); color: var(--tinta); margin: 0 0 8px; resize: vertical; }
+#hechos .caja p { font-size: .92rem; }

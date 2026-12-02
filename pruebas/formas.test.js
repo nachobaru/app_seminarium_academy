@@ -113,5 +113,22 @@ prueba("ninguna forma vacía ni con huecos", () => {
   for (const e of [...N.FORMAS_NOMINALES.flat(), ...V.FORMAS_VERBALES.flat()]) assert(e.w && !/\s{2}|^\s|\s$|undefined/.test(e.w), JSON.stringify(e));
 });
 
+prueba("traducción guiada: las frases están bien formadas", () => {
+  const { FRASES, analizarFrase } = require("../latin/frases.js");
+  const NIVEL = { CD: 1, CI: 1, CN: 1, AT: 1, CC: 1, VOC: 1, AG: 2, AA: 3, INF: 3, V: 1, S: 1 };
+  const ids = new Set();
+  for (const F of FRASES) {
+    assert(!ids.has(F.id), "id repetido " + F.id); ids.add(F.id);
+    const { grupos } = analizarFrase(F);
+    for (const g of grupos) { assert(g.f in NIVEL, `${F.id}: función desconocida ${g.f}`); assert(NIVEL[g.f] <= F.n, `${F.id}: ${g.f} no se ofrece en el nivel ${F.n}`); }
+    assert.strictEqual(grupos.filter((g) => g.f === "V").length, 1, F.id + ": debe tener un solo verbo");
+    assert(grupos.filter((g) => g.f === "S").length <= 1, F.id + ": más de un sujeto");
+    assert.strictEqual(new Set(F.v).size, 4, F.id + ": hacen falta 4 traducciones del verbo distintas");
+    assert.strictEqual(new Set([F.es, ...F.malas]).size, 3, F.id + ": hacen falta 3 traducciones distintas");
+    assert(/\dª persona del (singular|plural)/.test(F.va), F.id + ": análisis del verbo sin persona");
+  }
+  assert(FRASES.length >= 30);
+});
+
 console.log(fallos ? `\n${fallos} prueba(s) fallida(s)` : "\nTodo correcto");
 process.exit(fallos ? 1 : 0);
