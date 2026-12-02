@@ -11,6 +11,7 @@ const ASIGNATURAS = [
       { nombre: "Adverbios", inicial: "A", desc: "Cómo se forman, sus grados y los más frecuentes.", url: "teoria-adverbios.html" },
       { nombre: "Preposiciones", inicial: "Pr", desc: "Con acusativo, con ablativo y con los dos.", url: "teoria-preposiciones.html" },
       { nombre: "Conjunciones", inicial: "C", desc: "Coordinantes y subordinantes, con el modo que piden.", url: "teoria-conjunciones.html" },
+      { nombre: "Sintaxis", inicial: "S", desc: "Usos de los casos, infinitivo, participio, ablativo absoluto y cómo traducir.", url: "teoria-sintaxis.html" },
     ],
     tablas: [
       { nombre: "Declinaciones", inicial: "D", desc: "Las cinco declinaciones y los adjetivos, con sus modelos.", url: "declinaciones.html" },
