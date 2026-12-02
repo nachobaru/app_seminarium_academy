@@ -298,3 +298,4 @@ a.ch[aria-current=true] .gen { color: #f3dede; }
 .favoritos a { color: var(--tinta); }
 #favoritos { margin-bottom: 14px; }
 @media print { .indice-movil, .indice-lateral, .progreso-lectura, .arriba, .fav { display: none !important; } }
+.teoria .todos { display: flex; justify-content: flex-end; margin: 4px 0 2px; }
