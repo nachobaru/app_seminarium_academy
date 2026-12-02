@@ -1,11 +1,11 @@
 // Guarda la Academia en el móvil para que abra sin conexión. Solo afecta a /app_seminarium_academy/.
 // Al cambiar o añadir un fichero, añádelo aquí y sube VERSION.
-const VERSION = "ac-1";
+const VERSION = "ac-2";
 const FICHEROS = ["./", "index.html", "asignaturas.js", "icono-32.png", "icono-180.png", "icono-192.png",
   "comun/estilo.css", "comun/tema.js", "comun/progreso.js", "comun/practica.js", "comun/registro-sw.js",
   "fuentes/eb-garamond-400.woff2", "fuentes/eb-garamond-600.woff2", "fuentes/eb-garamond-400-italic.woff2",
-  "latin/", "latin/index.html", "latin/sustantivos.html", "latin/verbos.html", "latin/tablas.html",
-  "latin/nominal.js", "latin/verbal.js", "latin/sustantivos.js", "latin/verbos.js", "latin/tablas.js"];
+  "latin/", "latin/index.html", "latin/sustantivos.html", "latin/verbos.html", "latin/teoria-sustantivos.html", "latin/teoria-verbos.html", "latin/declinaciones.html", "latin/conjugaciones.html",
+  "latin/nominal.js", "latin/verbal.js", "latin/sustantivos.js", "latin/verbos.js", "latin/declinaciones.js", "latin/conjugaciones.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FICHEROS)).then(() => self.skipWaiting()));
