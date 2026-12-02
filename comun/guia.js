@@ -1,6 +1,6 @@
 "use strict";
 /* Lectura de las guías de Teoría:
-   - cada apartado (un h2 y lo que le sigue) se puede plegar;
+   - cada apartado (un h2 y lo que le sigue) se puede plegar, y empiezan cerrados;
    - índice fijo: desplegable arriba en el móvil y a un lado en el PC, marcando el apartado en el que estás;
    - barra de progreso de lectura arriba y botón «volver arriba»;
    - estrella en cada apartado para guardarlo en favoritos (favoritos.js), que salen en la portada de Latín. */
@@ -23,7 +23,7 @@
     usados.add(id);
     const t = h.textContent.trim();
     const d = document.createElement("details");
-    d.className = "apartado"; d.id = id; d.open = true;
+    d.className = "apartado"; d.id = id; d.open = false; // cerrados de primeras
     const s = document.createElement("summary");
     s.innerHTML = `<h2>${h.innerHTML}</h2><button type="button" class="fav" data-fav="${id}" aria-label="Guardar «${esc(t)}» en favoritos">${ESTRELLA}</button>`;
     const cuerpo = document.createElement("div");
@@ -44,6 +44,16 @@
   lateral.className = "indice-lateral";
   lateral.innerHTML = `<div class="lab">Índice</div><nav aria-label="Índice de la guía">${lista()}</nav>`;
   art.before(movil);
+  // Botón bien visible para abrir o plegar todos los apartados a la vez
+  const todos = document.createElement("p");
+  todos.className = "todos";
+  todos.innerHTML = '<button type="button" class="ch mini" data-todo="abrir">Abrir todos</button>';
+  apartados[0].d.before(todos);
+  function pintarTodos() {
+    const abrir = apartados.some((a) => !a.d.open), b = todos.firstChild;
+    b.dataset.todo = abrir ? "abrir" : "cerrar";
+    b.textContent = abrir ? "Abrir todos" : "Plegar todos";
+  }
   document.body.appendChild(lateral);
 
   /* ---------- progreso de lectura y volver arriba ---------- */
@@ -97,9 +107,10 @@
     if (todo) { for (const a of apartados) a.d.open = todo.dataset.todo === "abrir"; movil.open = false; alMoverse(); return; }
     if (ev.target.closest(".arriba")) window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
-  for (const a of apartados) a.d.addEventListener("toggle", alMoverse);
+  for (const a of apartados) a.d.addEventListener("toggle", () => { alMoverse(); pintarTodos(); });
 
   pintarFavs();
+  pintarTodos();
   // Si se llega con #apartado (desde favoritos), abrirlo y llevarlo arriba
   const destino = apartados.find((a) => "#" + a.id === decodeURIComponent(location.hash));
   if (destino) { destino.d.open = true; requestAnimationFrame(() => destino.d.scrollIntoView()); }
