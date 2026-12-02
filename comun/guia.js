@@ -1,6 +1,6 @@
 "use strict";
 /* Lectura de las guías de Teoría:
-   - cada apartado (un h2 y lo que le sigue) se puede plegar;
+   - cada apartado (un h2 y lo que le sigue) se puede plegar, y empiezan cerrados;
    - índice fijo: desplegable arriba en el móvil y a un lado en el PC, marcando el apartado en el que estás;
    - barra de progreso de lectura arriba y botón «volver arriba»;
    - estrella en cada apartado para guardarlo en favoritos (favoritos.js), que salen en la portada de Latín. */
@@ -23,7 +23,7 @@
     usados.add(id);
     const t = h.textContent.trim();
     const d = document.createElement("details");
-    d.className = "apartado"; d.id = id; d.open = true;
+    d.className = "apartado"; d.id = id; d.open = false; // cerrados de primeras
     const s = document.createElement("summary");
     s.innerHTML = `<h2>${h.innerHTML}</h2><button type="button" class="fav" data-fav="${id}" aria-label="Guardar «${esc(t)}» en favoritos">${ESTRELLA}</button>`;
     const cuerpo = document.createElement("div");
