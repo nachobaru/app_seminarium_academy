@@ -17,6 +17,7 @@ const ASIGNATURAS = [
 
 /* Pinta tarjetas con el avance guardado en este móvil */
 function pintarTarjetas(caja, lista, base) {
+  if (!caja || !Array.isArray(lista)) return;
   caja.innerHTML = lista.map((x) => {
     const ids = x.practica ? x.practica.map((e) => e.id) : x.id && x.id.includes("-") ? [x.id] : [];
     let n = 0, ok = 0, fallos = 0;

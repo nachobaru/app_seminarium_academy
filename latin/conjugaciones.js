@@ -37,7 +37,7 @@
     const personales = (m, v) => TIEMPOS[m].map((t) => { const L = de(m, t, v); return L.length ? tabla(t, L.map((e) => fila(PERS[e.p], fmt(e))).join("")) : ""; }).join("");
     const dep = V.tipo === "dep", pas = dep ? "Deponente" : "Pasiva";
     let h = `<p class="enunciado-teoria"><b>${esc(V.en.join(", "))}</b> · «${esc(V.m)}»</p><p class="nota-decl">${dep ? DEP : NOTAS[pal]}</p>`;
-    const bloque = (titulo, partes) => { const c = partes.filter(([, x]) => x).map(([s, x]) => `<h3 class="subtitulo">${s}</h3><div class="tablas">${x}</div>`).join(""); return c ? `<h2>${titulo}</h2>${c}` : ""; };
+    const bloque = (titulo, partes) => { const c = partes.filter(([, x]) => x).map(([s, x, ancha]) => `<h3 class="subtitulo">${s}</h3><div class="tablas${ancha ? " anchas" : ""}">${x}</div>`).join(""); return c ? `<h2>${titulo}</h2>${c}` : ""; };
     if (!dep) {
       const imp = de("Imperativo", "Presente", "Activa");
       h += bloque("Voz activa", [["Indicativo", personales("Indicativo", "Activa")], ["Subjuntivo", personales("Subjuntivo", "Activa")],
@@ -47,14 +47,14 @@
     if (F.some((e) => e.alt && e.p >= 0)) h += `<p class="nota-decl">En el perfectum ${dep ? "" : "pasivo "}el participio concuerda con el sujeto: ${esc(de("Indicativo", "Perfecto", pas)[0].w)}, ${esc(de("Indicativo", "Perfecto", pas)[0].alt[0].join(" "))}…</p>`;
     const nom = (m) => F.filter((e) => e.m === m);
     const alt = (e) => fmt(e) + (e.alt ? `<span class="gen">, -a, -um</span>` : "");
-    const voz = (e) => (e.v && !dep ? " " + e.v.toLowerCase() : "");
+    const voz = (e) => (e.v && !dep ? (e.v === "Activa" ? " activo" : " pasivo") : "");
     h += bloque("Formas nominales", [["Infinitivo, participio y otras", [
-      nom("Infinitivo").length ? tabla("Infinitivo", nom("Infinitivo").map((e) => fila(e.t + voz(e), alt(e))).join("")) : "",
+      nom("Infinitivo").length ? tabla("Infinitivo", ["Presente", "Perfecto", "Futuro"].flatMap((t) => nom("Infinitivo").filter((e) => e.t === t)).map((e) => fila(e.t + voz(e), alt(e))).join("")) : "",
       nom("Participio").length ? tabla("Participio", nom("Participio").map((e) => fila(e.t, alt(e))).join("")) : "",
       nom("Gerundio").length ? tabla("Gerundio", nom("Gerundio").map((e) => fila(e.t, alt(e))).join("")) : "",
       nom("Gerundivo").length ? tabla("Gerundivo", nom("Gerundivo").map((e) => fila("", alt(e))).join("")) : "",
       nom("Supino").length ? tabla("Supino", nom("Supino").map((e) => fila(e.t, alt(e))).join("")) : "",
-    ].join("")]]);
+    ].join(""), true]]);
     return h;
   }
 
