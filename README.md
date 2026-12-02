@@ -29,7 +29,7 @@ latin/
   verbal.js           verbos y generador de formas
   sustantivos.js      configuración del ejercicio (textos, pistas, corrección)
   verbos.js           ídem para los verbos
-  teoria-*.html       guías para principiantes
+  teoria-*.html       guías: sustantivos, verbos, pronombres, grados y numerales, adverbios, preposiciones, conjunciones
   declinaciones.js    tablas de declinaciones (modelos)
   conjugaciones.js    tablas de conjugaciones (modelos)
 pruebas/              comprobación de las formas (node pruebas/formas.test.js)

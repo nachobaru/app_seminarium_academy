@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b1e2b">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
+  try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<meta name="description" content="Guía de las preposiciones latinas: con acusativo, con ablativo y con ambos.">
+<title>Preposiciones · Latín</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun/estilo.css?v=5">
+</head>
+<body>
+<header class="top"><a class="volver-a" href="./"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Latín</b></span></a><div class="top-in">
+  <img class="logo" src="../icono-192.png" alt="" width="44" height="44">
+  <div class="marca"><h1>Preposiciones</h1><p>Latín · Teoría</p></div>
+  <div class="acciones-top">
+  <button type="button" class="btn-top" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  </div>
+</div></header>
+<main>
+<article class="teoria panel">
+<p>Las preposiciones latinas solo rigen <b>acusativo</b> o <b>ablativo</b>. La regla general ayuda mucho: el <b>acusativo</b> expresa movimiento <i>hacia</i>; el <b>ablativo</b>, situación o procedencia <i>desde</i>.</p>
+<h2>1. Con acusativo</h2>
+<div class="tablas"><div class="tabla ancha"><table class="vocab"><caption>Rigen acusativo</caption><tr><td>ad</td><td class="es">hacia, a; junto a</td></tr><tr><td>ante</td><td class="es">delante de; antes de</td></tr><tr><td>apud</td><td class="es">junto a, en casa de</td></tr><tr><td>circum</td><td class="es">alrededor de</td></tr><tr><td>contra</td><td class="es">contra, frente a</td></tr><tr><td>adversus</td><td class="es">contra, frente a</td></tr><tr><td>erga</td><td class="es">hacia (sentimientos: amor erga patriam)</td></tr><tr><td>extra</td><td class="es">fuera de</td></tr><tr><td>intra</td><td class="es">dentro de</td></tr><tr><td>inter</td><td class="es">entre</td></tr><tr><td>infra</td><td class="es">debajo de</td></tr><tr><td>supra</td><td class="es">encima de</td></tr><tr><td>iuxta</td><td class="es">junto a</td></tr><tr><td>ob</td><td class="es">a causa de</td></tr><tr><td>propter</td><td class="es">a causa de; cerca de</td></tr><tr><td>per</td><td class="es">a través de; durante; por medio de</td></tr><tr><td>post</td><td class="es">detrás de; después de</td></tr><tr><td>praeter</td><td class="es">excepto; más allá de</td></tr><tr><td>prope</td><td class="es">cerca de</td></tr><tr><td>secundum</td><td class="es">según; a lo largo de</td></tr><tr><td>trans</td><td class="es">al otro lado de</td></tr><tr><td>ultra</td><td class="es">más allá de</td></tr></table></div></div>
+<h2>2. Con ablativo</h2>
+<div class="tablas"><div class="tabla ancha"><table class="vocab"><caption>Rigen ablativo</caption><tr><td>a, ab, abs</td><td class="es">desde, de; por (agente de la pasiva: a Deo amatur)</td></tr><tr><td>cum</td><td class="es">con</td></tr><tr><td>de</td><td class="es">desde arriba; acerca de</td></tr><tr><td>e, ex</td><td class="es">de, desde dentro, fuera de</td></tr><tr><td>prae</td><td class="es">delante de; a causa de</td></tr><tr><td>pro</td><td class="es">delante de; en favor de; en lugar de</td></tr><tr><td>sine</td><td class="es">sin</td></tr><tr><td>coram</td><td class="es">en presencia de</td></tr><tr><td>tenus</td><td class="es">hasta (va detrás: pectore tenus)</td></tr></table></div></div>
+<p class="nota-decl"><i>a</i> y <i>e</i> van delante de consonante (<i>a Roma</i>, <i>e caelo</i>); <i>ab</i> y <i>ex</i>, delante de vocal (<i>ab urbe</i>, <i>ex aqua</i>), aunque <i>ab</i> y <i>ex</i> también aparecen ante consonante.</p>
+<h2>3. Con acusativo o ablativo</h2>
+<div class="tablas"><div class="tabla ancha"><table class="texto"><caption>Cambian de sentido según el caso</caption><tr><th></th><th>+ acusativo (movimiento)</th><th>+ ablativo (situación)</th></tr><tr><th><b>in</b></th><td>a, hacia, contra: <i>in urbem</i> «a la ciudad»</td><td>en: <i>in urbe</i> «en la ciudad»</td></tr><tr><th><b>sub</b></th><td>hacia abajo, bajo: <i>sub iugum</i></td><td>debajo de: <i>sub arbore</i></td></tr><tr><th><b>super</b></th><td>sobre, por encima: <i>super caput</i></td><td>acerca de: <i>super hac re</i></td></tr><tr><th><b>subter</b></th><td>por debajo de (hacia)</td><td>debajo de</td></tr></table></div></div>
+<h2>4. Casos especiales</h2>
+<ul>
+<li><b>cum pospuesto</b> con pronombres: <i>mecum</i> «conmigo», <i>tecum</i>, <i>secum</i>, <i>nobiscum</i>, <i>vobiscum</i>, <i>quocum</i>, <i>quibuscum</i>.</li>
+<li><b>causa</b> y <b>gratia</b> + genitivo, detrás: <i>amicitiae causa</i> «por amistad». No son preposiciones: son ablativos de sustantivos.</li>
+<li><b>Nombres de ciudad, <i>domus</i> y <i>rus</i></b> van <b>sin preposición</b>: <i>Romam</i> «a Roma», <i>Roma</i> «desde Roma», <i>Romae</i> «en Roma» (locativo); <i>domum</i> «a casa», <i>domo</i> «de casa», <i>domi</i> «en casa»; <i>ruri</i> «en el campo».</li>
+<li>Muchas preposiciones son también <b>prefijos verbales</b>: <i>ad-ire</i> «ir hacia», <i>ex-ire</i> «salir», <i>inter-esse</i> «estar entre», <i>prae-ponere</i> «poner delante».</li>
+</ul></article>
+<p class="pie">Ejercicios basados en los de un compañero del Seminario, adaptados para Seminarium.</p>
+</main>
+<script src="../comun/tema.js?v=5"></script>
+
+<script src="../comun/registro-sw.js?v=5" data-sw="../sw.js"></script>
+</body>
+</html>

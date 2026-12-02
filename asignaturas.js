@@ -3,11 +3,19 @@
    entrada aquí. id de cada ejercicio = la clave con que guarda su progreso (comun/progreso.js). */
 const ASIGNATURAS = [
   { id: "latin", nombre: "Latín", inicial: "L", desc: "Declinaciones y verbos: analizar y escribir formas, con pistas.", url: "latin/",
-    teoria: [
-      { nombre: "Guía: sustantivos y adjetivos", inicial: "N", desc: "Casos, declinaciones y cómo analizar una forma.", url: "teoria-sustantivos.html" },
-      { nombre: "Guía: verbos", inicial: "V", desc: "Tema, marca y desinencia; tiempos, modos y voces.", url: "teoria-verbos.html" },
+    guias: [
+      { nombre: "Sustantivos y adjetivos", inicial: "N", desc: "Casos, declinaciones y cómo analizar una forma.", url: "teoria-sustantivos.html" },
+      { nombre: "Verbos", inicial: "V", desc: "Tema, marca y desinencia; tiempos, modos y voces.", url: "teoria-verbos.html" },
+      { nombre: "Pronombres", inicial: "P", desc: "Personales, demostrativos, relativo e indefinidos.", url: "teoria-pronombres.html" },
+      { nombre: "Grados y numerales", inicial: "G", desc: "Comparativo, superlativo y números.", url: "teoria-grados.html" },
+      { nombre: "Adverbios", inicial: "A", desc: "Cómo se forman, sus grados y los más frecuentes.", url: "teoria-adverbios.html" },
+      { nombre: "Preposiciones", inicial: "Pr", desc: "Con acusativo, con ablativo y con los dos.", url: "teoria-preposiciones.html" },
+      { nombre: "Conjunciones", inicial: "C", desc: "Coordinantes y subordinantes, con el modo que piden.", url: "teoria-conjunciones.html" },
+      { nombre: "Sintaxis", inicial: "S", desc: "Usos de los casos, infinitivo, participio, ablativo absoluto y cómo traducir.", url: "teoria-sintaxis.html" },
+    ],
+    tablas: [
       { nombre: "Declinaciones", inicial: "D", desc: "Las cinco declinaciones y los adjetivos, con sus modelos.", url: "declinaciones.html" },
-      { nombre: "Conjugaciones", inicial: "C", desc: "Las cuatro conjugaciones, la mixta, deponentes e irregulares.", url: "conjugaciones.html" },
+      { nombre: "Conjugaciones", inicial: "Cj", desc: "Las cuatro conjugaciones, la mixta, deponentes e irregulares.", url: "conjugaciones.html" },
     ],
     practica: [
       { id: "latin-sustantivos", nombre: "Sustantivos y adjetivos", inicial: "N", desc: "Caso, número y género de cada forma.", url: "sustantivos.html" },

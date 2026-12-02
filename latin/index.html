@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
 <link rel="apple-touch-icon" href="../icono-180.png">
 <link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../comun/estilo.css?v=3">
+<link rel="stylesheet" href="../comun/estilo.css?v=5">
 </head>
 <body>
 <header class="top"><a class="volver-a" href="../"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Academia</b></span></a><div class="top-in">
@@ -29,21 +29,24 @@
 </div></header>
 <main>
 <h2 class="titulo-seccion" style="margin-top:4px">Teoría</h2>
-<p class="suave" style="margin-top:0">Guías para empezar y tablas de consulta.</p>
-<div class="tarjetas" id="teoria"></div>
+<div class="lab">Guías</div>
+<div class="tarjetas" id="guias"></div>
+<div class="lab" style="margin-top:14px">Tablas</div>
+<div class="tarjetas" id="tablas-lista"></div>
 <h2 class="titulo-seccion">Práctica</h2>
 <p class="suave" style="margin-top:0">Ejercicios con pistas y corrección. Tu progreso se guarda en este móvil.</p>
 <div class="tarjetas" id="practica-lista"></div>
 <p class="pie">Ejercicios basados en los de un compañero del Seminario, adaptados para Seminarium.</p>
 </main>
-<script src="../comun/tema.js?v=3"></script>
-<script src="../comun/progreso.js?v=3"></script>
-<script src="../asignaturas.js?v=3"></script>
+<script src="../comun/tema.js?v=5"></script>
+<script src="../comun/progreso.js?v=5"></script>
+<script src="../asignaturas.js?v=5"></script>
 <script>
   const latin = ASIGNATURAS.find((a) => a.id === "latin");
-  pintarTarjetas(document.getElementById("teoria"), latin.teoria, "");
+  pintarTarjetas(document.getElementById("guias"), latin.guias, "");
+  pintarTarjetas(document.getElementById("tablas-lista"), latin.tablas, "");
   pintarTarjetas(document.getElementById("practica-lista"), latin.practica, "");
 </script>
-<script src="../comun/registro-sw.js?v=3" data-sw="../sw.js"></script>
+<script src="../comun/registro-sw.js?v=5" data-sw="../sw.js"></script>
 </body>
 </html>

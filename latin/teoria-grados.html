@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b1e2b">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
+  try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<meta name="description" content="Comparativo y superlativo del adjetivo, y numerales latinos.">
+<title>Grados y numerales · Latín</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun/estilo.css?v=5">
+</head>
+<body>
+<header class="top"><a class="volver-a" href="./"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Latín</b></span></a><div class="top-in">
+  <img class="logo" src="../icono-192.png" alt="" width="44" height="44">
+  <div class="marca"><h1>Grados y numerales</h1><p>Latín · Teoría</p></div>
+  <div class="acciones-top">
+  <button type="button" class="btn-top" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  </div>
+</div></header>
+<main>
+<article class="teoria panel">
+<h2>1. Comparativo</h2>
+<p>Se forma con el tema del adjetivo + <span class="ds">-ior</span> (masculino y femenino) o <span class="ds">-ius</span> (neutro), y se declina por la 3ª declinación <b>de tema en consonante</b> (ablativo -e, genitivo plural -um, neutro plural -a).</p>
+<div class="tablas"><div class="tabla ancha"><table><caption>altior, altius · «más alto»</caption><tr><th></th><th>masc. y fem.</th><th>neutro</th></tr><tr><th>Nom.</th><td>alt<span class="ds">ior</span></td><td>alt<span class="ds">ius</span></td></tr><tr><th>Ac.</th><td>alti<span class="ds">orem</span></td><td>alt<span class="ds">ius</span></td></tr><tr><th>Gen.</th><td>alti<span class="ds">oris</span></td><td>alti<span class="ds">oris</span></td></tr><tr><th>Dat.</th><td>alti<span class="ds">ori</span></td><td>alti<span class="ds">ori</span></td></tr><tr><th>Abl.</th><td>alti<span class="ds">ore</span></td><td>alti<span class="ds">ore</span></td></tr><tr><th>Nom. pl.</th><td>alti<span class="ds">ores</span></td><td>alti<span class="ds">ora</span></td></tr><tr><th>Gen. pl.</th><td>alti<span class="ds">orum</span></td><td>alti<span class="ds">orum</span></td></tr><tr><th>Dat./Abl. pl.</th><td>alti<span class="ds">oribus</span></td><td>alti<span class="ds">oribus</span></td></tr></table></div></div>
+<p>El segundo término de la comparación va con <b>quam</b> en el mismo caso, o en <b>ablativo</b> sin <i>quam</i>: <i>Petrus altior est <b>quam Paulus</b></i> = <i>Petrus altior est <b>Paulo</b></i> «Pedro es más alto que Pablo».</p>
+<h2>2. Superlativo</h2>
+<p>Tema + <span class="ds">-issimus, -a, -um</span> (como <i>bonus</i>): <i>altissimus</i> «altísimo, el más alto». Dos grupos especiales:</p>
+<ul><li>Los acabados en <b>-er</b>: + <span class="ds">-rimus</span> sobre el nominativo: <i>pulcher → pulcherrimus</i>, <i>acer → acerrimus</i>, <i>liber → liberrimus</i>.</li>
+<li>Seis en <b>-ilis</b>: + <span class="ds">-limus</span>: <i>facilis → facillimus</i>; igual <i>difficilis, similis, dissimilis, gracilis, humilis</i>.</li></ul>
+<p>Se traduce «muy…» o «el más…»; en el segundo caso suele llevar un genitivo: <i>altissimus <b>omnium</b></i> «el más alto de todos».</p>
+<div class="tablas"><div class="tabla ancha"><table><caption>Irregulares</caption><tr><th>positivo</th><th>comparativo</th><th>superlativo</th></tr><tr><th>bonus «bueno»</th><td>melior</td><td>optimus</td></tr><tr><th>malus «malo»</th><td>peior</td><td>pessimus</td></tr><tr><th>magnus «grande»</th><td>maior</td><td>maximus</td></tr><tr><th>parvus «pequeño»</th><td>minor</td><td>minimus</td></tr><tr><th>multus «mucho»</th><td>plus (neutro)</td><td>plurimus</td></tr></table></div></div>
+<h2>3. Numerales</h2>
+<div class="tablas anchas"><div class="tabla ancha"><table><caption>Cardinales y ordinales</caption><tr><th></th><th>cardinal</th><th>ordinal</th></tr><tr><th>I</th><td>unus</td><td>primus</td></tr><tr><th>II</th><td>duo</td><td>secundus</td></tr><tr><th>III</th><td>tres</td><td>tertius</td></tr><tr><th>IV</th><td>quattuor</td><td>quartus</td></tr><tr><th>V</th><td>quinque</td><td>quintus</td></tr><tr><th>VI</th><td>sex</td><td>sextus</td></tr><tr><th>VII</th><td>septem</td><td>septimus</td></tr><tr><th>VIII</th><td>octo</td><td>octavus</td></tr><tr><th>IX</th><td>novem</td><td>nonus</td></tr><tr><th>X</th><td>decem</td><td>decimus</td></tr><tr><th>XI</th><td>undecim</td><td>undecimus</td></tr><tr><th>XII</th><td>duodecim</td><td>duodecimus</td></tr><tr><th>XX</th><td>viginti</td><td>vicesimus</td></tr><tr><th>C</th><td>centum</td><td>centesimus</td></tr><tr><th>M</th><td>mille</td><td>millesimus</td></tr></table></div><div class="tabla ancha"><table><caption>unus «uno»</caption><tr><th></th><th>masc.</th><th>fem.</th><th>neutro</th></tr><tr><th>Nom.</th><td>unus</td><td>una</td><td>unum</td></tr><tr><th>Ac.</th><td>unum</td><td>unam</td><td>unum</td></tr><tr><th>Gen.</th><td>unius</td><td>unius</td><td>unius</td></tr><tr><th>Dat.</th><td>uni</td><td>uni</td><td>uni</td></tr><tr><th>Abl.</th><td>uno</td><td>una</td><td>uno</td></tr></table></div><div class="tabla ancha"><table><caption>duo «dos»</caption><tr><th></th><th>masc.</th><th>fem.</th><th>neutro</th></tr><tr><th>Nom.</th><td>duo</td><td>duae</td><td>duo</td></tr><tr><th>Ac.</th><td>duos, duo</td><td>duas</td><td>duo</td></tr><tr><th>Gen.</th><td>duorum</td><td>duarum</td><td>duorum</td></tr><tr><th>Dat.</th><td>duobus</td><td>duabus</td><td>duobus</td></tr><tr><th>Abl.</th><td>duobus</td><td>duabus</td><td>duobus</td></tr></table></div><div class="tabla ancha"><table><caption>tres «tres»</caption><tr><th></th><th>masc. y fem.</th><th>neutro</th></tr><tr><th>Nom.</th><td>tres</td><td>tria</td></tr><tr><th>Ac.</th><td>tres</td><td>tria</td></tr><tr><th>Gen.</th><td>trium</td><td>trium</td></tr><tr><th>Dat.</th><td>tribus</td><td>tribus</td></tr><tr><th>Abl.</th><td>tribus</td><td>tribus</td></tr></table></div></div>
+<p>De los cardinales solo se declinan <i>unus, duo, tres</i>, las centenas desde 200 (<i>ducenti, -ae, -a</i>) y <i>milia</i> «miles» (sustantivo neutro plural: <i>tria milia militum</i> «tres mil soldados»). Los demás son invariables. Los ordinales se declinan como <i>bonus</i>.</p>
+<p class="nota-decl">Números romanos: I 1, V 5, X 10, L 50, C 100, D 500, M 1000. Un signo menor delante de uno mayor se resta: IV 4, IX 9, XL 40, XC 90, CD 400, CM 900.</p></article>
+<p class="pie">Ejercicios basados en los de un compañero del Seminario, adaptados para Seminarium.</p>
+</main>
+<script src="../comun/tema.js?v=5"></script>
+
+<script src="../comun/registro-sw.js?v=5" data-sw="../sw.js"></script>
+</body>
+</html>

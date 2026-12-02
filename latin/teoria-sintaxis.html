@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b1e2b">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
+  try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<meta name="description" content="Sintaxis latina: usos de los casos, infinitivo, participio, ablativo absoluto y más.">
+<title>Sintaxis · Latín</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun/estilo.css?v=5">
+</head>
+<body>
+<header class="top"><a class="volver-a" href="./"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Latín</b></span></a><div class="top-in">
+  <img class="logo" src="../icono-192.png" alt="" width="44" height="44">
+  <div class="marca"><h1>Sintaxis</h1><p>Latín · Teoría</p></div>
+  <div class="acciones-top">
+  <button type="button" class="btn-top" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  </div>
+</div></header>
+<main>
+<article class="teoria panel">
+<p>La sintaxis explica cómo se combinan las palabras en la oración. En latín el orden es libre: lo que dice la función de cada palabra es su <b>caso</b> (y en los verbos, el modo y la forma). Esta guía reúne los usos que más salen al traducir.</p>
+<h2>1. Usos de los casos</h2>
+<div class="tablas"><div class="tabla ancha"><table class="usos"><caption>Nominativo</caption><tr><th>Sujeto</th><td><i>Puer currit.</i><span>El niño corre.</span></td></tr><tr><th>Atributo (con sum)</th><td><i>Deus bonus est.</i><span>Dios es bueno.</span></td></tr></table></div><div class="tabla ancha"><table class="usos"><caption>Vocativo</caption><tr><th>Llamada</th><td><i>Domine, exaudi orationem meam.</i><span>Señor, escucha mi oración.</span></td></tr></table></div><div class="tabla ancha"><table class="usos"><caption>Acusativo</caption><tr><th>Complemento directo</th><td><i>Puerum video.</i><span>Veo al niño.</span></td></tr><tr><th>Dirección (con ad, in; ciudades sin preposición)</th><td><i>Romam eo; in urbem venit.</i><span>Voy a Roma; vino a la ciudad.</span></td></tr><tr><th>Duración en el tiempo</th><td><i>Tres annos mansit.</i><span>Se quedó (durante) tres años.</span></td></tr><tr><th>Extensión en el espacio</th><td><i>Murus decem pedes altus.</i><span>Un muro de diez pies de alto.</span></td></tr><tr><th>Sujeto de un infinitivo (ver 3)</th><td><i>Dico Petrum venire.</i><span>Digo que Pedro viene.</span></td></tr><tr><th>Doble acusativo (enseñar, pedir…)</th><td><i>Pueros grammaticam doceo.</i><span>Enseño gramática a los niños.</span></td></tr></table></div><div class="tabla ancha"><table class="usos"><caption>Genitivo</caption><tr><th>Complemento del nombre, posesión</th><td><i>Liber Petri.</i><span>El libro de Pedro.</span></td></tr><tr><th>Partitivo (el todo del que se toma una parte)</th><td><i>Pars militum; nemo nostrum.</i><span>Parte de los soldados; ninguno de nosotros.</span></td></tr><tr><th>Objetivo (recibe la acción)</th><td><i>Amor patriae.</i><span>El amor a la patria.</span></td></tr><tr><th>Cualidad</th><td><i>Vir magni ingenii.</i><span>Un hombre de gran talento.</span></td></tr><tr><th>Con adjetivos (deseo, memoria, conocimiento…)</th><td><i>Cupidus gloriae.</i><span>Deseoso de gloria.</span></td></tr><tr><th>Precio o estima</th><td><i>Magni aestimo.</i><span>Lo estimo mucho.</span></td></tr></table></div><div class="tabla ancha"><table class="usos"><caption>Dativo</caption><tr><th>Complemento indirecto</th><td><i>Librum puero do.</i><span>Doy un libro al niño.</span></td></tr><tr><th>Interés (a favor o en contra)</th><td><i>Non scholae sed vitae discimus.</i><span>No aprendemos para la escuela, sino para la vida.</span></td></tr><tr><th>Posesivo (con sum)</th><td><i>Mihi est liber.</i><span>Tengo un libro («a mí me es un libro»).</span></td></tr><tr><th>Finalidad (a menudo con otro dativo)</th><td><i>Auxilio venit; hoc mihi curae est.</i><span>Viene en ayuda; esto me preocupa.</span></td></tr><tr><th>Agente de la perifrástica pasiva</th><td><i>Mihi legendum est.</i><span>Tengo que leer.</span></td></tr><tr><th>Con adjetivos (semejanza, utilidad…)</th><td><i>Similis patri; utilis rei publicae.</i><span>Parecido a su padre; útil al Estado.</span></td></tr></table></div><div class="tabla ancha"><table class="usos"><caption>Ablativo</caption><tr><th>Instrumento o medio</th><td><i>Gladio pugnat.</i><span>Lucha con la espada.</span></td></tr><tr><th>Modo</th><td><i>Magna cura scribit.</i><span>Escribe con gran cuidado.</span></td></tr><tr><th>Causa</th><td><i>Fame periit.</i><span>Murió de hambre.</span></td></tr><tr><th>Tiempo en que (sin preposición)</th><td><i>Prima luce; hora tertia.</i><span>Al amanecer; a la hora tercera.</span></td></tr><tr><th>Lugar donde (con in)</th><td><i>In urbe vivit.</i><span>Vive en la ciudad.</span></td></tr><tr><th>Procedencia (ab, ex, de; ciudades sin preposición)</th><td><i>Ex urbe; Roma venit.</i><span>Desde la ciudad; vino de Roma.</span></td></tr><tr><th>Agente de la pasiva (a, ab + persona)</th><td><i>A Deo amamur.</i><span>Somos amados por Dios.</span></td></tr><tr><th>Compañía (cum)</th><td><i>Cum amicis ambulat.</i><span>Pasea con sus amigos.</span></td></tr><tr><th>Segundo término de la comparación</th><td><i>Altior Paulo est.</i><span>Es más alto que Pablo.</span></td></tr><tr><th>Separación</th><td><i>Libera nos a malo.</i><span>Líbranos del mal.</span></td></tr><tr><th>Cualidad</th><td><i>Vir magno ingenio.</i><span>Un hombre de gran talento.</span></td></tr><tr><th>Ablativo absoluto (ver 4)</th><td><i>Urbe capta…</i><span>Tomada la ciudad…</span></td></tr></table></div><div class="tabla ancha"><table class="usos"><caption>Locativo (solo ciudades, domus y rus)</caption><tr><th>Lugar donde</th><td><i>Romae; domi; ruri.</i><span>En Roma; en casa; en el campo.</span></td></tr></table></div></div>
+<h2>2. Concordancia</h2>
+<ul>
+<li><b>Sujeto y verbo</b>: en persona y número. <i>Pueri currunt</i>.</li>
+<li><b>Adjetivo (y participio) con su sustantivo</b>: en caso, número y género, aunque no se parezcan las terminaciones: <i>nauta bonus</i>, <i>in magno mari</i>.</li>
+<li><b>Relativo con su antecedente</b>: en género y número; el caso, según su función (ver la guía de Pronombres).</li>
+</ul>
+<h2>3. El infinitivo</h2>
+<p>Funciona como un sustantivo: puede ser sujeto (<i>errare humanum est</i> «errar es humano») o complemento directo (<i>volo discere</i> «quiero aprender»).</p>
+<p><b>Acusativo con infinitivo</b>. Tras verbos de decir, pensar, saber, ver, querer… la oración subordinada lleva el <b>sujeto en acusativo</b> y el <b>verbo en infinitivo</b>. Se traduce con «que» + verbo personal.</p>
+<div class="tablas"><div class="tabla ancha"><table class="texto"><caption>El tiempo del infinitivo es relativo al verbo principal</caption><tr><th>infinitivo</th><th>idea</th><th>Dixit Petrum…</th></tr><tr><th>presente</th><td>al mismo tiempo</td><td><i>venire</i>: dijo que Pedro venía</td></tr><tr><th>perfecto</th><td>antes</td><td><i>venisse</i>: dijo que Pedro había venido</td></tr><tr><th>futuro</th><td>después</td><td><i>venturum esse</i>: dijo que Pedro vendría</td></tr></table></div></div>
+<p>Con verbos en pasiva (<i>dicitur, videtur</i>) el sujeto va en nominativo: <i>Petrus dicitur venire</i> «se dice que Pedro viene».</p>
+<h2>4. El participio</h2>
+<p><b>Participio concertado</b>: concierta con un sustantivo de la oración como si fuera un adjetivo. Se traduce por un participio o gerundio español, por una oración de relativo o por «cuando / como / aunque» + verbo: <i>milites hostes <b>fugientes</b> viderunt</i> «los soldados vieron a los enemigos <b>que huían</b>».</p>
+<p><b>Ablativo absoluto</b>: un sustantivo (o pronombre) y un participio, los dos en <b>ablativo</b>, que no conciertan con nada de la oración principal. Expresa las circunstancias (tiempo, causa, concesión…):</p>
+<div class="tablas"><div class="tabla ancha"><table class="texto"><caption>Ablativo absoluto</caption><tr><th></th><th>latín</th><th>traducciones posibles</th></tr><tr><th>participio de perfecto (antes)</th><td><i>Urbe capta</i>, milites redierunt.</td><td>Tomada la ciudad / después de tomar la ciudad / cuando tomaron la ciudad, los soldados volvieron.</td></tr><tr><th>participio de presente (a la vez)</th><td><i>Caesare regnante</i>, …</td><td>Reinando César / mientras reinaba César, …</td></tr><tr><th>sin participio (con sum)</th><td><i>Cicerone consule</i>, …</td><td>Siendo cónsul Cicerón, …</td></tr></table></div></div>
+<p><b>Perifrásticas</b>. Activa: participio de futuro + <i>sum</i> = intención o inminencia: <i>amaturus sum</i> «voy a amar». Pasiva: gerundivo + <i>sum</i> = obligación, con el agente en dativo: <i>Carthago delenda est</i> «Cartago debe ser destruida»; <i>mihi legendum est</i> «tengo que leer».</p>
+<h2>5. Gerundio, gerundivo y supino</h2>
+<ul>
+<li><b>Gerundio</b>: sustantivo verbal en los casos que le faltan al infinitivo: <i>ars scribendi</i> «el arte de escribir», <i>ad discendum</i> «para aprender».</li>
+<li><b>Gerundivo</b>: adjetivo verbal que concierta con un sustantivo; se prefiere al gerundio con complemento directo: <i>ad urbem capiendam</i> «para tomar la ciudad».</li>
+<li><b>Supino en -um</b>, tras verbos de movimiento, expresa finalidad: <i>venit salutatum</i> «vino a saludar».</li>
+</ul>
+<p class="nota-decl">Para expresar finalidad el latín tiene muchas maneras: <i>ut / ne</i> + subjuntivo, <i>ad</i> + gerundio o gerundivo, <i>causa</i> + genitivo del gerundio, supino en -um, <i>qui</i> + subjuntivo y participio de futuro.</p>
+<h2>6. Correlación de tiempos en subjuntivo</h2>
+<p>En las subordinadas en subjuntivo, el tiempo depende del verbo principal:</p>
+<div class="tablas"><div class="tabla ancha"><table class="texto"><caption>Consecutio temporum</caption><tr><th>verbo principal</th><th>a la vez o después</th><th>antes</th></tr><tr><th>presente o futuro</th><td>subjuntivo presente: <i>rogo ut venias</i> «te pido que vengas»</td><td>subjuntivo perfecto: <i>nescio quid feceris</i> «no sé qué has hecho»</td></tr><tr><th>pasado</th><td>subjuntivo imperfecto: <i>rogavi ut venires</i> «te pedí que vinieras»</td><td>subjuntivo pluscuamperfecto: <i>nesciebam quid fecisses</i> «no sabía qué habías hecho»</td></tr></table></div></div>
+<h2>7. Receta para traducir una oración</h2>
+<ol>
+<li>Busca el <b>verbo principal</b> (en indicativo y fuera de las subordinadas). Analízalo: persona, tiempo, modo y voz.</li>
+<li>Busca el <b>sujeto</b>: un nominativo que concierte con ese verbo (o el sujeto que indica la desinencia).</li>
+<li>Busca los <b>complementos</b> por sus casos: acusativo (CD), dativo (CI), ablativos, genitivos que dependen de un nombre.</li>
+<li>Localiza las <b>subordinadas</b> por sus nexos (relativos, <i>ut, cum, quod, si…</i>), los infinitivos con acusativo y los ablativos absolutos, y tradúcelos aparte.</li>
+<li>Reúne todo en un <b>español natural</b>, sin seguir el orden de las palabras latinas.</li>
+</ol></article>
+<p class="pie">Ejercicios basados en los de un compañero del Seminario, adaptados para Seminarium.</p>
+</main>
+<script src="../comun/tema.js?v=5"></script>
+
+<script src="../comun/registro-sw.js?v=5" data-sw="../sw.js"></script>
+</body>
+</html>

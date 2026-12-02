@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b1e2b">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
+  try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<meta name="description" content="Guía de los pronombres latinos, con sus declinaciones.">
+<title>Pronombres · Latín</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun/estilo.css?v=5">
+</head>
+<body>
+<header class="top"><a class="volver-a" href="./"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Latín</b></span></a><div class="top-in">
+  <img class="logo" src="../icono-192.png" alt="" width="44" height="44">
+  <div class="marca"><h1>Pronombres</h1><p>Latín · Teoría</p></div>
+  <div class="acciones-top">
+  <button type="button" class="btn-top" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  </div>
+</div></header>
+<main>
+<article class="teoria panel">
+<p>Los pronombres sustituyen al nombre (o lo acompañan, como adjetivos). Se declinan, pero con algunas terminaciones propias: casi todos hacen el <b>genitivo singular en -ius</b> y el <b>dativo singular en -i</b> para los tres géneros. No tienen vocativo.</p>
+<h2>1. Personales y reflexivo</h2>
+<div class="tablas anchas"><div class="tabla ancha"><table><caption>Singular y reflexivo</caption><tr><th></th><th>yo</th><th>tú</th><th>se (reflexivo)</th></tr><tr><th>Nom.</th><td>ego</td><td>tu</td><td>—</td></tr><tr><th>Ac.</th><td>me</td><td>te</td><td>se</td></tr><tr><th>Gen.</th><td>mei</td><td>tui</td><td>sui</td></tr><tr><th>Dat.</th><td>mihi</td><td>tibi</td><td>sibi</td></tr><tr><th>Abl.</th><td>me</td><td>te</td><td>se</td></tr></table></div><div class="tabla ancha"><table><caption>Plural</caption><tr><th></th><th>nosotros</th><th>vosotros</th></tr><tr><th>Nom.</th><td>nos</td><td>vos</td></tr><tr><th>Ac.</th><td>nos</td><td>vos</td></tr><tr><th>Gen.</th><td>nostri, nostrum</td><td>vestri, vestrum</td></tr><tr><th>Dat.</th><td>nobis</td><td>vobis</td></tr><tr><th>Abl.</th><td>nobis</td><td>vobis</td></tr></table></div></div>
+<p>Para la 3ª persona no reflexiva («él, ella, ello») se usa <i>is, ea, id</i>. El reflexivo <i>se</i> remite al sujeto: <i>Petrus se laudat</i> «Pedro se alaba».</p>
+<p><b>Posesivos</b>: <i>meus, tuus, suus, noster, vester</i>, que se declinan como <i>bonus</i> o <i>pulcher</i> (vocativo de meus: <i>mi</i>). <i>Suus</i> es reflexivo («su», del sujeto); para «su» de otro se usa el genitivo <i>eius, eorum</i>.</p>
+<h2>2. Demostrativos</h2>
+<div class="tablas anchas"><div class="tabla ancha"><table><caption>hic, haec, hoc · «este» · singular</caption><tr><th></th><th>masc.</th><th>fem.</th><th>neutro</th></tr><tr><th>Nom.</th><td>hic</td><td>haec</td><td>hoc</td></tr><tr><th>Ac.</th><td>hunc</td><td>hanc</td><td>hoc</td></tr><tr><th>Gen.</th><td>huius</td><td>huius</td><td>huius</td></tr><tr><th>Dat.</th><td>huic</td><td>huic</td><td>huic</td></tr><tr><th>Abl.</th><td>hoc</td><td>hac</td><td>hoc</td></tr></table></div><div class="tabla ancha"><table><caption>hic, haec, hoc · plural</caption><tr><th></th><th>masc.</th><th>fem.</th><th>neutro</th></tr><tr><th>Nom.</th><td>hi</td><td>hae</td><td>haec</td></tr><tr><th>Ac.</th><td>hos</td><td>has</td><td>haec</td></tr><tr><th>Gen.</th><td>horum</td><td>harum</td><td>horum</td></tr><tr><th>Dat.</th><td>his</td><td>his</td><td>his</td></tr><tr><th>Abl.</th><td>his</td><td>his</td><td>his</td></tr></table></div><div class="tabla ancha"><table><caption>ille, illa, illud · «aquel» · singular</caption><tr><th></th><th>masc.</th><th>fem.</th><th>neutro</th></tr><tr><th>Nom.</th><td>ille</td><td>illa</td><td>illud</td></tr><tr><th>Ac.</th><td>illum</td><td>illam</td><td>illud</td></tr><tr><th>Gen.</th><td>illius</td><td>illius</td><td>illius</td></tr><tr><th>Dat.</th><td>illi</td><td>illi</td><td>illi</td></tr><tr><th>Abl.</th><td>illo</td><td>illa</td><td>illo</td></tr></table></div><div class="tabla ancha"><table><caption>ille, illa, illud · plural</caption><tr><th></th><th>masc.</th><th>fem.</th><th>neutro</th></tr><tr><th>Nom.</th><td>illi</td><td>illae</td><td>illa</td></tr><tr><th>Ac.</th><td>illos</td><td>illas</td><td>illa</td></tr><tr><th>Gen.</th><td>illorum</td><td>illarum</td><td>illorum</td></tr><tr><th>Dat.</th><td>illis</td><td>illis</td><td>illis</td></tr><tr><th>Abl.</th><td>illis</td><td>illis</td><td>illis</td></tr></table></div><div class="tabla ancha"><table><caption>is, ea, id · «él; ese» · singular</caption><tr><th></th><th>masc.</th><th>fem.</th><th>neutro</th></tr><tr><th>Nom.</th><td>is</td><td>ea</td><td>id</td></tr><tr><th>Ac.</th><td>eum</td><td>eam</td><td>id</td></tr><tr><th>Gen.</th><td>eius</td><td>eius</td><td>eius</td></tr><tr><th>Dat.</th><td>ei</td><td>ei</td><td>ei</td></tr><tr><th>Abl.</th><td>eo</td><td>ea</td><td>eo</td></tr></table></div><div class="tabla ancha"><table><caption>is, ea, id · plural</caption><tr><th></th><th>masc.</th><th>fem.</th><th>neutro</th></tr><tr><th>Nom.</th><td>ei, ii</td><td>eae</td><td>ea</td></tr><tr><th>Ac.</th><td>eos</td><td>eas</td><td>ea</td></tr><tr><th>Gen.</th><td>eorum</td><td>earum</td><td>eorum</td></tr><tr><th>Dat.</th><td>eis, iis</td><td>eis, iis</td><td>eis, iis</td></tr><tr><th>Abl.</th><td>eis, iis</td><td>eis, iis</td><td>eis, iis</td></tr></table></div></div>
+<ul>
+<li><b>iste, ista, istud</b> «ese (tuyo)» se declina como <i>ille</i>.</li>
+<li><b>ipse, ipsa, ipsum</b> «él mismo» se declina como <i>ille</i>, con neutro <i>ipsum</i>.</li>
+<li><b>idem, eadem, idem</b> «el mismo» es <i>is</i> + <i>-dem</i>: <i>eundem, eandem, eiusdem, eidem, eodem</i>; plural <i>eidem, eaedem, eadem, eorundem, eisdem</i>.</li>
+</ul>
+<h2>3. Relativo</h2>
+<div class="tablas anchas"><div class="tabla ancha"><table><caption>qui, quae, quod · «que, el cual» · singular</caption><tr><th></th><th>masc.</th><th>fem.</th><th>neutro</th></tr><tr><th>Nom.</th><td>qui</td><td>quae</td><td>quod</td></tr><tr><th>Ac.</th><td>quem</td><td>quam</td><td>quod</td></tr><tr><th>Gen.</th><td>cuius</td><td>cuius</td><td>cuius</td></tr><tr><th>Dat.</th><td>cui</td><td>cui</td><td>cui</td></tr><tr><th>Abl.</th><td>quo</td><td>qua</td><td>quo</td></tr></table></div><div class="tabla ancha"><table><caption>qui, quae, quod · plural</caption><tr><th></th><th>masc.</th><th>fem.</th><th>neutro</th></tr><tr><th>Nom.</th><td>qui</td><td>quae</td><td>quae</td></tr><tr><th>Ac.</th><td>quos</td><td>quas</td><td>quae</td></tr><tr><th>Gen.</th><td>quorum</td><td>quarum</td><td>quorum</td></tr><tr><th>Dat.</th><td>quibus</td><td>quibus</td><td>quibus</td></tr><tr><th>Abl.</th><td>quibus</td><td>quibus</td><td>quibus</td></tr></table></div></div>
+<p>El relativo concuerda con su antecedente en <b>género y número</b>, pero toma el <b>caso</b> de su función dentro de su propia oración: <i>puer <b>quem</b> vides</i> «el niño <b>al que</b> ves» (masculino singular como <i>puer</i>; acusativo porque es complemento directo de <i>vides</i>).</p>
+<h2>4. Interrogativos e indefinidos</h2>
+<div class="tablas"><div class="tabla ancha"><table class="vocab"><caption>Los más usados</caption><tr><td>quis? quid?</td><td class="es">¿quién? ¿qué? (solo; como el relativo, pero quis, quid en nominativo)</td></tr><tr><td>qui? quae? quod?</td><td class="es">¿qué…? (acompañando a un nombre)</td></tr><tr><td>aliquis, aliquid</td><td class="es">alguien, algo</td></tr><tr><td>quidam, quaedam, quoddam</td><td class="es">un cierto, uno</td></tr><tr><td>quisque, quidque</td><td class="es">cada uno</td></tr><tr><td>nemo</td><td class="es">nadie</td></tr><tr><td>nihil</td><td class="es">nada</td></tr><tr><td>nullus, -a, -um</td><td class="es">ninguno</td></tr><tr><td>ullus, -a, -um</td><td class="es">alguno (en frases negativas)</td></tr><tr><td>alius, alia, aliud</td><td class="es">otro</td></tr><tr><td>alter, altera, alterum</td><td class="es">el otro (de dos)</td></tr><tr><td>uter? neuter</td><td class="es">¿cuál de los dos? ninguno de los dos</td></tr><tr><td>omnis, omne</td><td class="es">todo, cada</td></tr></table></div></div>
+<p class="nota-decl">Nueve adjetivos hacen el genitivo en <b>-ius</b> y el dativo en <b>-i</b> como los pronombres: <i>unus, ullus, nullus, solus, totus, alius, alter, uter, neuter</i>. Regla para recordarlos: «UNUS NAUTA» (sus iniciales).</p></article>
+<p class="pie">Ejercicios basados en los de un compañero del Seminario, adaptados para Seminarium.</p>
+</main>
+<script src="../comun/tema.js?v=5"></script>
+
+<script src="../comun/registro-sw.js?v=5" data-sw="../sw.js"></script>
+</body>
+</html>
