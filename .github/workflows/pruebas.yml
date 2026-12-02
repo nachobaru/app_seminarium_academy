@@ -1,0 +1,10 @@
+name: Pruebas
+on: [push, pull_request]
+jobs:
+  formas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node pruebas/formas.test.js
