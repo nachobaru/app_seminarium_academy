@@ -33,7 +33,7 @@ latin/
   declinaciones.js    tablas de declinaciones (modelos)
   conjugaciones.js    tablas de conjugaciones (modelos)
 pruebas/              comprobación de las formas (node pruebas/formas.test.js)
-sw.js                 caché sin conexión: al añadir o cambiar ficheros, súbele la VERSION
+sw.js                 caché sin conexión: al añadir o cambiar ficheros, súbele la VERSION (y la ?v= de las páginas)
 ```
 
 ## Añadir cosas
