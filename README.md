@@ -6,13 +6,14 @@ Se publica en https://nachobaru.github.io/app_seminarium_academy/ y se abre desd
 
 ## Qué hay
 
-- **Latín** (`latin/`), basado en los ejercicios de un compañero del Seminario:
-  - *Sustantivos y adjetivos*: caso, número y género.
-  - *Tiempos verbales*: persona, tiempo, modo y voz; con imperativo, deponentes e irregulares (sum, possum, eo, volo).
-  - *Tablas*: la declinación o conjugación completa de cada palabra.
+- **Latín** (`latin/`), basado en los ejercicios de un compañero del Seminario. Dos partes:
+  - *Teoría*: guías para principiantes (sustantivos y verbos) y tablas de declinaciones y conjugaciones por modelos.
+  - *Práctica*: sustantivos y adjetivos (caso, número y género) y tiempos verbales (persona, tiempo, modo y voz;
+    con imperativo, deponentes e irregulares: sum, possum, eo, volo).
+- Cada ejercicio tiene tres secciones: **Practicar**, **Repasar fallos** y **Mi progreso**.
 - Dos modos en cada ejercicio: **Analizar** (te dan la forma) y **Escribir** (te piden la forma y la escribes).
 - **Progreso guardado en el móvil** (`localStorage`, clave `academia.v1`): aciertos por caso, tiempo, conjugación…,
-  racha, y «Repasar mis fallos», que vuelve a sacar lo fallado hasta acertarlo sin pista.
+  racha, y los fallos, que vuelven en «Repasar fallos» hasta acertarlos sin pista.
 - **Qué practicar**: filtros por declinación, casos, conjugación, tiempos, voz o una palabra concreta.
 - Modo claro/oscuro común a Seminarium (`seminarium.tema`) y funciona sin conexión (`sw.js`).
 
@@ -28,7 +29,9 @@ latin/
   verbal.js           verbos y generador de formas
   sustantivos.js      configuración del ejercicio (textos, pistas, corrección)
   verbos.js           ídem para los verbos
-  tablas.js           tablas de consulta
+  teoria-*.html       guías para principiantes
+  declinaciones.js    tablas de declinaciones (modelos)
+  conjugaciones.js    tablas de conjugaciones (modelos)
 pruebas/              comprobación de las formas (node pruebas/formas.test.js)
 sw.js                 caché sin conexión: al añadir o cambiar ficheros, súbele la VERSION
 ```

@@ -166,3 +166,36 @@ select { font: inherit; color: var(--tinta); background: var(--tarjeta); border:
 .tabla td { font: 1.05rem var(--serif); }
 .tabla tr + tr td, .tabla tr + tr th { border-top: 1px solid var(--borde); }
 .tabla.ancha { grid-column: 1 / -1; overflow-x: auto; }
+
+/* Secciones del ejercicio: Practicar · Repasar fallos · Mi progreso */
+.secciones { display: flex; gap: 2px; margin: 0 0 14px; border-bottom: 1px solid var(--borde); overflow-x: auto; scrollbar-width: none; }
+.secciones button { flex: 1 0 auto; border: 0; background: none; padding: 10px 8px 9px; font-weight: 600; color: var(--suave); cursor: pointer;
+  border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.secciones button[aria-current=page] { color: var(--granate); border-bottom-color: var(--oro); }
+.secciones button span { font-weight: 400; }
+.enlace-teoria { display: block; margin: 0 0 12px; font-size: .9rem; color: var(--suave); }
+.enlace-teoria a { color: var(--granate); font-weight: 600; }
+
+/* Teoría */
+.teoria h2, .decl > h2 { font: 600 1.45rem var(--serif); color: var(--granate); margin: 18px 0 6px; }
+.teoria p, .teoria li { line-height: 1.55; }
+.indice { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; position: sticky; top: 0; z-index: 5; background: var(--papel); padding: 8px 0; }
+.indice a, .indice button { text-decoration: none; }
+.decl { scroll-margin-top: 64px; }
+.decl > h2 { margin-top: 22px; }
+.nota-decl { color: var(--suave); font-size: .9rem; margin: 0 0 8px; }
+.leyenda { font-size: .82rem; color: var(--suave); margin: 0 0 10px; }
+.leyenda .mk, .leyenda .ds { font-size: 1rem; }
+.mk { color: var(--oro-tinta); }
+.ds { color: var(--granate); font-weight: 600; }
+.tabla td .mk, .tabla td .ds { font-family: var(--serif); }
+.tabla caption { caption-side: top; text-align: left; font: 600 1.05rem var(--serif); color: var(--granate); padding-bottom: 4px; }
+.tabla .gen { font-size: .8rem; color: var(--suave); font-family: system-ui, sans-serif; }
+.subtitulo { font: 600 1.15rem var(--serif); color: var(--tinta); margin: 14px 0 6px; padding-bottom: 2px; border-bottom: 1px solid var(--borde); }
+a.ch { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: var(--tinta); }
+a.ch[aria-current=true] { background: var(--granate); color: #fff; border-color: var(--granate); }
+a.ch[aria-current=true] .gen { color: #f3dede; }
+.elegir-verbo { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 2px 12px 10px; margin-bottom: 10px; }
+.enunciado-teoria { font: 1.3rem var(--serif); margin: 4px 0 2px; }
+.enunciado-teoria b { color: var(--granate); font-weight: 600; }
+.tablas.anchas { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }

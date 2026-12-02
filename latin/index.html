@@ -9,7 +9,7 @@
   // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
   try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
 </script>
-<meta name="description" content="Ejercicios de latín: sustantivos, adjetivos y verbos.">
+<meta name="description" content="Latín: teoría (guías y tablas) y práctica (ejercicios).">
 <title>Latín · Academia</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
 <link rel="apple-touch-icon" href="../icono-180.png">
@@ -28,14 +28,22 @@
   </div>
 </div></header>
 <main>
-<p class="suave" style="margin-top:0">Elige un ejercicio. Si es tu primera vez, abre la guía para principiantes que hay dentro de cada uno.</p>
-<div class="tarjetas" id="ejercicios"></div>
+<h2 class="titulo-seccion" style="margin-top:4px">Teoría</h2>
+<p class="suave" style="margin-top:0">Guías para empezar y tablas de consulta.</p>
+<div class="tarjetas" id="teoria"></div>
+<h2 class="titulo-seccion">Práctica</h2>
+<p class="suave" style="margin-top:0">Ejercicios con pistas y corrección. Tu progreso se guarda en este móvil.</p>
+<div class="tarjetas" id="practica-lista"></div>
 <p class="pie">Ejercicios basados en los de un compañero del Seminario, adaptados para Seminarium.</p>
 </main>
 <script src="../comun/tema.js"></script>
 <script src="../comun/progreso.js"></script>
 <script src="../asignaturas.js"></script>
-<script>pintarTarjetas(document.getElementById("ejercicios"), ASIGNATURAS.find((a) => a.id === "latin").ejercicios, "");</script>
+<script>
+  const latin = ASIGNATURAS.find((a) => a.id === "latin");
+  pintarTarjetas(document.getElementById("teoria"), latin.teoria, "");
+  pintarTarjetas(document.getElementById("practica-lista"), latin.practica, "");
+</script>
 <script src="../comun/registro-sw.js" data-sw="../sw.js"></script>
 </body>
 </html>

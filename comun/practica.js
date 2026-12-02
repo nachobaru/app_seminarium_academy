@@ -18,21 +18,28 @@ function crearPractica(cfg) {
   const ajustesGuardados = PROGRESO.ajustes(cfg.id);
   const est = {
     modo: ajustesGuardados.modo === "escribir" ? "escribir" : "analizar",
-    repaso: false,
+    seccion: "practicar",                                   // practicar · repaso · progreso
+    get repaso() { return this.seccion === "repaso"; },
     filtros: Object.assign(Object.fromEntries(cfg.filtros.map((f) => [f.id, f.tipo === "lista" ? "" : []])), ajustesGuardados.filtros || {}),
     C: null, mostrada: "", sel: {}, pista: 0, hecho: false, recientes: [], aviso: "", sesion: { n: 0, ok: 0 },
   };
 
   raiz.innerHTML = `
+    <nav class="secciones" aria-label="Secciones del ejercicio">
+      <button type="button" data-seccion="practicar">Practicar</button><button type="button" data-seccion="repaso">Repasar fallos <span id="n-fallos"></span></button><button type="button" data-seccion="progreso">Mi progreso</button>
+    </nav>
+    <div id="zona-ejercicio">
     <div class="pestanas" role="group" aria-label="Tipo de ejercicio">
       <button type="button" data-modo="analizar">Analizar la forma</button><button type="button" data-modo="escribir">Escribir la forma</button>
     </div>
+    <p class="suave" id="intro-repaso" hidden>Aquí vuelven las formas que has fallado. Cada una desaparece cuando la aciertas sin pista.</p>
     <details class="panel" id="ajustes"><summary>Qué practicar <small id="resumen-filtros"></small></summary><div id="filtros"></div></details>
     <section class="ficha" id="ficha" aria-live="polite"></section>
     <p class="marcador" id="marcador"></p>
     <div id="grupos"></div>
     <div id="salida" aria-live="polite"></div>
-    <details class="panel" id="progreso"><summary>Mi progreso <small id="resumen-progreso"></small></summary><div id="progreso-in"></div></details>`;
+    </div>
+    <section class="panel" id="progreso" hidden><h3>Mi progreso</h3><div id="progreso-in"></div></section>`;
   const barra = document.createElement("div");
   barra.className = "acciones";
   barra.innerHTML = `<div class="in"><button type="button" id="b-pista">Pista</button><button type="button" id="b-saltar">Saltar</button><button type="button" class="principal" id="b-principal">Comprobar</button></div>`;
@@ -49,7 +56,7 @@ function crearPractica(cfg) {
   }
   function bolsa() {
     let b = filtradas();
-    if (est.repaso) { const fa = PROGRESO.de(cfg.id).fallos; b = b.filter((e) => fa[claveDe(e)]); }
+    if (est.repaso) { const fa = PROGRESO.de(cfg.id).fallos; return todas.filter((e) => fa[claveDe(e)]); }
     return b;
   }
   function siguiente() {
@@ -87,7 +94,6 @@ function crearPractica(cfg) {
   }
   function pintarProgreso() {
     const p = PROGRESO.de(cfg.id), nf = Object.keys(p.fallos).length;
-    $("resumen-progreso").textContent = p.n ? `${Math.round((100 * p.ok) / p.n)} % de ${p.n}` : "";
     let h = p.n ? `<p>Has hecho <b>${p.n}</b> y acertado <b>${p.ok}</b>${p.pista ? ` (${p.pista} con pista)` : ""}. Mejor racha sin fallos ni pistas: <b>${p.mejor}</b>.</p>`
       : `<p class="suave">Aún no has practicado aquí. Lo que hagas se guarda en este móvil.</p>`;
     const grupos = {};
@@ -110,13 +116,18 @@ function crearPractica(cfg) {
     for (const b of raiz.querySelectorAll("[data-modo]")) b.setAttribute("aria-pressed", b.dataset.modo === est.modo);
     pintarFiltros(); pintarProgreso();
     const p = PROGRESO.de(cfg.id), nf = Object.keys(p.fallos).length;
+    for (const b of raiz.querySelectorAll("[data-seccion]")) b.setAttribute("aria-current", b.dataset.seccion === est.seccion ? "page" : "false");
+    $("n-fallos").textContent = nf ? `(${nf})` : "";
+    const enProgreso = est.seccion === "progreso";
+    $("zona-ejercicio").hidden = enProgreso; $("progreso").hidden = !enProgreso; barra.hidden = enProgreso;
+    $("ajustes").hidden = est.repaso; $("intro-repaso").hidden = !est.repaso;
     const C = est.C;
     if (!C) {
       $("ficha").className = "ficha";
       $("ficha").innerHTML = est.repaso
-        ? `<p class="significado" style="font-size:1rem">No te queda nada por repasar${cfg.filtros.length ? " con lo que has elegido" : ""}. ¡Bien!</p>`
+        ? `<p class="significado" style="font-size:1rem">No tienes fallos por repasar. ¡Bien! Lo que falles en «Practicar» aparecerá aquí.</p>`
         : `<p class="significado" style="font-size:1rem">No hay formas con lo que has elegido en «Qué practicar».</p>`;
-      $("grupos").innerHTML = ""; $("marcador").innerHTML = repasoHTML(nf);
+      $("grupos").innerHTML = ""; $("marcador").innerHTML = ""; $("salida").innerHTML = "";
       $("b-principal").disabled = $("b-pista").disabled = $("b-saltar").disabled = true;
       return;
     }
@@ -128,7 +139,7 @@ function crearPractica(cfg) {
       <form class="escribir" id="f-escribir" autocomplete="off"><input id="respuesta" enterkeyhint="done" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Tu respuesta" ${est.hecho ? "readonly" : ""} value="${esc(est.escrito || "")}"></form>`;
     $("ficha").className = "ficha" + (est.hecho ? (est.acierto ? " bien" : " mal") : "");
     $("ficha").innerHTML = h;
-    $("marcador").innerHTML = (est.sesion.n ? `<span>Esta vez: <b>${est.sesion.ok}</b> de <b>${est.sesion.n}</b></span>` : "") + (p.racha > 1 ? `<span>Racha: <b>${p.racha}</b></span>` : "") + repasoHTML(nf);
+    $("marcador").innerHTML = (est.sesion.n ? `<span>Esta vez: <b>${est.sesion.ok}</b> de <b>${est.sesion.n}</b></span>` : "") + (p.racha > 1 ? `<span>Racha: <b>${p.racha}</b></span>` : "");
     $("grupos").innerHTML = est.modo === "analizar" ? cfg.grupos(est.sel, C).map((g) => `<div class="grupo${g.apagado ? " apagado" : ""}" role="group" aria-label="${esc(g.titulo)}">
         <div class="lab">${esc(g.titulo)}</div>${g.nota ? `<p class="nota">${esc(g.nota)}</p>` : ""}<div class="fila">${g.opciones.map(([v, l]) =>
           `<button type="button" class="ch" data-k="${g.clave}" data-v="${esc(v)}" aria-pressed="${String(est.sel[g.clave]) === String(v)}"${g.apagado || est.hecho ? " disabled" : ""}>${esc(l)}</button>`).join("")}</div></div>`).join("") : "";
@@ -136,7 +147,6 @@ function crearPractica(cfg) {
     bp.textContent = est.hecho ? "Siguiente →" : "Comprobar";
     bp.classList.toggle("siguiente", est.hecho);
   }
-  const repasoHTML = (nf) => nf || est.repaso ? `<label class="interruptor" style="padding:0;gap:6px"><input type="checkbox" id="b-repaso" ${est.repaso ? "checked" : ""}> Repasar mis fallos (${nf})</label>` : "";
 
   /* ---------- acciones ---------- */
   function mensaje(html, clase) { $("salida").innerHTML = `<div class="caja ${clase || ""}">${html}</div>`; }
@@ -184,6 +194,12 @@ function crearPractica(cfg) {
   raiz.addEventListener("click", (ev) => {
     const b = ev.target.closest("button");
     if (!b) return;
+    if (b.dataset.seccion) {
+      if (est.seccion === b.dataset.seccion) return;
+      est.seccion = b.dataset.seccion; est.recientes = []; est.escrito = "";
+      if (est.seccion === "progreso") pintar(); else siguiente();
+      window.scrollTo(0, 0); return;
+    }
     if (b.dataset.modo) { if (est.modo !== b.dataset.modo) { est.modo = b.dataset.modo; est.escrito = ""; guardarAjustes(); siguiente(); } return; }
     if (b.dataset.filtro) {
       const f = b.dataset.filtro, v = b.dataset.v, a = est.filtros[f];
@@ -191,7 +207,7 @@ function crearPractica(cfg) {
       guardarAjustes(); est.recientes = []; siguiente(); return;
     }
     if (b.id === "b-borrar") {
-      if (b.dataset.seguro) { PROGRESO.borrar(cfg.id); est.repaso = false; pintar(); }
+      if (b.dataset.seguro) { PROGRESO.borrar(cfg.id); pintar(); }
       else { b.dataset.seguro = "1"; b.textContent = "Pulsa otra vez para borrarlo todo"; }
       return;
     }
@@ -199,7 +215,6 @@ function crearPractica(cfg) {
   });
   raiz.addEventListener("change", (ev) => {
     if (ev.target.dataset.filtro) { est.filtros[ev.target.dataset.filtro] = ev.target.value; guardarAjustes(); est.recientes = []; siguiente(); }
-    if (ev.target.id === "b-repaso") { est.repaso = ev.target.checked; est.recientes = []; siguiente(); }
   });
   raiz.addEventListener("submit", (ev) => { ev.preventDefault(); if (est.hecho) { est.escrito = ""; siguiente(); } else comprobar(); });
   $("b-pista").addEventListener("click", pista);
@@ -207,7 +222,7 @@ function crearPractica(cfg) {
   $("b-principal").addEventListener("click", () => { if (est.hecho) { est.escrito = ""; siguiente(); } else comprobar(); });
   // En el ordenador: Intro comprueba o pasa a la siguiente
   document.addEventListener("keydown", (ev) => {
-    if (ev.key !== "Enter" || ev.target.closest?.("input, select, summary, button")) return;
+    if (ev.key !== "Enter" || est.seccion === "progreso" || ev.target.closest?.("input, select, summary, button")) return;
     ev.preventDefault(); $("b-principal").click();
   });
   siguiente();
