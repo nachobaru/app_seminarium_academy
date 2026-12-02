@@ -1,4 +1,44 @@
 # Academia · Seminarium
 
 Sección académica de Seminarium (Seminario Metropolitano de Oviedo): ejercicios de práctica por asignaturas.
-Se publica en https://nachobaru.github.io/app_seminarium_academy/ y se abre desde la pestaña «Apps» de Seminarium.
+Se publica en https://nachobaru.github.io/app_seminarium_academy/ y se abre desde la pestaña «Apps» de Seminarium
+(también dentro de la app Android). Sin servidor ni dependencias externas: HTML, CSS y JavaScript sin compilar.
+
+## Qué hay
+
+- **Latín** (`latin/`), basado en los ejercicios de un compañero del Seminario:
+  - *Sustantivos y adjetivos*: caso, número y género.
+  - *Tiempos verbales*: persona, tiempo, modo y voz; con imperativo, deponentes e irregulares (sum, possum, eo, volo).
+  - *Tablas*: la declinación o conjugación completa de cada palabra.
+- Dos modos en cada ejercicio: **Analizar** (te dan la forma) y **Escribir** (te piden la forma y la escribes).
+- **Progreso guardado en el móvil** (`localStorage`, clave `academia.v1`): aciertos por caso, tiempo, conjugación…,
+  racha, y «Repasar mis fallos», que vuelve a sacar lo fallado hasta acertarlo sin pista.
+- **Qué practicar**: filtros por declinación, casos, conjugación, tiempos, voz o una palabra concreta.
+- Modo claro/oscuro común a Seminarium (`seminarium.tema`) y funciona sin conexión (`sw.js`).
+
+## Estructura
+
+```
+index.html            portada de la Academia (asignaturas)
+asignaturas.js        lista de asignaturas y ejercicios
+comun/                estilo, tema, progreso y el motor de práctica (practica.js), comunes a todas las asignaturas
+fuentes/              EB Garamond (licencia OFL)
+latin/
+  nominal.js          vocabulario y terminaciones de sustantivos y adjetivos
+  verbal.js           verbos y generador de formas
+  sustantivos.js      configuración del ejercicio (textos, pistas, corrección)
+  verbos.js           ídem para los verbos
+  tablas.js           tablas de consulta
+pruebas/              comprobación de las formas (node pruebas/formas.test.js)
+sw.js                 caché sin conexión: al añadir o cambiar ficheros, súbele la VERSION
+```
+
+## Añadir cosas
+
+- **Una palabra o un verbo**: una entrada en `latin/nominal.js` o `latin/verbal.js` (el formato está explicado
+  allí), y `node pruebas/formas.test.js`. Salen solos en los ejercicios y en las tablas.
+- **Un ejercicio nuevo**: una página como `latin/sustantivos.html` que carga `comun/practica.js` y llama a
+  `crearPractica({...})` con sus datos; y una línea en `asignaturas.js`.
+- **Una asignatura nueva**: una carpeta como `latin/` y una entrada en `asignaturas.js`.
+
+Las pruebas comparan las formas con las del ejercicio original (`pruebas/ref-*.json`), para que nada cambie sin querer.

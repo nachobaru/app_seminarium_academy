@@ -1,0 +1,27 @@
+// Guarda la Academia en el móvil para que abra sin conexión. Solo afecta a /app_seminarium_academy/.
+// Al cambiar o añadir un fichero, añádelo aquí y sube VERSION.
+const VERSION = "ac-1";
+const FICHEROS = ["./", "index.html", "asignaturas.js", "icono-32.png", "icono-180.png", "icono-192.png",
+  "comun/estilo.css", "comun/tema.js", "comun/progreso.js", "comun/practica.js", "comun/registro-sw.js",
+  "fuentes/eb-garamond-400.woff2", "fuentes/eb-garamond-600.woff2", "fuentes/eb-garamond-400-italic.woff2",
+  "latin/", "latin/index.html", "latin/sustantivos.html", "latin/verbos.html", "latin/tablas.html",
+  "latin/nominal.js", "latin/verbal.js", "latin/sustantivos.js", "latin/verbos.js", "latin/tablas.js"];
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FICHEROS)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys()
+    .then((k) => Promise.all(k.filter((x) => x.startsWith("ac-") && x !== VERSION).map((x) => caches.delete(x))))
+    .then(() => self.clients.claim()));
+});
+
+// Primero la red (para recibir mejoras); sin conexión, la copia guardada. Solo lo de esta app.
+self.addEventListener("fetch", (e) => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== "GET" || url.origin !== location.origin || !url.pathname.startsWith(new URL("./", location).pathname)) return;
+  e.respondWith(fetch(e.request)
+    .then((r) => { const copia = r.clone(); caches.open(VERSION).then((c) => c.put(e.request, copia)); return r; })
+    .catch(() => caches.match(e.request, { ignoreSearch: true })));
+});
