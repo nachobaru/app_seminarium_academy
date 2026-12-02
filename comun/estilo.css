@@ -197,3 +197,10 @@ a.ch[aria-current=true] .gen { color: #f3dede; }
 .enunciado-teoria { font: 1.3rem var(--serif); margin: 4px 0 2px; }
 .enunciado-teoria b { color: var(--granate); font-weight: 600; }
 .tablas.anchas { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+/* Guías: tablas con explicaciones en español y listas de vocabulario */
+.teoria ul { padding-left: 20px; } .teoria li { margin: 4px 0; }
+.tabla table.texto td, .tabla table.vocab td.es { font: .9rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.tabla table.texto td i, .tabla table.vocab td.es i { font-family: var(--serif); font-size: 1.05rem; }
+.tabla table.vocab td:first-child { width: 40%; padding-right: 12px; color: var(--granate); font-weight: 600; }
+.tabla table.texto th { white-space: normal; width: 22%; color: var(--tinta); }
+.tabla .ds { color: var(--granate); font-weight: 600; }
