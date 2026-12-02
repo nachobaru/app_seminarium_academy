@@ -33,6 +33,7 @@ latin/
   frases.js           frases de la traducción guiada, con la función de cada palabra
   completo.js         análisis completo (morfología, sintaxis y traducción) y modo examen; lo usan completo.html y examen.html
   teoria-*.html       guías: sustantivos, verbos, pronombres, grados y numerales, adverbios, preposiciones, conjunciones
+  (las guías usan comun/guia.js: índice, apartados plegables, progreso de lectura y favoritos en comun/favoritos.js)
   declinaciones.js    tablas de declinaciones (modelos)
   conjugaciones.js    tablas de conjugaciones (modelos)
 pruebas/              comprobación de las formas (node pruebas/formas.test.js)
