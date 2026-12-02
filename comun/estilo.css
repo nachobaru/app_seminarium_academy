@@ -226,3 +226,28 @@ a.ch[aria-current=true] .gen { color: #f3dede; }
 .paso-trad textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--borde);
   background: var(--tarjeta); color: var(--tinta); margin: 0 0 8px; resize: vertical; }
 #hechos .caja p { font-size: .92rem; }
+/* Análisis completo y examen */
+.fases { display: flex; gap: 4px; list-style: none; padding: 0; margin: 0 0 10px; counter-reset: fase; }
+.fases li { flex: 1; text-align: center; font-size: .78rem; font-weight: 700; letter-spacing: .03em; padding: 6px 2px; border-radius: 8px;
+  background: var(--tarjeta); border: 1px solid var(--borde); color: var(--suave); counter-increment: fase; }
+.fases li::before { content: counter(fase) ". "; }
+.fases li.actual { background: var(--granate); border-color: var(--granate); color: #fff; }
+.fases li.hecha { background: var(--oro-claro); color: var(--oro-tinta); border-color: var(--oro); }
+.pal.sigue { opacity: .6; cursor: default; }
+.pal:disabled { cursor: default; }
+.pal.ok { border-bottom: 3px solid var(--bien); }
+.pal.ko { border-bottom: 3px solid var(--mal); }
+.pal.con-pista { outline: 1px dashed var(--oro); }
+.estado-examen { display: flex; justify-content: space-between; font-size: .88rem; color: var(--suave); margin: 0 0 8px; }
+#reloj { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--tinta); }
+#reloj.poco { color: var(--mal); }
+.nota-grande { text-align: center; font: 600 3.2rem/1 var(--serif); color: var(--granate); margin: 6px 0 4px; }
+.nota-grande small { font-size: 1.1rem; color: var(--suave); margin-left: 4px; }
+.boton-grande { width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: var(--granate); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.resultado summary { cursor: pointer; font-weight: 600; }
+.resultado summary small { color: var(--granate); font-weight: 700; margin-left: 6px; }
+.resultado .lat, .tabla .lat { font-family: var(--serif); }
+.resultado summary .lat { display: block; font-weight: 400; font-size: 1.1rem; margin-top: 2px; }
+.resultado summary small { margin-left: 0; }
+.resultado summary { flex-wrap: wrap; }
+.resultado summary .lat { flex-basis: 100%; order: 2; }

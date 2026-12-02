@@ -31,6 +31,7 @@ latin/
   verbos.js           ídem para los verbos
   traduccion.js       traducción guiada: verbo, sujeto, complementos y traducción, paso a paso
   frases.js           frases de la traducción guiada, con la función de cada palabra
+  completo.js         análisis completo (morfología, sintaxis y traducción) y modo examen; lo usan completo.html y examen.html
   teoria-*.html       guías: sustantivos, verbos, pronombres, grados y numerales, adverbios, preposiciones, conjunciones
   declinaciones.js    tablas de declinaciones (modelos)
   conjugaciones.js    tablas de conjugaciones (modelos)
