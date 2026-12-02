@@ -29,6 +29,8 @@ latin/
   verbal.js           verbos y generador de formas
   sustantivos.js      configuración del ejercicio (textos, pistas, corrección)
   verbos.js           ídem para los verbos
+  traduccion.js       traducción guiada: verbo, sujeto, complementos y traducción, paso a paso
+  frases.js           frases de la traducción guiada, con la función de cada palabra
   teoria-*.html       guías: sustantivos, verbos, pronombres, grados y numerales, adverbios, preposiciones, conjunciones
   declinaciones.js    tablas de declinaciones (modelos)
   conjugaciones.js    tablas de conjugaciones (modelos)
