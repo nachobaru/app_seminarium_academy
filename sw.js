@@ -1,11 +1,11 @@
 // Guarda la Academia en el móvil para que abra sin conexión. Solo afecta a /app_seminarium_academy/.
 // Al cambiar o añadir un fichero, añádelo aquí y sube VERSION.
-const VERSION = "ac-6";
+const VERSION = "ac-7";
 const FICHEROS = ["./", "index.html", "asignaturas.js", "icono-32.png", "icono-180.png", "icono-192.png",
   "comun/estilo.css", "comun/tema.js", "comun/progreso.js", "comun/practica.js", "comun/registro-sw.js",
   "fuentes/eb-garamond-400.woff2", "fuentes/eb-garamond-600.woff2", "fuentes/eb-garamond-400-italic.woff2",
   "latin/", "latin/index.html", "latin/sustantivos.html", "latin/verbos.html", "latin/teoria-sustantivos.html", "latin/teoria-verbos.html", "latin/teoria-pronombres.html", "latin/teoria-grados.html", "latin/teoria-adverbios.html", "latin/teoria-preposiciones.html", "latin/teoria-conjunciones.html", "latin/teoria-sintaxis.html", "latin/declinaciones.html", "latin/conjugaciones.html",
-  "latin/nominal.js", "latin/verbal.js", "latin/sustantivos.js", "latin/verbos.js", "latin/traduccion.html", "latin/traduccion.js", "latin/frases.js", "latin/declinaciones.js", "latin/conjugaciones.js"];
+  "latin/nominal.js", "latin/verbal.js", "latin/sustantivos.js", "latin/verbos.js", "latin/traduccion.html", "latin/traduccion.js", "latin/frases.js", "latin/completo.html", "latin/examen.html", "latin/completo.js", "latin/declinaciones.js", "latin/conjugaciones.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FICHEROS)).then(() => self.skipWaiting()));

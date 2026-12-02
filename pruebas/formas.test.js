@@ -114,7 +114,7 @@ prueba("ninguna forma vacía ni con huecos", () => {
 });
 
 prueba("traducción guiada: las frases están bien formadas", () => {
-  const { FRASES, analizarFrase } = require("../latin/frases.js");
+  const { FRASES, analizarFrase, leerMorfo } = require("../latin/frases.js");
   const NIVEL = { CD: 1, CI: 1, CN: 1, AT: 1, CC: 1, VOC: 1, AG: 2, AA: 3, INF: 3, V: 1, S: 1 };
   const ids = new Set();
   for (const F of FRASES) {
@@ -126,6 +126,10 @@ prueba("traducción guiada: las frases están bien formadas", () => {
     assert.strictEqual(new Set(F.v).size, 4, F.id + ": hacen falta 4 traducciones del verbo distintas");
     assert.strictEqual(new Set([F.es, ...F.malas]).size, 3, F.id + ": hacen falta 3 traducciones distintas");
     assert(/\dª persona del (singular|plural)/.test(F.va), F.id + ": análisis del verbo sin persona");
+    assert.strictEqual(F.mo.length, F.la.split(" ").length, F.id + ": hace falta un análisis morfológico por palabra");
+    const M = F.mo.map(leerMorfo), P = analizarFrase(F).palabras;
+    assert(M[0] !== null, F.id + ": la primera palabra no puede ser «+»");
+    M.forEach((m, i) => { if (m && m.cat === "V") assert.strictEqual(P[i].f, "V", `${F.id}: «${P[i].w}» es verbo y no está marcado V`); });
   }
   assert(FRASES.length >= 30);
 });

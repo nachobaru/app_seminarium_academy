@@ -8,18 +8,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const barajar = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
   const NIVELES = [["1", "Oraciones simples"], ["2", "Preposiciones y pasiva"], ["3", "Ablativo absoluto e infinitivo"]];
-  /* Funciones de los complementos: [clave, nombre, desde qué nivel se ofrece, cómo reconocerla] */
-  const FUNCIONES = [
-    ["CD", "Complemento directo", 1, "va en acusativo y recibe la acción del verbo."],
-    ["CI", "Complemento indirecto", 1, "va en dativo: «a quién» o «para quién»."],
-    ["CN", "Complemento del nombre", 1, "va en genitivo y completa a un sustantivo («de…»)."],
-    ["AT", "Atributo", 1, "va en nominativo con el verbo sum y dice cómo es el sujeto."],
-    ["CC", "Circunstancial", 1, "dice dónde, cuándo, cómo o con qué: preposición o ablativo (y algunos acusativos y locativos)."],
-    ["VOC", "Vocativo", 1, "es la persona a la que se habla; va entre comas."],
-    ["AG", "Agente", 2, "en una oración pasiva, quién hace la acción: a, ab + ablativo («por…»)."],
-    ["AA", "Ablativo absoluto", 3, "un sustantivo y un participio (o dos sustantivos) en ablativo que no conciertan con nada de la oración."],
-    ["INF", "Oración de infinitivo", 3, "sujeto en acusativo y verbo en infinitivo, tras un verbo de decir, saber, ver o creer («que…»)."],
-  ];
+  /* FUNCIONES (las funciones de los complementos) está en frases.js */
   const FN = Object.fromEntries(FUNCIONES.map(([k, n, , d]) => [k, { n, d }]));
   const PERSONA = { "1singular": "yo", "2singular": "tú", "3singular": "él o ella", "1plural": "nosotros", "2plural": "vosotros", "3plural": "ellos" };
   const PASO = { verbo: "Verbo", sujeto: "Sujeto", comp: "Complementos", trad: "Traducción" };
