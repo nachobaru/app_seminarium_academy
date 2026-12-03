@@ -130,6 +130,10 @@ prueba("frases de clase: bien formadas", () => {
     assert(F.es && F.es.length > 10, F.id + ": sin traducción");
   }
   assert(FRASES_CLASE.length >= 50);
+  const { OBRAS_CLASE } = require("../latin/frases-clase.js");
+  const todos = OBRAS_CLASE.flatMap((o) => o[2]);
+  assert.strictEqual(new Set(todos).size, todos.length, "una frase en dos textos");
+  assert.deepStrictEqual([...todos].sort(), FRASES_CLASE.map((F) => F.id).sort(), "todas las frases deben estar en un texto");
 });
 
 prueba("traducción guiada: las frases están bien formadas", () => {

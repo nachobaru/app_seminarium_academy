@@ -194,6 +194,7 @@
       <section class="panel" id="progreso" hidden><h3>Mi progreso</h3><div id="progreso-in"></div></section>`;
     barra.innerHTML = `<div class="in"><button type="button" id="b-pista">Pista</button><button type="button" id="b-saltar">Otra frase</button><button type="button" class="principal" id="b-principal">Comprobar</button></div>`;
     const repaso = () => est.seccion === "repaso";
+    if (new URLSearchParams(location.search).get("f")) { const e = document.querySelector(".enlace-teoria"); if (e) e.insertAdjacentHTML("afterbegin", `<a href="frases-clase.html">← Elegir otra frase de clase</a> · `); }
     function bolsa() {
       if (repaso()) { const fa = PROGRESO.de(ID).fallos; return TODAS.filter((F) => fa[F.id]); }
       return TODAS.filter((F) => !est.niveles.length || est.niveles.includes(String(F.n)));
@@ -203,7 +204,9 @@
       $("salida").innerHTML = ""; $("hechos").innerHTML = "";
       if (!b.length) { est.S = null; pintar(); return; }
       const nuevas = b.filter((F) => !est.recientes.includes(F.id));
-      const F = barajar(nuevas.length ? nuevas : b)[0];
+      const pedida = !est.pedida && TODAS.find((x) => x.id === new URLSearchParams(location.search).get("f"));
+      est.pedida = true;
+      const F = pedida || barajar(nuevas.length ? nuevas : b)[0];
       est.recientes = [F.id, ...est.recientes].slice(0, Math.min(8, Math.floor(b.length / 2)));
       est.S = nuevaFrase(F);
       pintar();

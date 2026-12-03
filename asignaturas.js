@@ -22,6 +22,7 @@ const ASIGNATURAS = [
       { id: "latin-verbos", nombre: "Tiempos verbales", inicial: "V", desc: "Persona, tiempo, modo y voz. Con deponentes e irregulares.", url: "verbos.html" },
       { id: "latin-traduccion", nombre: "Traducción guiada", inicial: "T", desc: "Frases cortas paso a paso: verbo, sujeto, complementos y traducción.", url: "traduccion.html" },
       { id: "latin-completo", nombre: "Análisis completo", inicial: "A", desc: "Como en el examen: morfología, sintaxis y traducción de cada frase. Con pistas.", url: "completo.html" },
+      { nombre: "Frases de clase", inicial: "F", desc: "Elige qué frase de clase analizar, ordenadas por el texto al que pertenecen.", url: "frases-clase.html" },
       { id: "latin-examen", nombre: "Modo examen", inicial: "E", desc: "3 o 5 frases sin pistas, con cronómetro y nota sobre 10.", url: "examen.html" },
     ] },
   { id: "logica", nombre: "Lógica", inicial: "Lg", desc: "Introducción a la Filosofía: deducción natural con las reglas de clase.", url: "logica/",
