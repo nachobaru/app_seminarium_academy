@@ -10,6 +10,10 @@ Se publica en https://nachobaru.github.io/app_seminarium_academy/ y se abre desd
   - *Teoría*: guías para principiantes (sustantivos y verbos) y tablas de declinaciones y conjugaciones por modelos.
   - *Práctica*: sustantivos y adjetivos (caso, número y género) y tiempos verbales (persona, tiempo, modo y voz;
     con imperativo, deponentes e irregulares: sum, possum, eo, volo).
+- **Lógica** (`logica/`), Introducción a la Filosofía (ISET):
+  - *Teoría*: guía de reglas de inferencia (básicas, derivadas y con supuesto), sacada del catálogo de `reglas.js`.
+  - *Práctica*: deducción natural. Se escriben los pasos con su regla y líneas, p. ej. `SD(1,4)`; corrección al
+    final o cada paso, pista graduada y cualquier deducción válida. «Reglas dadas» elige con qué reglas se practica.
 - Cada ejercicio tiene tres secciones: **Practicar**, **Repasar fallos** y **Mi progreso**.
 - Dos modos en cada ejercicio: **Analizar** (te dan la forma) y **Escribir** (te piden la forma y la escribes).
 - **Progreso guardado en el móvil** (`localStorage`, clave `academia.v1`): aciertos por caso, tiempo, conjugación…,
@@ -36,7 +40,13 @@ latin/
   (las guías usan comun/guia.js: índice, apartados plegables, progreso de lectura y favoritos en comun/favoritos.js)
   declinaciones.js    tablas de declinaciones (modelos)
   conjugaciones.js    tablas de conjugaciones (modelos)
-pruebas/              comprobación de las formas (node pruebas/formas.test.js)
+logica/
+  formulas.js         leer fórmulas (también «p y q -> no r»), pintarlas y compararlas por árbol
+  reglas.js           catálogo de reglas (esquemas con A, B…), verificador de líneas y buscador de pistas
+  ejercicios.js       banco de ejercicios con su solución de referencia
+  deduccion.js        el ejercicio (deduccion.html)
+  guia-reglas.js      tablas de la guía de reglas (teoria-reglas.html), a partir del catálogo
+pruebas/              node pruebas/formas.test.js (latín) y node pruebas/logica.test.js (lógica)
 sw.js                 caché sin conexión: al añadir o cambiar ficheros, súbele la VERSION (y la ?v= de las páginas)
 ```
 

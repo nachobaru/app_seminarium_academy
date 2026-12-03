@@ -24,6 +24,13 @@ const ASIGNATURAS = [
       { id: "latin-completo", nombre: "Análisis completo", inicial: "A", desc: "Como en el examen: morfología, sintaxis y traducción de cada frase. Con pistas.", url: "completo.html" },
       { id: "latin-examen", nombre: "Modo examen", inicial: "E", desc: "3 o 5 frases sin pistas, con cronómetro y nota sobre 10.", url: "examen.html" },
     ] },
+  { id: "logica", nombre: "Lógica", inicial: "Lg", desc: "Introducción a la Filosofía: deducción natural con las reglas de clase.", url: "logica/",
+    guias: [
+      { nombre: "Reglas de inferencia", inicial: "R", desc: "Básicas, derivadas y con supuesto, con sus siglas y cómo buscar la deducción.", url: "teoria-reglas.html" },
+    ],
+    practica: [
+      { id: "logica-deduccion", nombre: "Deducción natural", inicial: "⊢", desc: "Escribe los pasos con su regla y las líneas que usa. Con pistas y corrección.", url: "deduccion.html" },
+    ] },
 ];
 
 /* Pinta tarjetas con el avance guardado en este móvil */

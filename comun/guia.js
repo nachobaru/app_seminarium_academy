@@ -3,7 +3,7 @@
    - cada apartado (un h2 y lo que le sigue) se puede plegar, y empiezan cerrados;
    - índice fijo: desplegable arriba en el móvil y a un lado en el PC, marcando el apartado en el que estás;
    - barra de progreso de lectura arriba y botón «volver arriba»;
-   - estrella en cada apartado para guardarlo en favoritos (favoritos.js), que salen en la portada de Latín. */
+   - estrella en cada apartado para guardarlo en favoritos (favoritos.js), que salen en la portada de su asignatura. */
 (function () {
   const art = document.querySelector("article.teoria");
   if (!art) return;
@@ -11,6 +11,7 @@
   if (!h2s.length) return;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pagina = location.pathname.split("/").pop() || "index.html";
+  const asignatura = location.pathname.split("/").slice(-2, -1)[0] || "latin"; // carpeta: latin, logica…
   const guia = (document.querySelector(".marca h1") || {}).textContent || document.title;
   const slug = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/^\d+\.\s*/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const ESTRELLA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
@@ -98,7 +99,7 @@
     if (fav) {
       ev.preventDefault(); // que no pliegue el apartado
       const a = apartados.find((x) => x.id === fav.dataset.fav);
-      FAVORITOS.alternar({ u: pagina, id: a.id, t: a.t, g: guia });
+      FAVORITOS.alternar({ u: pagina, id: a.id, t: a.t, g: guia, a: asignatura });
       pintarFavs(); return;
     }
     const ir = ev.target.closest("[data-ir]");
