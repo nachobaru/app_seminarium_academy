@@ -209,7 +209,7 @@
     function pintarProgreso() {
       const p = PROGRESO.de(ID), nf = Object.keys(p.fallos).length;
       let h = p.n ? `<p>Has analizado <b>${p.n}</b> frase${p.n > 1 ? "s" : ""}, con una nota media de <b>${nota((p.notas || 0) / p.n)}</b>. Con 7 o más: <b>${p.ok}</b>${p.pista ? ` (${p.pista} con pista)` : ""}.</p>`
-        : `<p class="suave">Aún no has practicado aquí. Lo que hagas (también en el modo examen) se guarda en este móvil.</p>`;
+        : `<p class="suave">Aún no has practicado aquí. Lo que hagas (también en el modo examen) se guarda ${MARCA.aqui}.</p>`;
       for (const [g, tit, orden] of [["Fase", "Por fases (aciertos)", FASES], ["Nivel", "Por nivel (frases con 7 o más sin pista)", NIVELES.map(([v]) => "Nivel " + v)]]) {
         const filas = orden.map((v) => [v, ...(p.cats[g + "|" + v] || [])]).filter((f) => f.length === 3);
         if (!filas.length) continue;
@@ -224,7 +224,7 @@
     function pintar() {
       $("filtros").innerHTML = `<div class="lab">Nivel</div><div class="fila">${NIVELES.map(([v, l]) =>
         `<button type="button" class="ch mini" data-nivel="${v}" aria-pressed="${est.niveles.includes(v)}">${v} · ${esc(l)}</button>`).join("")}</div>
-        <p class="suave" style="margin:8px 0 0">Sin nada marcado, entran todas. Se guarda en este móvil.</p>`;
+        <p class="suave" style="margin:8px 0 0">Sin nada marcado, entran todas. Se guarda ${MARCA.aqui}.</p>`;
       $("resumen-filtros").textContent = est.niveles.length ? "Nivel " + [...est.niveles].sort().join(", ") : "Todo";
       pintarProgreso();
       const nf = Object.keys(PROGRESO.de(ID).fallos).length;
