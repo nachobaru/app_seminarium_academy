@@ -304,10 +304,19 @@ a.ch[aria-current=true] .gen { color: #f3dede; }
 .premisas { list-style: none; padding: 0; margin: 4px 0 0; }
 .premisas li, .concl { display: flex; align-items: baseline; gap: 10px; margin: 2px 0; }
 .premisas .num, .concl .num, .deduccion .num { flex: none; min-width: 2.6em; text-align: right; color: var(--suave); font-variant-numeric: tabular-nums; }
-.concl { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid var(--borde); }
-.concl .num { color: var(--granate); font-weight: 700; font-size: 1.15rem; }
+/* Como en papel: la conclusión arriba a la derecha; las premisas y los pasos, una sola lista numerada */
+.cab-ded { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.cab-ded .nivel-frase { text-align: left; margin: 6px 0 0; flex: 1 1 8em; }
+.concl { margin: 0 0 0 auto; gap: 6px; padding: 2px 10px; border: 1.5px solid var(--granate); border-radius: 10px; max-width: 100%; }
+.concl .num { min-width: 0; color: var(--granate); font-weight: 700; font-size: 1.15rem; }
 .concl .fml { color: var(--granate); }
-.concl small { margin-left: auto; color: var(--suave); font-size: .82rem; white-space: nowrap; }
+.ficha .premisas li { padding-left: 7px; }
+.ficha .deduccion { margin: 0; }
+.ficha .deduccion .linea { background: none; border: 0; border-left: 3px solid transparent; border-radius: 6px; padding: 0 0 0 4px; margin: 2px 0; }
+.ficha .deduccion .linea.ok { border-left-color: var(--bien); } .ficha .deduccion .linea.ko { border-left-color: var(--mal); }
+.ficha .deduccion .linea.editando { background: var(--oro-claro); }
+.ficha .fila-linea { align-items: baseline; gap: 10px; }
+.ficha .fila-linea .mini-b { align-self: center; width: 32px; height: 32px; }
 .paso-n { margin: 8px 0 0; text-align: center; font-size: .82rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--oro-tinta); }
 .deduccion { list-style: none; padding: 0; margin: 0 0 10px; }
 .deduccion .linea { background: var(--tarjeta); border: 1px solid var(--borde); border-left: 4px solid var(--borde); border-radius: 10px; padding: 4px 6px 4px 4px; margin: 0 0 6px; }
