@@ -317,6 +317,13 @@ a.ch[aria-current=true] .gen { color: #f3dede; }
 .ficha .deduccion .linea.editando { background: var(--oro-claro); }
 .ficha .fila-linea { align-items: baseline; gap: 10px; }
 .ficha .fila-linea .mini-b { align-self: center; width: 32px; height: 32px; }
+/* Huecos de los pasos previstos, como en la hoja: el que toca rellenar se ve en dorado y se llena al escribir */
+.ficha .deduccion .linea.hueco .fila-linea { min-height: 1.8em; }
+.linea.hueco .fml { flex: 1; min-width: 0; min-height: 1.3em; border-bottom: 1.5px dotted var(--borde); }
+.linea.hueco .just:empty { display: none; }
+.linea.hueco.actual { cursor: pointer; }
+.linea.hueco.actual .num { color: var(--oro-tinta); font-weight: 700; }
+.linea.hueco.actual .fml { border-bottom: 2px solid var(--oro); }
 .paso-n { margin: 8px 0 0; text-align: center; font-size: .82rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--oro-tinta); }
 .deduccion { list-style: none; padding: 0; margin: 0 0 10px; }
 .deduccion .linea { background: var(--tarjeta); border: 1px solid var(--borde); border-left: 4px solid var(--borde); border-radius: 10px; padding: 4px 6px 4px 4px; margin: 0 0 6px; }

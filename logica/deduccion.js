@@ -140,8 +140,28 @@
         <div class="fila-linea"><span class="num">${P + k + 1}.</span><span class="fml">${esc(pinta(l.f))}</span><span class="just">${esc(R.cita(l.regla, l.citas))}</span>${
           est.hecho ? "" : `<button type="button" class="mini-b" data-editar="${k}" aria-label="Editar la línea ${P + k + 1}">✎</button><button type="button" class="mini-b" data-borrar="${k}" aria-label="Borrar la línea ${P + k + 1}">✕</button>`}</div>${
         m ? `<p class="expl">${m.ok ? "✓" : "✗"} ${esc(m.ok ? "Bien." : m.msg)}</p>` : ""}</li>`;
-    }).join("");
-    $("lineas").hidden = !est.pasos.length;
+    }).join("") + huecos();
+    $("lineas").hidden = !$("lineas").children.length;
+    actualizarHueco();
+  }
+  /* Como en la hoja: los huecos de los pasos previstos que faltan. El primero se va rellenando con lo que se escribe
+     en el editor; si hacen falta más pasos que los previstos, siempre queda un hueco más. */
+  function huecos() {
+    if (est.hecho) return "";
+    const P = est.E.premisas.length, n = est.pasos.length, hasta = Math.max(est.E.pasos, n + 1);
+    let h = "";
+    for (let k = n; k < hasta; k++) {
+      const actual = k === n && est.ed.k < 0;
+      h += `<li class="linea hueco${actual ? " actual" : ""}"${actual ? ' data-hueco="1"' : ""}><div class="fila-linea"><span class="num">${P + k + 1}.</span><span class="fml"${actual ? ' id="hueco-f"' : ""}></span><span class="just"${actual ? ' id="hueco-j"' : ""}></span></div></li>`;
+    }
+    return h;
+  }
+  function actualizarHueco() {
+    const hf = $("hueco-f"), hj = $("hueco-j");
+    if (!hf) return;
+    const ed = est.ed, l = ed.f.trim() ? F.probar(ed.f) : null;
+    hf.textContent = l && l.f ? F.pintar(l.f) : ed.f;
+    hj.textContent = ed.regla || ed.citas.length ? R.cita(ed.regla || "?", ed.citas) : "";
   }
   /* Las variables del ejercicio en la botonera (al menos cinco: si faltan, se completan con p, q, r, s, t) */
   function variables() {
@@ -174,6 +194,7 @@
       <div class="fila botones-ed"><button type="button" class="boton-grande" id="b-anadir">${ed.k >= 0 ? "Guardar la línea" : "Añadir paso"}</button>${
         ed.k >= 0 ? '<button type="button" class="ch" id="b-cancelar">Cancelar</button>' : ""}</div>`;
     $("editor").hidden = est.hecho;
+    actualizarHueco();
   }
   function pintar() {
     pintarFiltros(); pintarProgreso();
@@ -334,7 +355,11 @@
   /* ---------- eventos ---------- */
   raiz.addEventListener("click", (ev) => {
     const b = ev.target.closest("button");
-    if (!b) return;
+    if (!b) {
+      // Tocar el hueco que toca rellenar lleva al editor
+      if (ev.target.closest("[data-hueco]")) requestAnimationFrame(() => $("editor").scrollIntoView({ behavior: suave(), block: "nearest" }));
+      return;
+    }
     const d = b.dataset;
     if (d.seccion) {
       if (est.seccion === d.seccion) return;
@@ -387,6 +412,7 @@
     const r = est.ed.f.trim() ? F.probar(est.ed.f) : null, p = raiz.querySelector(".lectura");
     p.className = "lectura" + (r && r.error ? " t-mal" : "");
     p.textContent = !r ? "Toca los botones o escribe: «y», «o», «->», «<->», «no»." : r.error ? r.error : "Se lee: " + F.pintar(r.f);
+    actualizarHueco();
   });
   for (const t of ["keyup", "click", "select", "focus"]) raiz.addEventListener(t, (ev) => {
     if (ev.target.id === "f-in") cursor = [ev.target.selectionStart, ev.target.selectionEnd];
