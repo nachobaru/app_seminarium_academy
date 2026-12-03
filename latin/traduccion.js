@@ -67,13 +67,13 @@
   function pintarFiltros() {
     $("filtros").innerHTML = `<div class="lab">Nivel</div><div class="fila">${NIVELES.map(([v, l]) =>
       `<button type="button" class="ch mini" data-nivel="${v}" aria-pressed="${est.niveles.includes(v)}">${v} · ${esc(l)}</button>`).join("")}</div>
-      <p class="suave" style="margin:8px 0 0">Sin nada marcado, entran todas. Se guarda en este móvil.</p>`;
+      <p class="suave" style="margin:8px 0 0">Sin nada marcado, entran todas. Se guarda ${MARCA.aqui}.</p>`;
     $("resumen-filtros").textContent = est.niveles.length ? "Nivel " + [...est.niveles].sort().join(", ") : "Todo";
   }
   function pintarProgreso() {
     const p = PROGRESO.de(ID), nf = Object.keys(p.fallos).length;
     let h = p.n ? `<p>Has hecho <b>${p.n}</b> frase${p.n > 1 ? "s" : ""} y acertado <b>${p.ok}</b>${p.pista ? ` (${p.pista} con pista)` : ""}. Mejor racha sin fallos ni pistas: <b>${p.mejor}</b>.</p>`
-      : `<p class="suave">Aún no has practicado aquí. Lo que hagas se guarda en este móvil.</p>`;
+      : `<p class="suave">Aún no has practicado aquí. Lo que hagas se guarda ${MARCA.aqui}.</p>`;
     const orden = { Paso: Object.values(PASO), Nivel: NIVELES.map(([v]) => "Nivel " + v) };
     for (const g of ["Paso", "Nivel"]) {
       const filas = orden[g].map((v) => [v, ...(p.cats[g + "|" + v] || [])]).filter((f) => f.length === 3);

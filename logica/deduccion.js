@@ -106,14 +106,14 @@
         ? [...new Set(BANCO.map((E) => E.tema))].map((t) => `<p class="sub-lab">${esc(t)}</p>` + chips("ir", BANCO.map((E, i) => [E, i]).filter(([E]) => E.tema === t)
           .map(([E, i]) => [E.id, `${i + 1}${est.hechos.includes(E.id) ? " ✓" : ""}`, !ok.includes(E)]), (v) => est.E && v === est.E.id)).join("")
         : chips("ir", BANCO.map((E, i) => [E.id, `${i + 1}${est.hechos.includes(E.id) ? " ✓" : ""}`, !ok.includes(E)]), (v) => est.E && v === est.E.id))
-      + `<p class="suave" style="margin:8px 0 0">Con estas reglas hay <b>${ok.length}</b> de ${BANCO.length} ejercicios. ✓ = hecho bien. Se guarda en este móvil.</p>`;
+      + `<p class="suave" style="margin:8px 0 0">Con estas reglas hay <b>${ok.length}</b> de ${BANCO.length} ejercicios. ✓ = hecho bien. Se guarda ${MARCA.aqui}.</p>`;
     const nd = est.activas.length, clase = nd === R.DADAS.length && R.DADAS.every((id) => est.activas.includes(id));
     $("resumen-filtros").textContent = `${est.modo === "paso" ? "Cada paso" : "Al final"} · ${clase ? "reglas de clase" : nd + " reglas"}`;
   }
   function pintarProgreso() {
     const p = PROGRESO.de(ID), nf = Object.keys(p.fallos).length;
     let h = p.n ? `<p>Has hecho <b>${p.n}</b> ejercicio${p.n > 1 ? "s" : ""} y acertado <b>${p.ok}</b>${p.pista ? ` (${p.pista} con pista)` : ""}. Mejor racha sin fallos ni pistas: <b>${p.mejor}</b>. Distintos hechos bien: <b>${est.hechos.length}</b> de ${BANCO.length}.</p>`
-      : `<p class="suave">Aún no has practicado aquí. Lo que hagas se guarda en este móvil.</p>`;
+      : `<p class="suave">Aún no has practicado aquí. Lo que hagas se guarda ${MARCA.aqui}.</p>`;
     const filas = R.CATALOGO.map((Q) => [Q.sigla, ...(p.cats["Regla|" + Q.sigla] || [])]).filter((f) => f.length === 3);
     if (filas.length) {
       h += `<div class="lab">Por reglas</div><div class="barras">` + filas.map(([v, ok, n]) => {

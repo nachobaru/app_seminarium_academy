@@ -84,7 +84,7 @@ function crearPractica(cfg) {
         f.opciones.map(([v, l]) => `<option value="${esc(v)}"${est.filtros[f.id] === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
       return `<div class="lab">${esc(f.titulo)}</div><div class="fila">${f.opciones.map(([v, l]) =>
         `<button type="button" class="ch mini" data-filtro="${f.id}" data-v="${esc(v)}" aria-pressed="${est.filtros[f.id].includes(v)}">${esc(l)}</button>`).join("")}</div>`;
-    }).join("") + `<p class="suave" style="margin:8px 0 0">Sin nada marcado en un grupo, entra todo. Se guarda en este móvil.</p>`;
+    }).join("") + `<p class="suave" style="margin:8px 0 0">Sin nada marcado en un grupo, entra todo. Se guarda ${MARCA.aqui}.</p>`;
     const partes = cfg.filtros.map((f) => {
       const v = est.filtros[f.id];
       if (f.tipo === "lista") return v ? (f.opciones.find((o) => o[0] === v) || [, ""])[1] : "";
@@ -95,7 +95,7 @@ function crearPractica(cfg) {
   function pintarProgreso() {
     const p = PROGRESO.de(cfg.id), nf = Object.keys(p.fallos).length;
     let h = p.n ? `<p>Has hecho <b>${p.n}</b> y acertado <b>${p.ok}</b>${p.pista ? ` (${p.pista} con pista)` : ""}. Mejor racha sin fallos ni pistas: <b>${p.mejor}</b>.</p>`
-      : `<p class="suave">Aún no has practicado aquí. Lo que hagas se guarda en este móvil.</p>`;
+      : `<p class="suave">Aún no has practicado aquí. Lo que hagas se guarda ${MARCA.aqui}.</p>`;
     const grupos = {};
     for (const [k, [ok, n]] of Object.entries(p.cats)) { const [g, v] = k.split("|"); (grupos[g] = grupos[g] || []).push([v, ok, n]); }
     for (const g of cfg.gruposProgreso || Object.keys(grupos)) {

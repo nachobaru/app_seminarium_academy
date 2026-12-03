@@ -1,4 +1,4 @@
-/* Academia · Seminarium. Misma paleta que Seminarium y Liturgia: papel marfil, granate y oro. */
+/* Academia · Seminarium. Misma paleta que Seminarium y Liturgia: papel marfil, granate y oro. ISET Academy: azul y oro (al final). */
 /* EB Garamond (licencia OFL, fuentes/OFL.txt), incluida para que funcione sin conexión */
 @font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url(../fuentes/eb-garamond-400.woff2) format("woff2"); }
 @font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url(../fuentes/eb-garamond-600.woff2) format("woff2"); }
@@ -385,3 +385,23 @@ a.ch[aria-current=true] .gen { color: #f3dede; }
 .etq.pend { border: 1px dashed var(--suave); color: var(--suave); }
 .etq.basica { background: var(--granate); color: #fff; }
 .etq.derivada { border: 1px solid var(--borde); color: var(--suave); }
+
+/* ---------- ISET Academy (iset/): el mismo contenido en azul y oro, sin Seminarium (comun/marca.js) ----------
+   «--granate» es el color principal: aquí vale azul. Los oscuros tienen más especificidad para ganar al claro. */
+:root[data-marca=iset] { --granate: #1f4180; --granate-2: #142c58; --papel: #f4f2ec; --borde: #dcd8cc; }
+@media (prefers-color-scheme: dark) {
+  :root[data-marca=iset]:not([data-tema=claro]) { --granate: #5a86d8; --papel: #0f141d; --tarjeta: #18202d; --borde: #2a3446; }
+}
+:root[data-marca=iset][data-tema=oscuro] { --granate: #5a86d8; --papel: #0f141d; --tarjeta: #18202d; --borde: #2a3446; }
+:root[data-marca=iset] header.top { background: linear-gradient(135deg, #10244a, #1f4180); }
+:root[data-marca=iset] .tarjeta .ico { background: linear-gradient(135deg, #142c58, #24498c); }
+:root[data-marca=iset] a.ch[aria-current=true] .gen { color: #dfe7f6; }
+/* Portada de ISET Academy: sin barra de volver; en el ordenador, más ancha y con las asignaturas en columnas */
+.portada-iset header.top .top-in { padding-top: calc(14px + env(safe-area-inset-top)); padding-bottom: 14px; }
+.portada-iset .marca h1 { font-size: 1.9rem; }
+.portada-iset .marca h1 span { color: #e7c983; }
+@media (min-width: 1000px) {
+  .portada-iset header.top .top-in, .portada-iset main { max-width: 980px; }
+  .portada-iset .marca h1 { font-size: 2.3rem; }
+  .portada-iset .logo { width: 56px; height: 56px; }
+}

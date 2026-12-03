@@ -4,6 +4,19 @@ Sección académica de Seminarium (Seminario Metropolitano de Oviedo): ejercicio
 Se publica en https://nachobaru.github.io/app_seminarium_academy/ y se abre desde la pestaña «Apps» de Seminarium
 (también dentro de la app Android). Sin servidor ni dependencias externas: HTML, CSS y JavaScript sin compilar.
 
+## ISET Academy (segunda entrada)
+
+El mismo contenido, con otra cara, para compañeros de clase que no usan Seminarium:
+https://nachobaru.github.io/app_seminarium_academy/iset/
+
+- Azul y oro, logo propio (`iset/icono-*.png`; bocetos en `iset/logos/`), sin botón de volver a Seminarium ni nada del Seminario.
+- Se instala como app desde esa portada (`iset/manifest.webmanifest`) y se ve bien en el ordenador.
+- Cómo funciona: `comun/marca.js` (en el `<head>` de todas las páginas) guarda en `academia.marca` por qué portada se
+  entró: `iset/` pone «iset» y la portada de siempre lo quita. Con «iset», las páginas de dentro se pintan en azul
+  (`:root[data-marca=iset]` en `comun/estilo.css`) y cambia los textos (subtítulo, «Volver a…», iconos).
+- Contenido nuevo: se escribe una sola vez y sale en las dos. En textos que se pintan desde JS, para decir dónde se
+  guarda el progreso, usar `${MARCA.aqui}` («en este móvil» / «en este dispositivo»).
+
 ## Qué hay
 
 - **Latín** (`latin/`), basado en los ejercicios de un compañero del Seminario. Dos partes:
@@ -26,8 +39,9 @@ Se publica en https://nachobaru.github.io/app_seminarium_academy/ y se abre desd
 
 ```
 index.html            portada de la Academia (asignaturas)
+iset/                 portada de ISET Academy, sus iconos y su manifiesto
 asignaturas.js        lista de asignaturas y ejercicios
-comun/                estilo, tema, progreso y el motor de práctica (practica.js), comunes a todas las asignaturas
+comun/                estilo, tema, marca (Seminarium / ISET), progreso y el motor de práctica (practica.js), comunes a todas las asignaturas
 fuentes/              EB Garamond (licencia OFL)
 latin/
   nominal.js          vocabulario y terminaciones de sustantivos y adjetivos
