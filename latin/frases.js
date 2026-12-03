@@ -128,12 +128,14 @@ const FUNCIONES = [
   ["AG", "Agente", 2, "en una oración pasiva, quién hace la acción: a, ab + ablativo («por…»)."],
   ["AA", "Ablativo absoluto", 3, "un sustantivo y un participio (o dos sustantivos) en ablativo que no conciertan con nada de la oración."],
   ["INF", "Oración de infinitivo", 3, "sujeto en acusativo y verbo en infinitivo, tras un verbo de decir, saber, ver o creer («que…»)."],
+  ["APOS", "Aposición", 4, "sustantivo que explica a otro y va en el mismo caso, normalmente entre comas."],
+  ["NX", "Nexo o partícula", 4, "conjunción, negación o adverbio suelto (et, ut, si, non, enim…): no tiene otra función."],
 ];
 
 /* Morfología: categorías y rasgos que se piden de cada una, en el orden en que se escriben en «mo» */
-const CATEGORIAS = [["N", "Sustantivo"], ["A", "Adjetivo"], ["Pr", "Pronombre"], ["V", "Verbo"], ["Inf", "Infinitivo"], ["Pt", "Participio"], ["Prep", "Preposición"], ["Adv", "Adverbio"], ["Conj", "Conjunción"]];
+const CATEGORIAS = [["N", "Sustantivo"], ["A", "Adjetivo"], ["Pr", "Pronombre"], ["V", "Verbo"], ["Inf", "Infinitivo"], ["Pt", "Participio"], ["Prep", "Preposición"], ["Adv", "Adverbio"], ["Conj", "Conjunción"], ["Ger", "Gerundio"]];
 const RASGOS = { N: ["caso", "numero", "genero"], A: ["caso", "numero", "genero"], Pr: ["caso", "numero", "genero"], Pt: ["caso", "numero", "genero", "tiempoP"],
-  V: ["persona", "numero", "tiempo", "modo", "voz"], Inf: ["tiempoP", "voz"], Prep: [], Adv: [], Conj: [] };
+  V: ["persona", "numero", "tiempo", "modo", "voz"], Inf: ["tiempoP", "voz"], Ger: ["caso"], Prep: [], Adv: [], Conj: [] };
 const RASGO_TITULO = { caso: "Caso", numero: "Número", genero: "Género", persona: "Persona", tiempo: "Tiempo", tiempoP: "Tiempo", modo: "Modo", voz: "Voz" };
 const RASGO_OPCIONES = {
   caso: [["nom", "Nominativo"], ["voc", "Vocativo"], ["ac", "Acusativo"], ["gen", "Genitivo"], ["dat", "Dativo"], ["abl", "Ablativo"], ["loc", "Locativo"]],

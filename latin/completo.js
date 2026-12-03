@@ -13,10 +13,11 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const barajar = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
   const nota = (x) => (x == null ? "–" : (Math.round(x * 10) / 10).toLocaleString("es-ES"));
-  const NIVELES = [["1", "Oraciones simples"], ["2", "Preposiciones y pasiva"], ["3", "Ablativo absoluto e infinitivo"]];
+  const NIVELES = [["1", "Oraciones simples"], ["2", "Preposiciones y pasiva"], ["3", "Ablativo absoluto e infinitivo"], ["4", "Frases de clase"]];
+  const TODAS = FRASES.concat(FRASES_CLASE);
   const FASES = ["Morfología", "Sintaxis", "Traducción"];
   const FN = Object.fromEntries([["V", "Verbo"], ["S", "Sujeto"], ...FUNCIONES.map(([k, n]) => [k, n])]);
-  const FN_CORTA = { V: "Verbo", S: "Sujeto", CD: "CD", CI: "CI", CN: "CN", AT: "Atrib.", CC: "CC", VOC: "Voc.", AG: "Agente", AA: "Abl. abs.", INF: "Or. inf." };
+  const FN_CORTA = { V: "Verbo", S: "Sujeto", CD: "CD", CI: "CI", CN: "CN", AT: "Atrib.", CC: "CC", VOC: "Voc.", AG: "Agente", AA: "Abl. abs.", INF: "Or. inf.", APOS: "Apos.", NX: "Nexo" };
   const CAT = Object.fromEntries(CATEGORIAS);
   const etq = (k, v) => (RASGO_OPCIONES[k].find((x) => x[0] === v) || [, v])[1];
   const textoMorfo = (m) => [CAT[m.cat], ...Object.entries(m.r).map(([k, v]) => etq(k, v).toLowerCase())].join(", ");
@@ -104,7 +105,7 @@
     return `<div class="tabla ancha"><table class="usos"><caption>Sintaxis</caption>${filas}</table></div>`;
   }
   function corrTrad(S, conAuto) {
-    return `<div class="caja"><p><b>Traducción:</b> «${esc(S.F.es)}»</p>${S.t ? `<p>Tú: «${esc(S.t)}»</p>` : `<p class="t-mal">No escribiste traducción.</p>`}${S.F.nota ? `<p class="suave">${esc(S.F.nota)}</p>` : ""}${
+    return `<div class="caja"><p><b>Traducción:</b> «${esc(S.F.es)}»</p>${S.F.propuesta ? `<p class="suave">Esta traducción es una propuesta: no es literalmente la de tus apuntes de clase.</p>` : ""}${S.t ? `<p>Tú: «${esc(S.t)}»</p>` : `<p class="t-mal">No escribiste traducción.</p>`}${S.F.nota ? `<p class="suave">${esc(S.F.nota)}</p>` : ""}${
       conAuto ? `<div class="lab">¿Cómo te ha salido?</div>` + chips("auto", [["1", "Bien"], ["0.5", "Regular"], ["0", "Mal"]], S.auto == null ? null : String(S.auto), false) : ""}</div>`;
   }
 
@@ -124,6 +125,7 @@
       return `«${p.w}»: ${FN[p.f]}.`;
     }
     S.pt++;
+    if (!S.F.malas) return S.F.nota || "Traduce por cláusulas: primero cada verbo con su sujeto, luego los complementos.";
     if (S.pt === 1) return `El verbo se traduce «${S.F.v[0]}».` + (S.F.nota ? " " + S.F.nota : "");
     return "Una de estas es la buena: " + barajar([S.F.es, ...S.F.malas]).map((x) => `«${x}»`).join(" · ");
   }
@@ -193,8 +195,8 @@
     barra.innerHTML = `<div class="in"><button type="button" id="b-pista">Pista</button><button type="button" id="b-saltar">Otra frase</button><button type="button" class="principal" id="b-principal">Comprobar</button></div>`;
     const repaso = () => est.seccion === "repaso";
     function bolsa() {
-      if (repaso()) { const fa = PROGRESO.de(ID).fallos; return FRASES.filter((F) => fa[F.id]); }
-      return FRASES.filter((F) => !est.niveles.length || est.niveles.includes(String(F.n)));
+      if (repaso()) { const fa = PROGRESO.de(ID).fallos; return TODAS.filter((F) => fa[F.id]); }
+      return TODAS.filter((F) => !est.niveles.length || est.niveles.includes(String(F.n)));
     }
     function siguiente() {
       const b = bolsa();
@@ -336,7 +338,7 @@
     }
     function empezar() {
       PROGRESO.ajustes(ID_EX, { n: est.n, niveles: est.niveles, min: est.min });
-      let b = FRASES.filter((F) => !est.niveles.length || est.niveles.includes(String(F.n)));
+      let b = TODAS.filter((F) => !est.niveles.length || est.niveles.includes(String(F.n)));
       est.lista = barajar(b).slice(0, est.n).sort((x, y) => x.n - y.n).map(nuevaFrase);
       est.k = 0; est.terminado = false; est.guardado = false;
       est.fin = est.min ? Date.now() + est.min * 60000 : 0;

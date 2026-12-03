@@ -113,6 +113,25 @@ prueba("ninguna forma vacía ni con huecos", () => {
   for (const e of [...N.FORMAS_NOMINALES.flat(), ...V.FORMAS_VERBALES.flat()]) assert(e.w && !/\s{2}|^\s|\s$|undefined/.test(e.w), JSON.stringify(e));
 });
 
+prueba("frases de clase: bien formadas", () => {
+  const { FRASES, analizarFrase, leerMorfo, FUNCIONES } = require("../latin/frases.js");
+  const { FRASES_CLASE } = require("../latin/frases-clase.js");
+  const ok = new Set(["V", "S", ...FUNCIONES.map((f) => f[0])]), ids = new Set(FRASES.map((F) => F.id));
+  for (const F of FRASES_CLASE) {
+    assert(!ids.has(F.id), "id repetido " + F.id); ids.add(F.id);
+    assert.strictEqual(F.n, 4, F.id);
+    const { palabras, grupos } = analizarFrase(F);
+    for (const g of grupos) assert(ok.has(g.f), `${F.id}: función desconocida ${g.f}`);
+    assert.strictEqual(F.mo.length, palabras.length, `${F.id}: hay ${palabras.length} palabras y ${F.mo.length} análisis`);
+    const M = F.mo.map(leerMorfo);
+    assert(M[0] !== null, F.id + ": la primera palabra no puede ser «+»");
+    M.forEach((m, i) => { if (m && m.cat === "V") assert.strictEqual(palabras[i].f, "V", `${F.id}: «${palabras[i].w}» es verbo y no está marcado V`); });
+    if (!palabras.some((p) => p.f === "V")) assert(palabras.every((p) => ["VOC", "CN", "NX"].includes(p.f)), F.id + ": sin verbo");
+    assert(F.es && F.es.length > 10, F.id + ": sin traducción");
+  }
+  assert(FRASES_CLASE.length >= 50);
+});
+
 prueba("traducción guiada: las frases están bien formadas", () => {
   const { FRASES, analizarFrase, leerMorfo } = require("../latin/frases.js");
   const NIVEL = { CD: 1, CI: 1, CN: 1, AT: 1, CC: 1, VOC: 1, AG: 2, AA: 3, INF: 3, V: 1, S: 1 };
