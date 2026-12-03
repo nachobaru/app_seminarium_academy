@@ -185,4 +185,22 @@ const FRASES_CLASE = [
     es: "Cuando llegó, pues, la plenitud del tiempo sagrado, fue enviado desde la morada del Padre el Hijo, creador del mundo, y por el vientre virginal, hecho carne, salió.", propuesta: true },
 ];
 
-if (typeof module !== "undefined") module.exports = { FRASES_CLASE };
+/* Textos a los que pertenece cada frase: [título, de dónde es, ids] */
+const OBRAS_CLASE = [
+  ["Passio Perpetuae et Felicitatis", "Acta martirial de Perpetua y Felicidad: la visión de la escalera.", ["clase-tunc-dixit", "clase-et-ego-quae", "clase-crastina-die", "clase-postulavi-scalam", "clase-angustam-per-quam", "clase-in-lateribus", "clase-erant-ibi-gladii", "clase-draco-cubans"]],
+  ["Pange, lingua, gloriosi proelium certaminis", "Himno de la Pasión, de Venancio Fortunato.", ["clase-pange-lingua", "clase-de-parentis", "clase-hoc-opus", "clase-quando-venit"]],
+  ["Aeterne rerum conditor", "Himno de laudes (san Ambrosio).", ["clase-aeterne-conditor", "clase-praeco-diei", "clase-hoc-excitatus", "clase-hoc-omnis-chorus", "clase-surgamus-ergo", "clase-gallo-canente", "clase-iesu-labantes", "clase-si-respicis", "clase-tu-lux", "clase-te-nostra-vox"]],
+  ["Te cordis ima concinant", "Himno de completas.", ["clase-te-cordis-ima", "clase-te-diligat", "clase-ut-cum-profunda"]],
+  ["Deus, creator omnium", "Himno de vísperas (san Ambrosio).", ["clase-deus-creator", "clase-mentesque-fessas"]],
+  ["Grates peracto iam die", "Himno de vísperas.", ["clase-grates-peracto"]],
+  ["Tertuliano, De oratione", "Sobre la postura de la oración y los días de ayuno.", ["clase-de-genu-ponendo", "clase-quae-dissensio", "clase-dominus-dabit", "clase-nos-vero", "clase-differentes-negotia", "clase-ceterum-omni-die", "clase-ieiuniis-stationibus", "clase-non-enim-oramus"]],
+  ["Egeria, Itinerarium", "La liturgia en Jerusalén: el monte de los Olivos y el Inbomon.", ["clase-hora-septima", "clase-sedet-episcopus", "clase-et-cum-coeperit"]],
+  ["Rorate caeli (Adviento)", "Canto de Adviento, con textos de Isaías.", ["clase-rorate-caeli", "clase-ne-irascaris", "clase-ecce-civitas", "clase-sion-deserta", "clase-peccavimus", "clase-cecidimus-folium", "clase-abscondisti-faciem", "clase-allisisti-nos"]],
+  ["Responsorios de Adviento", "Vide, Domine; Emitte Agnum; Consolamini; Salvabo te.", ["clase-vide-domine", "clase-emitte-agnum", "clase-consolamini", "clase-quare-maerore", "clase-salvabo-te"]],
+  ["Iesu, rex admirabilis", "Himno a Jesús.", ["clase-iesu-rex-admirabilis", "clase-rex-virtutum"]],
+  ["Antífona de santa Cecilia", "Cantantibus organis.", ["clase-cantantibus-organis"]],
+  ["Frase de ejercicio", "Una frase suelta de los apuntes.", ["clase-puellae-rosis"]],
+];
+for (const [titulo, , ids] of OBRAS_CLASE) for (const id of ids) FRASES_CLASE.find((F) => F.id === id).obra = titulo;
+
+if (typeof module !== "undefined") module.exports = { FRASES_CLASE, OBRAS_CLASE };
