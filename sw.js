@@ -1,12 +1,12 @@
 // Guarda la Academia en el móvil para que abra sin conexión. Solo afecta a /app_seminarium_academy/.
 // Al cambiar o añadir un fichero, añádelo aquí y sube VERSION.
-const VERSION = "ac-11";
+const VERSION = "ac-12";
 const FICHEROS = ["./", "index.html", "asignaturas.js", "icono-32.png", "icono-180.png", "icono-192.png",
   "comun/estilo.css", "comun/tema.js", "comun/progreso.js", "comun/practica.js", "comun/registro-sw.js", "comun/guia.js", "comun/favoritos.js",
   "fuentes/eb-garamond-400.woff2", "fuentes/eb-garamond-600.woff2", "fuentes/eb-garamond-400-italic.woff2",
   "latin/", "latin/index.html", "latin/sustantivos.html", "latin/verbos.html", "latin/teoria-sustantivos.html", "latin/teoria-verbos.html", "latin/teoria-pronombres.html", "latin/teoria-grados.html", "latin/teoria-adverbios.html", "latin/teoria-preposiciones.html", "latin/teoria-conjunciones.html", "latin/teoria-sintaxis.html", "latin/declinaciones.html", "latin/conjugaciones.html",
   "latin/nominal.js", "latin/verbal.js", "latin/sustantivos.js", "latin/verbos.js", "latin/traduccion.html", "latin/traduccion.js", "latin/frases.js", "latin/completo.html", "latin/examen.html", "latin/completo.js", "latin/declinaciones.js", "latin/conjugaciones.js",
-  "logica/", "logica/index.html", "logica/deduccion.html", "logica/teoria-reglas.html",
+  "logica/", "logica/index.html", "logica/deduccion.html", "logica/teoria-reglas.html", "logica/examen.html",
   "logica/formulas.js", "logica/reglas.js", "logica/ejercicios.js", "logica/deduccion.js", "logica/guia-reglas.js"];
 
 self.addEventListener("install", (e) => {

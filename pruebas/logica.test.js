@@ -6,7 +6,7 @@
 const assert = require("assert");
 const F = require("../logica/formulas.js");
 const R = require("../logica/reglas.js");
-const EJERCICIOS = require("../logica/ejercicios.js");
+const { EJERCICIOS, EJERCICIOS_EXAMEN } = require("../logica/ejercicios.js");
 let fallos = 0;
 const prueba = (nombre, fn) => { try { fn(); console.log("ok  ", nombre); } catch (e) { fallos++; console.log("FALLO", nombre, "\n     ", e.message); } };
 const pasos = (sol) => sol.map(([f, regla, citas]) => ({ f, regla, citas }));
@@ -27,14 +27,14 @@ prueba("fórmulas: notación de teclado y precedencia", () => {
   igual("[p v q] & ~r", "(p ∨ q) ∧ ¬r");
   assert(!F.igual(F.leer("p ∧ (q ∧ r)"), F.leer("(p ∧ q) ∧ r")), "la asociación cuenta");
   assert(!F.igual(F.leer("p ∧ q"), F.leer("q ∧ p")), "el orden cuenta");
-  for (const mal of ["", "p q", "(p", "p)", "p ∧", "→ q", "x", "p ∧∧ q"]) assert(F.probar(mal).error, `«${mal}» debería dar error`);
+  for (const mal of ["", "p q", "(p", "p)", "p ∧", "→ q", "#", "p ∧∧ q", "3"]) assert(F.probar(mal).error, `«${mal}» debería dar error`);
 });
 
 prueba("fórmulas: se pintan como en clase y se vuelven a leer igual", () => {
   assert.strictEqual(F.pintar(F.leer("p y q o r")), "(p ∧ q) ∨ r");
   assert.strictEqual(F.pintar(F.leer("no(p -> q)")), "¬(p → q)");
   assert.strictEqual(F.pintar(F.leer("¬p ∧ r")), "¬p ∧ r");
-  for (const E of EJERCICIOS) for (const t of [...E.premisas, E.conclusion, ...E.solucion.map((x) => x[0])]) {
+  for (const E of [...EJERCICIOS, ...EJERCICIOS_EXAMEN]) for (const t of [...E.premisas, E.conclusion, ...E.solucion.map((x) => x[0])]) {
     const f = F.leer(t);
     assert(F.igual(F.leer(F.pintar(f)), f), t);
   }
@@ -51,7 +51,7 @@ prueba("catálogo: siglas y alias", () => {
   assert.deepStrictEqual(R.buscarRegla("DM").todas.map((x) => x.id), ["DM1", "DM2"]);
   assert.strictEqual(R.buscarRegla("SD2").forma, 1);
   assert.strictEqual(R.buscarRegla("XYZ"), null);
-  const dadas = ["DN", "EN", "IC", "EC", "CC", "ID", "SD", "EI", "MT", "Sil", "IB", "CB", "EB"];
+  const dadas = ["DN", "EN", "IC", "EC", "CC", "ID", "SD", "EI", "MT", "Sil", "IB", "CB", "EB", "ED", "CD", "TB"];
   assert.deepStrictEqual([...R.DADAS].sort(), [...dadas].sort());
   for (const Q of R.CATALOGO) {
     assert(Q.supuesto || Q.formas.length, Q.id + " sin formas");
@@ -76,7 +76,7 @@ prueba("reglas: las de definición, De Morgan y conmutativas valen en los dos se
   assert(!r.todasBien, "Df. 2 no da ¬(p ∧ ¬q)");
 });
 
-prueba("reglas: dilemas, transitiva del bicondicional y adición solo por la derecha, como en la tabla", () => {
+prueba("reglas: dilemas, transitiva del bicondicional y adición por los dos lados, como en los ejercicios de clase", () => {
   const vale = (premisas, conc, regla, citas) => {
     const r = R.corregir({ premisas, conclusion: conc, pasos: 1 }, [{ f: conc, regla, citas }]);
     assert(r.todasBien, `${premisas.join(", ")} ⊢ ${conc} por ${regla}: ${r.lineas[0].msg}`);
@@ -87,8 +87,7 @@ prueba("reglas: dilemas, transitiva del bicondicional y adición solo por la der
   vale(["¬p ∨ ¬q", "r → p", "s → q"], "¬r ∨ ¬s", "Dil.4", [1, 2, 3]);
   vale(["p ↔ q", "q ↔ r"], "p ↔ r", "Trans. B", [1, 2]);
   vale(["p"], "p ∨ q", "Ad", [1]);
-  const r = R.corregir({ premisas: ["p"], conclusion: "q ∨ p", pasos: 1 }, [{ f: "q ∨ p", regla: "Ad", citas: [1] }]);
-  assert(!r.todasBien, "Ad da p ∨ q, no q ∨ p");
+  vale(["p"], "q ∨ p", "Ad", [1]);
 });
 
 /* Comprueba cada ejercicio con su solución de referencia */
@@ -105,14 +104,54 @@ for (const E of EJERCICIOS) {
   });
 }
 
+/* Ejercicios Examen (hojas de clase): solución válida, que llega, y en no más pasos que la hoja */
+for (const E of EJERCICIOS_EXAMEN) {
+  prueba(`examen ${E.id} (${E.tema}): ${E.premisas.join("; ")} ⊢ ${E.conclusion}`, () => {
+    const r = R.corregir(E, pasos(E.solucion), { activas: R.DADAS });
+    r.lineas.forEach((x, k) => assert(x.ok, `línea ${E.premisas.length + k + 1} (${E.solucion[k].join(" ")}): ${x.msg}`));
+    assert(r.llega, "la última línea no es la conclusión");
+    assert(r.usados <= E.pasos, `la solución tiene ${r.usados} pasos y la hoja ${E.pasos}`);
+    const usadas = [...new Set(r.lineas.map((x) => x.id))].sort();
+    assert.deepStrictEqual(usadas, [...E.reglas].sort(), "las reglas que dice no son las de la solución");
+  });
+}
+
+prueba("reglas: costumbres de clase (contradictoria en SD y MT, DN en los dos sentidos, conmutativas dentro)", () => {
+  const vale = (premisas, conc, regla, citas) => {
+    const r = R.corregir({ premisas, conclusion: conc, pasos: 1 }, [{ f: conc, regla, citas }]);
+    assert(r.todasBien, `${premisas.join(", ")} ⊢ ${conc} por ${regla}: ${r.lineas[0].msg}`);
+  };
+  vale(["w ∨ ¬u", "u"], "w", "SD", [1, 2]);
+  vale(["t → ¬w", "w"], "¬t", "MT", [1, 2]);
+  vale(["¬r → ¬s", "s"], "r", "MT", [1, 2]);
+  vale(["¬r → ¬s", "s"], "¬¬r", "MT", [1, 2]);
+  vale(["s"], "¬¬s", "DN", [1]);
+  vale(["¬(s ∨ r) → p"], "¬(r ∨ s) → p", "CD", [1]);
+  vale(["(p ∧ q) → r"], "(q ∧ p) → r", "CC", [1]);
+  const r = R.corregir({ premisas: ["¬(s ∨ r) → p"], conclusion: "¬(r ∨ s) → q", pasos: 1 }, [{ f: "¬(r ∨ s) → q", regla: "CD", citas: [1] }]);
+  assert(!r.todasBien, "CD solo cambia el orden");
+  const m = R.corregir({ premisas: ["p → q", "q"], conclusion: "¬p", pasos: 1 }, [{ f: "¬p", regla: "MT", citas: [1, 2] }]);
+  assert(!m.todasBien, "MT con el consecuente sin negar no vale");
+});
+
+prueba("fórmulas: más variables (m, n, u, w, z) y o, v, y siguen siendo conectivas", () => {
+  assert(F.igual(F.leer("m y n o u"), F.leer("(m ∧ n) ∨ u")));
+  assert(F.igual(F.leer("w v z"), F.leer("w ∨ z")));
+  assert(F.igual(F.leer("no n"), F.leer("¬n")));
+  assert(F.igual(F.leer("P → Q"), F.leer("p → q")));
+});
+
 prueba("ejercicios: ids únicos y estables", () => {
+  const ex = EJERCICIOS_EXAMEN.map((E) => E.id);
+  assert.strictEqual(new Set(ex).size, ex.length);
+  for (const id of ex) assert(/^ex\d\d$/.test(id), id);
   const ids = EJERCICIOS.map((E) => E.id);
   assert.strictEqual(new Set(ids).size, ids.length);
   for (const id of ids) assert(/^lg\d\d$/.test(id), id);
 });
 
 prueba("pistas: el buscador encuentra un camino válido en todos los ejercicios", () => {
-  for (const E of EJERCICIOS) {
+  for (const E of [...EJERCICIOS, ...EJERCICIOS_EXAMEN]) {
     const conocidas = E.premisas.map((f, i) => ({ f: F.leer(f), n: i + 1 }));
     const plan = R.buscarPlan(conocidas, E.conclusion, R.DADAS);
     assert(plan && plan.length, E.id + ": sin camino");

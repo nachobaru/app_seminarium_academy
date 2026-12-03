@@ -6,9 +6,13 @@
    - Pista graduada: qué regla, con qué líneas, el paso entero. Se calcula desde lo que lleva escrito el alumno.
    - Mismas secciones que los demás ejercicios (Practicar · Repasar fallos · Mi progreso) y el mismo progreso:
      clave = id del ejercicio, aciertos por regla («Regla|MP»).
-   Usa formulas.js (FORMULAS), reglas.js (REGLAS) y ejercicios.js (EJERCICIOS). */
+   Usa formulas.js (FORMULAS), reglas.js (REGLAS) y ejercicios.js (EJERCICIOS y EJERCICIOS_EXAMEN).
+   Dos bancos, cada uno con su progreso: el de práctica (deduccion.html) y los Ejercicios Examen de las hojas de clase
+   (examen.html, <div id="practica" data-grupo="examen">). */
 (function () {
-  const ID = "logica-deduccion";
+  const EXAMEN = document.getElementById("practica").dataset.grupo === "examen";
+  const ID = EXAMEN ? "logica-examen" : "logica-deduccion";
+  const BANCO = EXAMEN ? EJERCICIOS_EXAMEN : EJERCICIOS;
   const F = FORMULAS, R = REGLAS;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const SIMBOLOS = [["¬", "¬"], ["∧", " ∧ "], ["∨", " ∨ "], ["→", " → "], ["↔", " ↔ "], ["(", "("], [")", ")"]];
@@ -54,9 +58,9 @@
   const $ = (id) => document.getElementById(id);
 
   /* ---------- elegir ejercicio ---------- */
-  const resolubles = () => EJERCICIOS.filter((E) => R.resoluble(E, est.activas));
+  const resolubles = () => BANCO.filter((E) => R.resoluble(E, est.activas));
   function bolsa() {
-    if (repaso()) { const fa = PROGRESO.de(ID).fallos; return EJERCICIOS.filter((E) => fa[E.id]); }
+    if (repaso()) { const fa = PROGRESO.de(ID).fallos; return BANCO.filter((E) => fa[E.id]); }
     return resolubles();
   }
   /* El siguiente en orden (son de menos a más difícil); al empezar, el primero que no esté hecho */
@@ -64,8 +68,8 @@
     const b = bolsa();
     let E = id ? b.find((x) => x.id === id) : null;
     if (!E && b.length) {
-      const i = est.E ? EJERCICIOS.indexOf(est.E) : -1;
-      E = (est.E ? b.find((x) => EJERCICIOS.indexOf(x) > i) || b[0] : b.find((x) => !est.hechos.includes(x.id)) || b[0]);
+      const i = est.E ? BANCO.indexOf(est.E) : -1;
+      E = (est.E ? b.find((x) => BANCO.indexOf(x) > i) || b[0] : b.find((x) => !est.hechos.includes(x.id)) || b[0]);
     }
     Object.assign(est, { E: E || null, pasos: [], ed: edVacio(), pistas: 0, conPista: false, fallosPaso: false, res: null, hecho: false, anotado: false });
     $("salida").innerHTML = "";
@@ -89,14 +93,17 @@
       <p class="sub-lab">Derivadas</p>${chips("regla-activa", grupo("derivada"), (v) => est.activas.includes(v))}
       <p class="suave" style="margin:6px 0 0">Las de supuesto (In/Abs, TD, Cas) llegarán más adelante. <button type="button" class="boton-texto" data-reglas="clase">Volver a las de clase</button></p>
       <div class="lab">Ejercicio</div>`
-      + chips("ir", EJERCICIOS.map((E, i) => [E.id, `${i + 1}${est.hechos.includes(E.id) ? " ✓" : ""}`, !ok.includes(E)]), (v) => est.E && v === est.E.id)
-      + `<p class="suave" style="margin:8px 0 0">Con estas reglas hay <b>${ok.length}</b> de ${EJERCICIOS.length} ejercicios. ✓ = hecho bien. Se guarda en este móvil.</p>`;
+      + (EXAMEN
+        ? [...new Set(BANCO.map((E) => E.tema))].map((t) => `<p class="sub-lab">${esc(t)}</p>` + chips("ir", BANCO.map((E, i) => [E, i]).filter(([E]) => E.tema === t)
+          .map(([E, i]) => [E.id, `${i + 1}${est.hechos.includes(E.id) ? " ✓" : ""}`, !ok.includes(E)]), (v) => est.E && v === est.E.id)).join("")
+        : chips("ir", BANCO.map((E, i) => [E.id, `${i + 1}${est.hechos.includes(E.id) ? " ✓" : ""}`, !ok.includes(E)]), (v) => est.E && v === est.E.id))
+      + `<p class="suave" style="margin:8px 0 0">Con estas reglas hay <b>${ok.length}</b> de ${BANCO.length} ejercicios. ✓ = hecho bien. Se guarda en este móvil.</p>`;
     const nd = est.activas.length, clase = nd === R.DADAS.length && R.DADAS.every((id) => est.activas.includes(id));
     $("resumen-filtros").textContent = `${est.modo === "paso" ? "Cada paso" : "Al final"} · ${clase ? "reglas de clase" : nd + " reglas"}`;
   }
   function pintarProgreso() {
     const p = PROGRESO.de(ID), nf = Object.keys(p.fallos).length;
-    let h = p.n ? `<p>Has hecho <b>${p.n}</b> ejercicio${p.n > 1 ? "s" : ""} y acertado <b>${p.ok}</b>${p.pista ? ` (${p.pista} con pista)` : ""}. Mejor racha sin fallos ni pistas: <b>${p.mejor}</b>. Distintos hechos bien: <b>${est.hechos.length}</b> de ${EJERCICIOS.length}.</p>`
+    let h = p.n ? `<p>Has hecho <b>${p.n}</b> ejercicio${p.n > 1 ? "s" : ""} y acertado <b>${p.ok}</b>${p.pista ? ` (${p.pista} con pista)` : ""}. Mejor racha sin fallos ni pistas: <b>${p.mejor}</b>. Distintos hechos bien: <b>${est.hechos.length}</b> de ${BANCO.length}.</p>`
       : `<p class="suave">Aún no has practicado aquí. Lo que hagas se guarda en este móvil.</p>`;
     const filas = R.CATALOGO.map((Q) => [Q.sigla, ...(p.cats["Regla|" + Q.sigla] || [])]).filter((f) => f.length === 3);
     if (filas.length) {
@@ -110,11 +117,11 @@
     $("progreso-in").innerHTML = h;
   }
   function pintarFicha() {
-    const E = est.E, P = E.premisas.length, i = EJERCICIOS.indexOf(E);
+    const E = est.E, P = E.premisas.length, i = BANCO.indexOf(E);
     const n = est.ed.k >= 0 ? est.ed.k + 1 : est.pasos.length + (est.hecho ? 0 : 1);
     const paso = est.hecho ? `${est.pasos.length} paso${est.pasos.length === 1 ? "" : "s"} de ${E.pasos} previstos`
       : n > E.pasos ? `Paso ${n} · previstos ${E.pasos}` : `Paso ${n} de ${E.pasos}`;
-    return `<p class="nivel-frase">Ejercicio ${i + 1} de ${EJERCICIOS.length}${E.clase ? " · de clase" : ""}</p>
+    return `<p class="nivel-frase">Ejercicio ${i + 1} de ${BANCO.length}${E.clase ? " · de clase" : ""}${E.tema ? " · " + esc(E.tema) : ""}</p>
       <ol class="premisas">${E.premisas.map((f, k) => `<li><span class="num">- ${k + 1}.</span><span class="fml">${esc(pinta(f))}</span></li>`).join("")}</ol>
       <p class="concl"><span class="num">⊢</span><span class="fml">${esc(pinta(E.conclusion))}</span><small>(${E.pasos} paso${E.pasos === 1 ? "" : "s"})</small></p>
       <p class="paso-n">${paso}</p>`;
@@ -133,6 +140,13 @@
     }).join("");
     $("lineas").hidden = !est.pasos.length;
   }
+  /* Las variables del ejercicio en la botonera (al menos cinco: si faltan, se completan con p, q, r, s, t) */
+  function variables() {
+    const v = new Set();
+    for (const t of [...est.E.premisas, est.E.conclusion]) for (const x of F.subformulas(F.leer(t))) if (x.t === "var") v.add(x.n);
+    for (const x of F.VARIABLES) if (v.size < 5) v.add(x);
+    return [...v].sort();
+  }
   function pintarEditor() {
     const ed = est.ed, P = est.E.premisas.length;
     const num = ed.k >= 0 ? P + ed.k + 1 : P + est.pasos.length + 1;
@@ -145,7 +159,7 @@
         <button type="button" class="mini-b teclado" id="b-teclado" aria-pressed="${est.teclado}" aria-label="${est.teclado ? "Quitar" : "Usar"} el teclado del móvil">⌨</button></div>
       <p class="lectura${lectura && lectura.error ? " t-mal" : ""}">${!lectura ? "Toca los botones o escribe: «y», «o», «->», «<->», «no»." : lectura.error ? esc(lectura.error) : "Se lee: " + esc(F.pintar(lectura.f))}</p>
       <div class="botonera">${SIMBOLOS.map(([s, v]) => `<button type="button" class="tecla op" data-tecla="${esc(v)}">${s}</button>`).join("")}${
-        F.VARIABLES.map((v) => `<button type="button" class="tecla var" data-tecla="${v}">${v}</button>`).join("")}<button type="button" class="tecla borrar" data-tecla="⌫" aria-label="Borrar">⌫</button></div>
+        variables().map((v) => `<button type="button" class="tecla var" data-tecla="${v}">${v}</button>`).join("")}<button type="button" class="tecla borrar" data-tecla="⌫" aria-label="Borrar">⌫</button></div>
       <div class="lab">Regla</div>
       <div class="fila">${reglas.map((Q) => `<button type="button" class="ch mini" data-regla="${esc(Q.sigla)}" aria-pressed="${!!elegida && elegida.R === Q}" title="${esc(Q.nombre)}">${esc(Q.sigla)}</button>`).join("")}</div>
       <div class="lab">Líneas que usa${elegida ? ` <span class="pide">· ${esc(elegida.R.sigla)} usa ${elegida.R.n === 1 ? "una" : elegida.R.n}</span>` : ""}</div>

@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
 <link rel="apple-touch-icon" href="../icono-180.png">
 <link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../comun/estilo.css?v=11">
+<link rel="stylesheet" href="../comun/estilo.css?v=12">
 </head>
 <body>
 <header class="top"><a class="volver-a" href="./"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Lógica</b></span></a><div class="top-in">
@@ -31,6 +31,7 @@
 <article class="teoria panel">
 <p>Las reglas que se usan en la deducción natural, con sus siglas. En los esquemas, <b>p</b>, <b>q</b>, <b>r</b> están por cualquier fórmula: en MP, «p» puede ser <i>¬s ∧ t</i>.</p>
 <p>Como en la tabla de clase, van agrupadas por conectivas. Cada regla dice si es <span class="etq basica">básica</span> o <span class="etq derivada">derivada</span> (se demuestra con las básicas), y las ya explicadas llevan <span class="etq dada">dada</span>: son las que usa el ejercicio al empezar. Las que llevan <b>⊣⊢</b> valen en los dos sentidos. Las <span class="etq pend">con supuesto</span> abren una subdeducción con sangría y llegarán al ejercicio más adelante.</p>
+<p class="nota-decl">Como en los ejercicios de clase: en SD y MT la negación de ¬u vale también u (de w ∨ ¬u y u sale w); DN sirve para quitar y para poner la doble negación; Ad añade por la izquierda o por la derecha; y las conmutativas, De Morgan y las definiciones valen también dentro de una fórmula.</p>
 <h2>1. Cómo se escribe una deducción</h2>
 <p>Se numeran las premisas y, debajo, cada paso en su línea: la fórmula y, a la derecha, la regla con las líneas que usa. La última línea tiene que ser la conclusión.</p>
 <div class="tablas"><div class="tabla ancha"><table><caption>Ejemplo · p ∨ q, ¬p ∧ r, q → s ⊢ s ∧ r</caption>
@@ -52,12 +53,12 @@
 <p>Sin paréntesis, liga más fuerte <b>¬</b>, luego <b>∧</b>, <b>∨</b>, <b>→</b> y por último <b>↔</b>: <i>¬p ∧ q → r</i> es <i>(¬p ∧ q) → r</i>. Ante la duda, pon paréntesis.</p>
 </article>
 </main>
-<script src="../comun/tema.js?v=11"></script>
-<script src="../comun/favoritos.js?v=11"></script>
-<script src="formulas.js?v=11"></script>
-<script src="reglas.js?v=11"></script>
-<script src="guia-reglas.js?v=11"></script>
-<script src="../comun/guia.js?v=11"></script>
-<script src="../comun/registro-sw.js?v=11" data-sw="../sw.js"></script>
+<script src="../comun/tema.js?v=12"></script>
+<script src="../comun/favoritos.js?v=12"></script>
+<script src="formulas.js?v=12"></script>
+<script src="reglas.js?v=12"></script>
+<script src="guia-reglas.js?v=12"></script>
+<script src="../comun/guia.js?v=12"></script>
+<script src="../comun/registro-sw.js?v=12" data-sw="../sw.js"></script>
 </body>
 </html>

@@ -3,14 +3,17 @@
    Notación que se acepta (también la de teclado):
      ¬  ~  !  no        negación          ∧  &  ^  y        conjunción
      ∨  |  o  v         disyunción        →  ->  =>  ⊃     condicional       ↔  <->  <=>  ≡   bicondicional
-   Variables: p, q, r, s, t. Paréntesis ( ) o [ ].
+   Variables: cualquier letra minúscula menos o, v, y (que son conectivas): p, q, r, s, t, m, n, u, w, z…
+   Paréntesis ( ) o [ ].
    Precedencia, de más fuerte a más débil: ¬ > ∧ > ∨ > → > ↔. ∧ y ∨ se agrupan por la izquierda (p ∧ q ∧ r es
    (p ∧ q) ∧ r); → y ↔ por la derecha (p → q → r es p → (q → r)).
    Una fórmula es un árbol: { t: "var", n: "p" }, { t: "no", a }, { t: "y" | "o" | "si" | "ssi", a, b }.
-   En los esquemas de las reglas (reglas.js) las letras mayúsculas A, B, C, D son metavariables: { t: "meta", n: "A" }.
+   En los esquemas de las reglas (reglas.js) las letras mayúsculas A, B, C, D son metavariables: { t: "meta", n: "A" },
+   y «%A» es «la contradictoria de A»: ¬A o, si A ya es ¬X, también X (en clase, en SD y MT la negación de ¬u vale u).
    Dos fórmulas son iguales si lo son sus árboles: «p∧q», «p y q» y «(p) ∧ (q)» son la misma. */
 const FORMULAS = (function () {
-  const VARIABLES = ["p", "q", "r", "s", "t"];
+  const VARIABLES = ["p", "q", "r", "s", "t"]; // las de siempre; un ejercicio puede usar más
+  const esVariable = (x) => /^[a-zñ]$/.test(x) && !"ovy".includes(x);
   const SIMBOLO = { no: "¬", y: "∧", o: "∨", si: "→", ssi: "↔" };
   const NOMBRE = { no: "negación", y: "conjunción", o: "disyunción", si: "condicional", ssi: "bicondicional", var: "variable" };
   const BINARIOS = ["y", "o", "si", "ssi"];
@@ -32,6 +35,7 @@ const FORMULAS = (function () {
       if ("∧&^·".includes(c)) { mas("op", "y"); i++; continue; }
       if ("∨|".includes(c)) { mas("op", "o"); i++; continue; }
       if ("¬~!-".includes(c)) { mas("no"); i++; continue; }
+      if (meta && c === "%") { mas("contra"); i++; continue; }
       if ("([".includes(c)) { mas("("); i++; continue; }
       if (")]".includes(c)) { mas(")"); i++; continue; }
       if (/[a-zA-ZñÑ]/.test(c)) {
@@ -46,8 +50,8 @@ const FORMULAS = (function () {
           if (tira.slice(k, k + 2).toLowerCase() === "no") { r.push({ t: "no", i: i + k }); k += 2; continue; }
           if (m === "y") { r.push({ t: "op", v: "y", i: i + k }); k++; continue; }
           if (m === "o" || m === "v") { r.push({ t: "op", v: "o", i: i + k }); k++; continue; }
-          if (VARIABLES.includes(m)) { r.push({ t: "var", v: m, i: i + k }); k++; continue; }
-          throw new ErrorFormula(`«${x}» no es una variable: usa p, q, r, s o t.`);
+          if (esVariable(m)) { r.push({ t: "var", v: m, i: i + k }); k++; continue; }
+          throw new ErrorFormula(`«${x}» no es una variable.`);
         }
         i = j; continue;
       }
@@ -75,6 +79,7 @@ const FORMULAS = (function () {
     function y() { let a = no(); while (es("op", "y")) { k++; a = { t: "y", a, b: no() }; } return a; }
     function no() {
       if (es("no")) { k++; return { t: "no", a: no() }; }
+      if (es("contra")) { k++; return { t: "contra", a: no() }; }
       if (es("(")) {
         k++;
         const a = ssi();
@@ -107,7 +112,7 @@ const FORMULAS = (function () {
     if (f.t === "var") return f.n;
     if (f.t === "meta") return libres === undefined ? f.n : libres;
     const hijo = (h) => (BINARIOS.includes(h.t) ? `(${pintar(h, libres)})` : pintar(h, libres));
-    if (f.t === "no") return "¬" + (BINARIOS.includes(f.a.t) ? `(${pintar(f.a, libres)})` : pintar(f.a, libres));
+    if (f.t === "no" || f.t === "contra") return "¬" + (BINARIOS.includes(f.a.t) ? `(${pintar(f.a, libres)})` : pintar(f.a, libres));
     return `${hijo(f.a)} ${SIMBOLO[f.t]} ${hijo(f.b)}`;
   }
 
@@ -115,7 +120,7 @@ const FORMULAS = (function () {
   function igual(a, b) {
     if (!a || !b || a.t !== b.t) return false;
     if (a.t === "var" || a.t === "meta") return a.n === b.n;
-    if (a.t === "no") return igual(a.a, b.a);
+    if (a.t === "no" || a.t === "contra") return igual(a.a, b.a);
     return igual(a.a, b.a) && igual(a.b, b.b);
   }
   /* Clave única por árbol, para Map y Set */
@@ -123,6 +128,7 @@ const FORMULAS = (function () {
     if (f.t === "var") return f.n;
     if (f.t === "meta") return "$" + f.n;
     if (f.t === "no") return "~" + clave(f.a);
+    if (f.t === "contra") return "%" + clave(f.a);
     return `(${clave(f.a)}${SIMBOLO[f.t]}${clave(f.b)})`;
   }
   /* Encaja una fórmula en un esquema con metavariables. Devuelve la sustitución ampliada o null. */
@@ -130,6 +136,11 @@ const FORMULAS = (function () {
     if (esquema.t === "meta") {
       if (s[esquema.n]) return igual(s[esquema.n], f) ? s : null;
       return { ...s, [esquema.n]: f };
+    }
+    if (esquema.t === "contra") {
+      // ¬A encaja; y si A es (o será) ¬X, también X
+      const s1 = f.t === "no" ? unificar(esquema.a, f.a, s) : null;
+      return s1 || unificar(esquema.a, { t: "no", a: f }, s);
     }
     if (esquema.t !== f.t) return null;
     if (f.t === "var") return esquema.n === f.n ? s : null;
@@ -141,7 +152,7 @@ const FORMULAS = (function () {
   function sustituir(esquema, s) {
     if (esquema.t === "meta") return s[esquema.n] || esquema;
     if (esquema.t === "var") return esquema;
-    if (esquema.t === "no") return { t: "no", a: sustituir(esquema.a, s) };
+    if (esquema.t === "no" || esquema.t === "contra") return { t: "no", a: sustituir(esquema.a, s) };
     return { t: esquema.t, a: sustituir(esquema.a, s), b: sustituir(esquema.b, s) };
   }
   const tieneMeta = (f) => f.t === "meta" || (f.a && tieneMeta(f.a)) || (f.b && tieneMeta(f.b)) || false;
@@ -155,7 +166,7 @@ const FORMULAS = (function () {
   /* Nombre de lo que es: «una condicional», «una negación»… */
   const conArticulo = (f) => (f.t === "var" ? "una variable" : "una " + NOMBRE[f.t]);
 
-  return { VARIABLES, SIMBOLO, NOMBRE, ErrorFormula, leer, probar, pintar, igual, clave, unificar, sustituir, tieneMeta, tamano, subformulas, conArticulo };
+  return { VARIABLES, esVariable, SIMBOLO, NOMBRE, ErrorFormula, leer, probar, pintar, igual, clave, unificar, sustituir, tieneMeta, tamano, subformulas, conArticulo };
 })();
 
 if (typeof module !== "undefined") module.exports = FORMULAS;

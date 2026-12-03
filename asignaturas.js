@@ -30,6 +30,7 @@ const ASIGNATURAS = [
     ],
     practica: [
       { id: "logica-deduccion", nombre: "Deducción natural", inicial: "⊢", desc: "Escribe los pasos con su regla y las líneas que usa. Con pistas y corrección.", url: "deduccion.html" },
+      { id: "logica-examen", nombre: "Ejercicios Examen", inicial: "E", desc: "Los 61 ejercicios de las hojas de clase, de donde saldrán los del examen.", url: "examen.html" },
     ] },
 ];
 

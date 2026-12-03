@@ -14,7 +14,8 @@
      dada      activa por defecto (ya explicada en clase)
      formas    [{ n: nombre de la forma, prem: [esquemas], conc: esquema, d: [qué es cada premisa] }]
                En d, {0} es el número de la línea que ocupa la premisa 0 («el antecedente de la {0}»).
-     dosSentidos  la regla vale también al revés (definiciones, De Morgan, conmutativas)
+     dosSentidos  la regla vale también al revés (definiciones, De Morgan)
+               Estas y las conmutativas son de equivalencia: valen también sobre una parte de la fórmula.
      pide      lo que pide la regla, para los mensajes de error («MP pide una condicional y su antecedente»)
      limitar   en el buscador de pistas, solo construye fórmulas que salen en el ejercicio (Prod, Ad, EN…)
      supuesto  necesita subdeducciones (In/Abs, II/TD, Cas): segunda fase
@@ -31,9 +32,10 @@ const REGLAS = (function () {
     { id: "IN", siglas: ["In", "Abs"], grupo: "negador", nombre: "Introducción del negador o reducción al absurdo", tipo: "basica", supuesto: true,
       pide: "una subdeducción que parte del supuesto p y llega a una contradicción q ∧ ¬q",
       guia: "Supuesto p … q ∧ ¬q ⊢ ¬p", formas: [] },
-    { id: "DN", siglas: ["DN"], grupo: "negador", nombre: "Doble negación", tipo: "basica", dada: true,
-      pide: "una doble negación",
-      formas: [{ prem: ["¬¬A"], conc: "A", d: ["una doble negación"] }] },
+    { id: "DN", siglas: ["DN"], grupo: "negador", nombre: "Doble negación", tipo: "basica", dada: true, limitar: true,
+      pide: "una doble negación, o una fórmula a la que ponérsela",
+      // La tabla pone ¬¬p ⊢ p; en los ejercicios de clase también se pone (s ⊢ ¬¬s)
+      formas: [{ n: "quitar", prem: ["¬¬A"], conc: "A", d: ["una doble negación"] }, { n: "poner", prem: ["A"], conc: "¬¬A", d: ["una fórmula"] }] },
     { id: "EN", siglas: ["EN"], grupo: "negador", nombre: "Eliminación del negador", tipo: "basica", dada: true, limitar: true,
       pide: "una fórmula y su negación",
       formas: [{ prem: ["A", "¬A"], conc: "B", d: ["una fórmula", "la negación de la {0}"] }] },
@@ -63,21 +65,23 @@ const REGLAS = (function () {
 
     /* ---------- disyuntor ∨ ---------- */
     { id: "ID", siglas: ["Ad", "ID"], grupo: "disyuntor", nombre: "Introducción del disyuntor o ley de adición", tipo: "basica", dada: true, limitar: true,
-      pide: "el primer miembro de la disyunción",
-      formas: [{ prem: ["A"], conc: "A ∨ B", d: ["una fórmula"] }] },
-    { id: "ED", siglas: ["ED"], grupo: "disyuntor", nombre: "Eliminación del disyuntor", tipo: "basica",
+      pide: "uno de los miembros de la disyunción",
+      // La tabla solo pone p ⊢ p ∨ q, pero en los ejercicios de clase se añade por los dos lados (q ⊢ p ∨ q)
+      formas: [{ n: "ID 1", prem: ["A"], conc: "A ∨ B", d: ["una fórmula"] }, { n: "ID 2", prem: ["A"], conc: "B ∨ A", d: ["una fórmula"] }] },
+    { id: "ED", siglas: ["ED"], grupo: "disyuntor", nombre: "Eliminación del disyuntor", tipo: "basica", dada: true,
       pide: "una disyunción con los dos miembros iguales, p ∨ p",
       formas: [{ prem: ["A ∨ A"], conc: "A", d: ["una disyunción con los dos miembros iguales"] }] },
     { id: "Cas", siglas: ["Cas"], grupo: "disyuntor", nombre: "Casos", tipo: "derivada", supuesto: true,
       pide: "una disyunción y dos subdeducciones, una desde cada miembro, que llegan a lo mismo",
       guia: "p ∨ q; supuesto p … r; supuesto q … r ⊢ r", formas: [] },
-    { id: "CD", siglas: ["CD"], grupo: "disyuntor", nombre: "Conmutativa del disyuntor", tipo: "derivada",
+    { id: "CD", siglas: ["CD"], grupo: "disyuntor", nombre: "Conmutativa del disyuntor", tipo: "derivada", dada: true,
       pide: "una disyunción",
       formas: [{ prem: ["A ∨ B"], conc: "B ∨ A", d: ["una disyunción"] }] },
     { id: "SD", siglas: ["SD"], grupo: "disyuntor", nombre: "Silogismo disyuntivo", tipo: "derivada", dada: true,
       pide: "una disyunción y la negación de uno de sus miembros",
-      formas: [{ n: "SD 1", prem: ["A ∨ B", "¬A"], conc: "B", d: ["una disyunción", "la negación del primer miembro de la {0}"] },
-        { n: "SD 2", prem: ["A ∨ B", "¬B"], conc: "A", d: ["una disyunción", "la negación del segundo miembro de la {0}"] }] },
+      // %A: la contradictoria (¬A, o u si A es ¬u), como en los ejercicios de clase: w ∨ ¬u, u ⊢ w
+      formas: [{ n: "SD 1", prem: ["A ∨ B", "%A"], conc: "B", d: ["una disyunción", "la negación del primer miembro de la {0}"] },
+        { n: "SD 2", prem: ["A ∨ B", "%B"], conc: "A", d: ["una disyunción", "la negación del segundo miembro de la {0}"] }] },
     { id: "Dil1", siglas: ["Dil. C.1", "Dil.1"], grupo: "disyuntor", nombre: "Dilema constructivo simple", tipo: "derivada",
       pide: "una disyunción y dos condicionales, una desde cada miembro, con el mismo consecuente",
       formas: [{ prem: ["A ∨ B", "A → C", "B → C"], conc: "C", d: ["una disyunción", "una condicional desde el primer miembro de la {0}", "una condicional desde el segundo miembro de la {0}, con el mismo consecuente que la {1}"] }] },
@@ -106,7 +110,7 @@ const REGLAS = (function () {
       guia: "Supuesto p … q ⊢ p → q", formas: [] },
     { id: "MT", siglas: ["MT"], grupo: "implicador", nombre: "Modus tollens", tipo: "derivada", dada: true,
       pide: "una condicional y la negación de su consecuente",
-      formas: [{ prem: ["A → B", "¬B"], conc: "¬A", d: ["una condicional", "la negación del consecuente de la {0}"] }] },
+      formas: [{ prem: ["A → B", "%B"], conc: "%A", d: ["una condicional", "la negación del consecuente de la {0}"] }] },
     { id: "Sil", siglas: ["Sil"], grupo: "implicador", nombre: "Transitiva del implicador o silogismo", tipo: "derivada", dada: true,
       pide: "dos condicionales encadenadas (p → q y q → r)",
       formas: [{ prem: ["A → B", "B → C"], conc: "A → C", d: ["una condicional", "una condicional cuyo antecedente sea el consecuente de la {0}"] }] },
@@ -127,7 +131,7 @@ const REGLAS = (function () {
     { id: "CB", siglas: ["Conm. B", "CB"], grupo: "bicondicionador", nombre: "Ley conmutativa del bicondicionador", tipo: "derivada", dada: true,
       pide: "una bicondicional",
       formas: [{ prem: ["A ↔ B"], conc: "B ↔ A", d: ["una bicondicional"] }] },
-    { id: "TB", siglas: ["Trans. B", "TB"], grupo: "bicondicionador", nombre: "Ley transitiva del bicondicionador", tipo: "derivada",
+    { id: "TB", siglas: ["Trans. B", "TB"], grupo: "bicondicionador", nombre: "Ley transitiva del bicondicionador", tipo: "derivada", dada: true,
       pide: "dos bicondicionales encadenadas (p ↔ q y q ↔ r)",
       formas: [{ prem: ["A ↔ B", "B ↔ C"], conc: "A ↔ C", d: ["una bicondicional", "una bicondicional que empiece por el segundo miembro de la {0}"] }] },
   ];
@@ -144,6 +148,8 @@ const REGLAS = (function () {
     }
     R.formas = formas;
     R.n = formas.length ? formas[0].prem.length : 0;
+    // Las de equivalencia (definiciones, De Morgan, conmutativas) valen también dentro de una fórmula: (s ∨ r) → p ⊢ (r ∨ s) → p
+    R.equivalencia = !!R.dosSentidos || ["CC", "CD", "CB"].includes(R.id);
     R.sigla = R.siglas[0];
   }
   const POR_ID = Object.fromEntries(CATALOGO.map((R) => [R.id, R]));
@@ -214,6 +220,32 @@ const REGLAS = (function () {
     return { completo, mejor };
   }
 
+  /* Lo que sale de g por una forma de R (sin metavariables libres) */
+  function aplicar(R, g) {
+    const r = [];
+    for (const fo of R.formas) { const s = F.unificar(fo.prem[0], g); if (s) r.push(...conclusiones(fo.conc, s)); }
+    return r.filter((x) => !F.tieneMeta(x));
+  }
+  /* Conclusiones de una forma con la sustitución s. Con %A salen ¬A y, si A es ¬X, también X. */
+  function conclusiones(conc, s) {
+    const c = F.sustituir(conc, s);
+    return conc.t === "contra" && c.a.t === "no" ? [c, c.a.a] : [c];
+  }
+  /* ¿Sale b de a cambiando una sola parte interior por su equivalente según R? */
+  function porReemplazo(R, a, b) {
+    if (!a || !b || a.t !== b.t || a.t === "var") return false;
+    const dentro = (x, y) => aplicar(R, x).some((z) => F.igual(z, y)) || porReemplazo(R, x, y);
+    if (a.t === "no") return dentro(a.a, b.a);
+    return (F.igual(a.a, b.a) && dentro(a.b, b.b)) || (F.igual(a.b, b.b) && dentro(a.a, b.a));
+  }
+  /* Todas las fórmulas que salen de f cambiando una parte interior por su equivalente */
+  function reescrituras(R, f) {
+    if (f.t === "var") return [];
+    const hijo = (x) => [...aplicar(R, x), ...reescrituras(R, x)];
+    if (f.t === "no") return hijo(f.a).map((a) => ({ t: "no", a }));
+    return [...hijo(f.a).map((a) => ({ t: f.t, a, b: f.b })), ...hijo(f.b).map((b) => ({ t: f.t, a: f.a, b }))];
+  }
+
   /* Comprueba la línea i (índice en lineas, que incluye las premisas). Como el profesor: se mira solo si sale de
      las líneas que cita, aunque alguna de ellas esté mal.
      opciones.activas: ids de las reglas que se pueden usar (sin él, todas las que no son de supuesto).
@@ -251,6 +283,7 @@ const REGLAS = (function () {
 
     // ¿Sale lo escrito con alguna de las formas que encajan?
     if (completo.some((x) => F.unificar(R.formas[x.forma].conc, f, x.s))) return { ok: true, id: R.id, msg: "Bien." };
+    if (R.equivalencia && citadas.length === 1 && porReemplazo(R, citadas[0], f)) return { ok: true, id: R.id, msg: "Bien." };
 
     let msg;
     if (completo.length) {
@@ -318,30 +351,35 @@ const REGLAS = (function () {
     for (let ronda = 0; ronda < rondas; ronda++) {
       let cambio = false;
       const todas = [...sabe.values()];
+      const anotar = (R, salen, padres) => {
+        for (const r of salen) {
+          const kr = F.clave(r);
+          if ((R.limitar && !U.has(kr)) || F.tamano(r) > tope) continue;
+          const coste = 1 + padres.reduce((a, p) => a + p.coste, 0);
+          const ya = sabe.get(kr);
+          if (ya && ya.coste <= coste) continue;
+          if (!ya && sabe.size >= maximo) continue;
+          if (padres.some((p) => F.clave(p.f) === kr)) continue;
+          sabe.set(kr, { f: r, coste, de: { id: R.id, padres: padres.map((p) => F.clave(p.f)) } });
+          cambio = true;
+        }
+      };
       for (const R of reglas) {
         for (const fo of R.formas) {
           // Recorre las combinaciones de fórmulas conocidas que encajan premisa a premisa
           const ir = (k, s, padres) => {
             if (k === fo.prem.length) {
-              const c = F.sustituir(fo.conc, s);
-              const salen = F.tieneMeta(c) ? [...U.values()].filter((u) => F.unificar(c, u)) : [c];
-              for (const r of salen) {
-                const kr = F.clave(r);
-                if ((R.limitar && !U.has(kr)) || F.tamano(r) > tope) continue;
-                const coste = 1 + padres.reduce((a, p) => a + p.coste, 0);
-                const ya = sabe.get(kr);
-                if (ya && ya.coste <= coste) continue;
-                if (!ya && sabe.size >= maximo) continue;
-                if (padres.some((p) => F.clave(p.f) === kr)) continue;
-                sabe.set(kr, { f: r, coste, de: { id: R.id, padres: padres.map((p) => F.clave(p.f)) } });
-                cambio = true;
-              }
+              const salen = [];
+              for (const c of conclusiones(fo.conc, s)) salen.push(...(F.tieneMeta(c) ? [...U.values()].filter((u) => F.unificar(c, u)) : [c]));
+              anotar(R, salen, padres);
               return;
             }
             for (const x of todas) { const s2 = F.unificar(fo.prem[k], x.f, s); if (s2) ir(k + 1, s2, [...padres, x]); }
           };
           ir(0, {}, []);
         }
+        // Las de equivalencia, también sobre una parte de la fórmula
+        if (R.equivalencia) for (const x of todas) anotar(R, reescrituras(R, x.f), [x]);
       }
       if (!cambio) break;
     }
