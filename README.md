@@ -9,7 +9,7 @@ Se publica en https://nachobaru.github.io/app_seminarium_academy/ y se abre desd
 El mismo contenido, con otra cara, para compañeros de clase que no usan Seminarium:
 https://nachobaru.github.io/app_seminarium_academy/iset/
 
-- Azul y oro, logo propio (`iset/icono-*.png`; bocetos en `iset/logos/`), sin botón de volver a Seminarium ni nada del Seminario.
+- Azul y oro, logo propio (`iset/logo.svg`, la cruz de SemiOvi que dio Nacho; de él salen `iset/icono-*.png`), sin botón de volver a Seminarium ni nada del Seminario.
 - Se instala como app desde esa portada (`iset/manifest.webmanifest`) y se ve bien en el ordenador.
 - Cómo funciona: `comun/marca.js` (en el `<head>` de todas las páginas) guarda en `academia.marca` por qué portada se
   entró: `iset/` pone «iset» y la portada de siempre lo quita. Con «iset», las páginas de dentro se pintan en azul
