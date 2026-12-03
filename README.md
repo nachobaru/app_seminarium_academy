@@ -13,7 +13,7 @@ https://nachobaru.github.io/app_seminarium_academy/iset/
 - Se instala como app desde esa portada (`iset/manifest.webmanifest`) y se ve bien en el ordenador.
 - Cómo funciona: `comun/marca.js` (en el `<head>` de todas las páginas) guarda en `academia.marca` por qué portada se
   entró: `iset/` pone «iset» y la portada de siempre lo quita. Con «iset», las páginas de dentro se pintan en azul
-  (`:root[data-marca=iset]` en `comun/estilo.css`) y cambia los textos (subtítulo, «Volver a…», iconos; quita el pie del latín).
+  (`:root[data-marca=iset]` en `comun/estilo.css`) y cambia los textos (subtítulo, «Volver a…», iconos).
 - Contenido nuevo: se escribe una sola vez y sale en las dos. En textos que se pintan desde JS, para decir dónde se
   guarda el progreso, usar `${MARCA.aqui}` («en este móvil» / «en este dispositivo»).
 
