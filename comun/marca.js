@@ -36,9 +36,7 @@ const MARCA = (function () {
       }
       // Textos con Seminarium o el Seminario
       for (const p of document.querySelectorAll(".marca p")) p.textContent = p.textContent.replace("Academia · Seminarium", "ISET Academy");
-      for (const p of document.querySelectorAll(".pie")) {
-        if (/Seminari/.test(p.textContent)) p.textContent = "Ejercicios de latín basados en los de un compañero de clase.";
-      }
+      for (const p of document.querySelectorAll(".pie")) if (/Seminari/.test(p.textContent)) p.remove(); // en ISET, sin pie
       for (const p of document.querySelectorAll(".suave")) p.textContent = p.textContent.replace("en este móvil", MARCA.aqui);
       document.title = document.title.replace(/ · Academia$/, " · ISET Academy");
     });
