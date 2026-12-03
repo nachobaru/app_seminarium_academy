@@ -321,6 +321,7 @@ a.ch[aria-current=true] .gen { color: #f3dede; }
 .ficha .deduccion .linea.hueco .fila-linea { min-height: 1.8em; }
 .linea.hueco .fml { flex: 1; min-width: 0; min-height: 1.3em; border-bottom: 1.5px dotted var(--borde); }
 .linea.hueco .just:empty { display: none; }
+.linea.hueco .fml[data-meta]:empty::before { content: attr(data-meta); color: var(--suave); opacity: .55; }
 .linea.hueco.actual { cursor: pointer; }
 .linea.hueco.actual .num { color: var(--oro-tinta); font-weight: 700; }
 .linea.hueco.actual .fml { border-bottom: 2px solid var(--oro); }

@@ -152,7 +152,9 @@
     let h = "";
     for (let k = n; k < hasta; k++) {
       const actual = k === n && est.ed.k < 0;
-      h += `<li class="linea hueco${actual ? " actual" : ""}"${actual ? ' data-hueco="1"' : ""}><div class="fila-linea"><span class="num">${P + k + 1}.</span><span class="fml"${actual ? ' id="hueco-f"' : ""}></span><span class="just"${actual ? ' id="hueco-j"' : ""}></span></div></li>`;
+      // En el último hueco, la conclusión en gris: es adonde hay que llegar
+      const meta = k === hasta - 1 ? ` data-meta="${esc(pinta(est.E.conclusion))}"` : "";
+      h += `<li class="linea hueco${actual ? " actual" : ""}"${actual ? ' data-hueco="1"' : ""}><div class="fila-linea"><span class="num">${P + k + 1}.</span><span class="fml"${actual ? ' id="hueco-f"' : ""}${meta}></span><span class="just"${actual ? ' id="hueco-j"' : ""}></span></div></li>`;
     }
     return h;
   }
