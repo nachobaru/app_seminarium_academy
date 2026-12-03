@@ -299,3 +299,56 @@ a.ch[aria-current=true] .gen { color: #f3dede; }
 #favoritos { margin-bottom: 14px; }
 @media print { .indice-movil, .indice-lateral, .progreso-lectura, .arriba, .fav { display: none !important; } }
 .teoria .todos { display: flex; justify-content: flex-end; margin: 4px 0 2px; }
+/* Lógica: deducción natural */
+.fml { font: 600 1.2rem/1.3 var(--serif); color: var(--tinta); overflow-wrap: anywhere; }
+.premisas { list-style: none; padding: 0; margin: 4px 0 0; }
+.premisas li, .concl { display: flex; align-items: baseline; gap: 10px; margin: 2px 0; }
+.premisas .num, .concl .num, .deduccion .num { flex: none; min-width: 2.6em; text-align: right; color: var(--suave); font-variant-numeric: tabular-nums; }
+.concl { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid var(--borde); }
+.concl .num { color: var(--granate); font-weight: 700; font-size: 1.15rem; }
+.concl .fml { color: var(--granate); }
+.concl small { margin-left: auto; color: var(--suave); font-size: .82rem; white-space: nowrap; }
+.paso-n { margin: 8px 0 0; text-align: center; font-size: .82rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--oro-tinta); }
+.deduccion { list-style: none; padding: 0; margin: 0 0 10px; }
+.deduccion .linea { background: var(--tarjeta); border: 1px solid var(--borde); border-left: 4px solid var(--borde); border-radius: 10px; padding: 4px 6px 4px 4px; margin: 0 0 6px; }
+.deduccion .linea.ok { border-left-color: var(--bien); } .deduccion .linea.ko { border-left-color: var(--mal); }
+.deduccion .linea.editando { border-color: var(--oro); background: var(--oro-claro); }
+.fila-linea { display: flex; align-items: center; gap: 8px; }
+.fila-linea .fml { flex: 1; min-width: 0; }
+.just { font-weight: 700; color: var(--granate); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mini-b { flex: none; width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--borde); background: none; color: var(--suave); cursor: pointer; padding: 0; touch-action: manipulation; }
+.mini-b[aria-pressed=true] { background: var(--granate); border-color: var(--granate); color: #fff; }
+.expl { margin: 2px 0 2px 3.1em; font-size: .88rem; }
+.linea.ok .expl { color: var(--bien); } .linea.ko .expl { color: var(--mal); }
+.editor { padding-bottom: 12px; }
+.editor .lab:first-child { margin-top: 2px; }
+.escribir-f { display: flex; gap: 6px; align-items: center; }
+.escribir-f input { flex: 1; min-width: 0; font: 600 1.35rem var(--serif); padding: 8px 10px; border-radius: 12px; border: 2px solid var(--borde); background: var(--papel); color: var(--tinta); }
+.escribir-f input:focus { border-color: var(--oro); outline: none; }
+.escribir-f .teclado { width: 44px; height: 44px; font-size: 1.2rem; }
+.lectura { margin: 4px 2px 6px; font-size: .84rem; color: var(--suave); min-height: 1.3em; }
+.botonera { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.tecla { min-height: 44px; border-radius: 10px; border: 1px solid var(--borde); background: var(--papel); color: var(--tinta); font: 600 1.25rem var(--serif); cursor: pointer; touch-action: manipulation; padding: 0; }
+.tecla.op { color: var(--granate); }
+.tecla.borrar { grid-column: span 2; font-family: system-ui, sans-serif; font-size: 1.1rem; }
+.tecla:active { background: var(--oro-claro); }
+.pide { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--oro-tinta); }
+.num-l { min-width: 42px; }
+.num-l.premisa:not([aria-pressed=true]) { background: var(--papel); }
+.just-prev { margin: 8px 0 0; min-height: 1.4em; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.botones-ed { margin-top: 8px; flex-wrap: nowrap; }
+.botones-ed .boton-grande { flex: 1; width: auto; }
+.sub-lab { margin: 6px 0 4px; font-size: .82rem; color: var(--suave); font-weight: 600; }
+.referencia { margin: 6px 0 4px; }
+.referencia summary { cursor: pointer; font-weight: 600; color: var(--granate); }
+.deduccion.corta li { display: flex; align-items: baseline; gap: 10px; margin: 2px 0; }
+.deduccion.corta li::before { content: attr(value) "."; min-width: 2em; text-align: right; color: var(--suave); }
+/* Guía de reglas */
+.regla-tabla th.sig { width: 22%; font: 700 .92rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--granate); white-space: normal; padding-top: 6px; }
+.regla-tabla td { padding-top: 6px; padding-bottom: 6px; }
+.regla-tabla .esq { display: block; font: 600 1.1rem/1.45 var(--serif); }
+.regla-tabla .nom { display: block; font: .84rem/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--suave); }
+.esq-mini { margin: 0; font: 600 1.08rem/1.45 var(--serif); }
+.etq { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 6px; padding: 1px 6px; margin-left: 4px; vertical-align: middle; }
+.etq.dada { background: var(--oro-claro); color: var(--oro-tinta); }
+.etq.pend { border: 1px dashed var(--suave); color: var(--suave); }
