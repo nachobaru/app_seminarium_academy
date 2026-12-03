@@ -43,9 +43,10 @@
     <div id="zona-ejercicio">
     <p class="suave" id="intro-repaso" hidden>Aquí vuelven los ejercicios que has fallado. Cada uno desaparece cuando lo haces bien y sin pistas.</p>
     <details class="panel" id="ajustes"><summary>Qué practicar <small id="resumen-filtros"></small></summary><div id="filtros"></div></details>
-    <section class="ficha" id="ficha" aria-live="polite"></section>
+    <section class="ficha" id="ficha"><div id="ficha-in" aria-live="polite"></div>
+      <ol class="deduccion" id="lineas" aria-label="Tu deducción"></ol>
+      <p class="paso-n" id="paso-n"></p></section>
     <p class="marcador" id="marcador"></p>
-    <ol class="deduccion" id="lineas" aria-label="Tu deducción"></ol>
     <section class="panel editor" id="editor"></section>
     <div id="salida" aria-live="polite"></div>
     </div>
@@ -116,15 +117,17 @@
       <button type="button" class="boton-texto" id="b-borrar">Borrar mi progreso</button>`;
     $("progreso-in").innerHTML = h;
   }
+  /* Como en papel: la conclusión arriba a la derecha y, debajo de las premisas, los pasos seguidos (pintarLineas) */
   function pintarFicha() {
-    const E = est.E, P = E.premisas.length, i = BANCO.indexOf(E);
-    const n = est.ed.k >= 0 ? est.ed.k + 1 : est.pasos.length + (est.hecho ? 0 : 1);
-    const paso = est.hecho ? `${est.pasos.length} paso${est.pasos.length === 1 ? "" : "s"} de ${E.pasos} previstos`
+    const E = est.E, i = BANCO.indexOf(E);
+    return `<div class="cab-ded"><p class="nivel-frase">Ejercicio ${i + 1} de ${BANCO.length}${E.clase ? " · de clase" : ""}${E.tema ? " · " + esc(E.tema) : ""}</p>
+      <p class="concl" aria-label="Conclusión: ${esc(pinta(E.conclusion))}"><span class="num">⊢</span><span class="fml">${esc(pinta(E.conclusion))}</span></p></div>
+      <ol class="premisas">${E.premisas.map((f, k) => `<li><span class="num">- ${k + 1}.</span><span class="fml">${esc(pinta(f))}</span></li>`).join("")}</ol>`;
+  }
+  function textoPaso() {
+    const E = est.E, n = est.ed.k >= 0 ? est.ed.k + 1 : est.pasos.length + (est.hecho ? 0 : 1);
+    return est.hecho ? `${est.pasos.length} paso${est.pasos.length === 1 ? "" : "s"} de ${E.pasos} previstos`
       : n > E.pasos ? `Paso ${n} · previstos ${E.pasos}` : `Paso ${n} de ${E.pasos}`;
-    return `<p class="nivel-frase">Ejercicio ${i + 1} de ${BANCO.length}${E.clase ? " · de clase" : ""}${E.tema ? " · " + esc(E.tema) : ""}</p>
-      <ol class="premisas">${E.premisas.map((f, k) => `<li><span class="num">- ${k + 1}.</span><span class="fml">${esc(pinta(f))}</span></li>`).join("")}</ol>
-      <p class="concl"><span class="num">⊢</span><span class="fml">${esc(pinta(E.conclusion))}</span><small>(${E.pasos} paso${E.pasos === 1 ? "" : "s"})</small></p>
-      <p class="paso-n">${paso}</p>`;
   }
   /* Las líneas ya escritas, con su ✓/✗ si toca */
   function pintarLineas() {
@@ -182,14 +185,16 @@
     $("ajustes").hidden = repaso(); $("intro-repaso").hidden = !repaso();
     if (!est.E) {
       $("ficha").className = "ficha";
-      $("ficha").innerHTML = `<p class="significado" style="font-size:1rem">${repaso() ? "No tienes ejercicios por repasar. ¡Bien! Lo que falles en «Practicar» aparecerá aquí." : "No hay ejercicios que se puedan hacer solo con las reglas marcadas en «Qué practicar»."}</p>`;
+      $("paso-n").textContent = "";
+      $("ficha-in").innerHTML = `<p class="significado" style="font-size:1rem">${repaso() ? "No tienes ejercicios por repasar. ¡Bien! Lo que falles en «Practicar» aparecerá aquí." : "No hay ejercicios que se puedan hacer solo con las reglas marcadas en «Qué practicar»."}</p>`;
       $("lineas").innerHTML = ""; $("editor").hidden = true; $("marcador").innerHTML = "";
       $("b-principal").disabled = $("b-pista").disabled = $("b-saltar").disabled = true;
       return;
     }
     const bien = est.res && est.res.todasBien && est.res.llega;
     $("ficha").className = "ficha logica" + (est.res ? (bien ? " bien" : " mal") : "");
-    $("ficha").innerHTML = pintarFicha();
+    $("ficha-in").innerHTML = pintarFicha();
+    $("paso-n").textContent = textoPaso();
     $("marcador").innerHTML = (est.sesion.n ? `<span>Esta vez: <b>${est.sesion.ok}</b> de <b>${est.sesion.n}</b></span>` : "") + (p.racha > 1 ? `<span>Racha: <b>${p.racha}</b></span>` : "");
     pintarLineas();
     pintarEditor();
