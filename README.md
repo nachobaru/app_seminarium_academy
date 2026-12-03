@@ -12,7 +12,8 @@ Se publica en https://nachobaru.github.io/app_seminarium_academy/ y se abre desd
     con imperativo, deponentes e irregulares: sum, possum, eo, volo).
 - **Lógica** (`logica/`), Introducción a la Filosofía (ISET):
   - *Teoría*: guía de reglas de inferencia (básicas, derivadas y con supuesto), sacada del catálogo de `reglas.js`.
-  - *Práctica*: deducción natural. Se escriben los pasos con su regla y líneas, p. ej. `SD(1,4)`; corrección al
+  - *Práctica*: deducción natural (banco propio) y «Ejercicios Examen» (`examen.html`, los 61 de las hojas de clase,
+    en `EJERCICIOS_EXAMEN`). Mismo motor: se escriben los pasos con su regla y líneas, p. ej. `SD(1,4)`; corrección al
     final o cada paso, pista graduada y cualquier deducción válida. «Reglas dadas» elige con qué reglas se practica.
 - Cada ejercicio tiene tres secciones: **Practicar**, **Repasar fallos** y **Mi progreso**.
 - Dos modos en cada ejercicio: **Analizar** (te dan la forma) y **Escribir** (te piden la forma y la escribes).
