@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
 <link rel="apple-touch-icon" href="../icono-180.png">
 <link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../comun/estilo.css?v=15">
+<link rel="stylesheet" href="../comun/estilo.css?v=16">
 </head>
 <body>
 <header class="top"><a class="volver-a" href="../"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Academia</b></span></a><div class="top-in">
@@ -36,16 +36,16 @@
 <p class="suave" style="margin-top:0">Ejercicios con pistas y corrección. Tu progreso se guarda en este móvil.</p>
 <div class="tarjetas" id="practica-lista"></div>
 </main>
-<script src="../comun/tema.js?v=15"></script>
-<script src="../comun/progreso.js?v=15"></script>
-<script src="../asignaturas.js?v=15"></script>
-<script src="../comun/favoritos.js?v=15"></script>
+<script src="../comun/tema.js?v=16"></script>
+<script src="../comun/progreso.js?v=16"></script>
+<script src="../asignaturas.js?v=16"></script>
+<script src="../comun/favoritos.js?v=16"></script>
 <script>
   pintarFavoritos(document.getElementById("favoritos"), "logica");
   const logica = ASIGNATURAS.find((a) => a.id === "logica");
   pintarTarjetas(document.getElementById("guias"), logica.guias, "");
   pintarTarjetas(document.getElementById("practica-lista"), logica.practica, "");
 </script>
-<script src="../comun/registro-sw.js?v=15" data-sw="../sw.js"></script>
+<script src="../comun/registro-sw.js?v=16" data-sw="../sw.js"></script>
 </body>
 </html>

@@ -322,6 +322,20 @@ a.ch[aria-current=true] .gen { color: #f3dede; }
 .linea.hueco .fml { flex: 1; min-width: 0; min-height: 1.3em; border-bottom: 1.5px dotted var(--borde); }
 .linea.hueco .just:empty { display: none; }
 .linea.hueco .fml[data-meta]:empty::before { content: attr(data-meta); color: var(--suave); opacity: .55; }
+/* Ordenador: la deducción a la izquierda y el editor (fórmula, conectores, reglas y líneas) a la derecha, fijo al bajar */
+@media (min-width: 1000px) {
+  main.main-ded { max-width: 1180px; }
+  /* Las dos columnas acaban a la par: la ficha se estira hasta la altura del editor (y al revés, la columna del
+     editor crece con una deducción larga, y el editor se queda fijo dentro de ella al bajar) */
+  .main-ded .dos-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+  .main-ded .col-ded { display: flex; flex-direction: column; }
+  .main-ded .col-ded .ficha { flex: 1; display: flex; flex-direction: column; margin-bottom: 0; }
+  .main-ded .col-ded .paso-n { margin-top: auto; padding-top: 10px; }
+  .main-ded .col-ded .marcador:empty { display: none; }
+  .main-ded .ed-fijo { position: sticky; top: 12px; max-height: calc(100vh - 110px); overflow-y: auto; }
+  .main-ded .ed-fijo .editor { margin-top: 0; }
+  .main-ded .ed-fijo #salida > .caja:last-child { margin-bottom: 0; }
+}
 .linea.hueco.actual { cursor: pointer; }
 .linea.hueco.actual .num { color: var(--oro-tinta); font-weight: 700; }
 .linea.hueco.actual .fml { border-bottom: 2px solid var(--oro); }

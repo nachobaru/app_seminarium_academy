@@ -43,14 +43,22 @@
     <div id="zona-ejercicio">
     <p class="suave" id="intro-repaso" hidden>Aquí vuelven los ejercicios que has fallado. Cada uno desaparece cuando lo haces bien y sin pistas.</p>
     <details class="panel" id="ajustes"><summary>Qué practicar <small id="resumen-filtros"></small></summary><div id="filtros"></div></details>
+    <div class="dos-col">
+    <div class="col-ded">
     <section class="ficha" id="ficha"><div id="ficha-in" aria-live="polite"></div>
       <ol class="deduccion" id="lineas" aria-label="Tu deducción"></ol>
       <p class="paso-n" id="paso-n"></p></section>
     <p class="marcador" id="marcador"></p>
+    </div>
+    <div class="col-ed"><div class="ed-fijo">
     <section class="panel editor" id="editor"></section>
     <div id="salida" aria-live="polite"></div>
+    </div></div>
+    </div>
     </div>
     <section class="panel" id="progreso" hidden><h3>Mi progreso</h3><div id="progreso-in"></div></section>`;
+  // En pantallas anchas, la página se ensancha para poner el editor a la derecha de la deducción (ver estilo.css)
+  raiz.closest("main")?.classList.add("main-ded");
   const barra = document.createElement("div");
   barra.className = "acciones";
   barra.innerHTML = `<div class="in"><button type="button" id="b-pista">Pista</button><button type="button" id="b-saltar">Otro</button><button type="button" class="principal" id="b-principal">Corregir</button></div>`;
