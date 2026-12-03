@@ -405,3 +405,5 @@ a.ch[aria-current=true] .gen { color: #f3dede; }
   .portada-iset .marca h1 { font-size: 2.3rem; }
   .portada-iset .logo { width: 56px; height: 56px; }
 }
+/* El logo de ISET va sin marco: solo la cruz, sin cuadrado ni borde */
+:root[data-marca=iset] .logo { box-shadow: none; border-radius: 0; }
