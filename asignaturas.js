@@ -43,7 +43,7 @@ function pintarTarjetas(caja, lista, base) {
     for (const id of ids) { const p = PROGRESO.de(id); n += p.n; fallos += Object.keys(p.fallos).length; }
     // Solo «hechas» y «por repasar»: el porcentaje de aciertos queda en «Mi progreso»
     const avance = n ? `${n} hecha${n > 1 ? "s" : ""}${fallos ? ` · ${fallos} por repasar` : ""}` : "";
-    return `<a class="tarjeta" href="${base}${x.url}"><div class="ico" aria-hidden="true">${x.inicial}</div><div><h2>${x.nombre}</h2><p>${x.desc}</p>${
+    return `<a class="tarjeta" href="${base}${x.url}"><div><h2>${x.nombre}</h2><p>${x.desc}</p>${
       avance ? `<span class="avance">${avance}</span>` : ""}</div><span class="flecha" aria-hidden="true">›</span></a>`;
   }).join("");
 }
