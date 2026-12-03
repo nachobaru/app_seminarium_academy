@@ -322,6 +322,13 @@ a.ch[aria-current=true] .gen { color: #f3dede; }
 .linea.hueco .fml { flex: 1; min-width: 0; min-height: 1.3em; border-bottom: 1.5px dotted var(--borde); }
 .linea.hueco .just:empty { display: none; }
 .linea.hueco .fml[data-meta]:empty::before { content: attr(data-meta); color: var(--suave); opacity: .55; }
+/* Ordenador: la deducción a la izquierda y el editor (fórmula, conectores, reglas y líneas) a la derecha, fijo al bajar */
+@media (min-width: 1000px) {
+  main.main-ded { max-width: 1180px; }
+  .main-ded .dos-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .main-ded .col-ed { position: sticky; top: 12px; max-height: calc(100vh - 110px); overflow-y: auto; }
+  .main-ded .col-ed .editor { margin-top: 0; }
+}
 .linea.hueco.actual { cursor: pointer; }
 .linea.hueco.actual .num { color: var(--oro-tinta); font-weight: 700; }
 .linea.hueco.actual .fml { border-bottom: 2px solid var(--oro); }
