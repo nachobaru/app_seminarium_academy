@@ -1,6 +1,6 @@
 // Guarda la Academia en el móvil para que abra sin conexión. Solo afecta a /app_seminarium_academy/.
 // Al cambiar o añadir un fichero, añádelo aquí y sube VERSION.
-const VERSION = "ac-22";
+const VERSION = "ac-23";
 const FICHEROS = ["./", "index.html", "asignaturas.js", "icono-32.png", "icono-180.png", "icono-192.png",
   "comun/estilo.css", "comun/tema.js", "comun/progreso.js", "comun/practica.js", "comun/registro-sw.js", "comun/guia.js", "comun/favoritos.js", "comun/marca.js",
   "iset/", "iset/index.html", "iset/manifest.webmanifest", "iset/icono-32.png", "iset/icono-180.png", "iset/icono-192.png", "iset/icono-512.png",

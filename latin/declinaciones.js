@@ -39,7 +39,7 @@
   ];
   document.getElementById("tablas").innerHTML =
     `<nav class="indice" aria-label="Ir a">${SECCIONES.map(([id, t]) => `<a class="ch mini" href="#${id}">${t}</a>`).join("")}</nav>
-     <p class="leyenda">La terminación va en <span class="ds">granate</span>; lo demás es el tema, que se repite en todas las formas.</p>`
+     <p class="leyenda">La terminación va <span class="ds">en color</span>; lo demás es el tema, que se repite en todas las formas.</p>`
     + resumen()
     + seccion("d1", "1ª declinación", "Genitivo singular en <b>-ae</b>. Casi todas son femeninas (rosa, puella); unas pocas son masculinas de persona (nauta, agricola).",
       sustantivo("rosa", "femenino"))
