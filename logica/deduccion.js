@@ -124,9 +124,18 @@
       <p class="concl" aria-label="Conclusión: ${esc(pinta(E.conclusion))}"><span class="num">⊢</span><span class="fml">${esc(pinta(E.conclusion))}</span></p></div>
       <ol class="premisas">${E.premisas.map((f, k) => `<li><span class="num">- ${k + 1}.</span><span class="fml">${esc(pinta(f))}</span></li>`).join("")}</ol>`;
   }
+  /* ¿La última línea escrita ya es la conclusión? Entonces no hay más pasos que escribir: solo corregir. */
+  function llegado() {
+    const l = est.pasos[est.pasos.length - 1];
+    if (!l) return false;
+    const a = F.probar(l.f), b = F.probar(est.E.conclusion);
+    return !!(a.f && b.f && F.igual(a.f, b.f));
+  }
   function textoPaso() {
-    const E = est.E, n = est.ed.k >= 0 ? est.ed.k + 1 : est.pasos.length + (est.hecho ? 0 : 1);
-    return est.hecho ? `${est.pasos.length} paso${est.pasos.length === 1 ? "" : "s"} de ${E.pasos} previstos`
+    const E = est.E, m = est.pasos.length;
+    if (!est.hecho && est.ed.k < 0 && llegado()) return `Has llegado a la conclusión en ${m} paso${m === 1 ? "" : "s"} · pulsa «Corregir»`;
+    const n = est.ed.k >= 0 ? est.ed.k + 1 : m + (est.hecho ? 0 : 1);
+    return est.hecho ? `${m} paso${m === 1 ? "" : "s"} de ${E.pasos} previstos`
       : n > E.pasos ? `Paso ${n} · previstos ${E.pasos}` : `Paso ${n} de ${E.pasos}`;
   }
   /* Las líneas ya escritas, con su ✓/✗ si toca */
@@ -147,7 +156,8 @@
   /* Como en la hoja: los huecos de los pasos previstos que faltan. El primero se va rellenando con lo que se escribe
      en el editor; si hacen falta más pasos que los previstos, siempre queda un hueco más. */
   function huecos() {
-    if (est.hecho) return "";
+    // Si ya se ha escrito la conclusión, no queda ningún hueco (ni uno de más)
+    if (est.hecho || llegado()) return "";
     const P = est.E.premisas.length, n = est.pasos.length, hasta = Math.max(est.E.pasos, n + 1);
     let h = "";
     for (let k = n; k < hasta; k++) {
@@ -195,7 +205,7 @@
       <p class="just-prev">${ed.regla || ed.citas.length ? `<span class="fml">${esc(lectura && lectura.f ? F.pintar(lectura.f) : ed.f || "…")}</span> <b>${esc(R.cita(ed.regla || "?", ed.citas))}</b>` : ""}</p>
       <div class="fila botones-ed"><button type="button" class="boton-grande" id="b-anadir">${ed.k >= 0 ? "Guardar la línea" : "Añadir paso"}</button>${
         ed.k >= 0 ? '<button type="button" class="ch" id="b-cancelar">Cancelar</button>' : ""}</div>`;
-    $("editor").hidden = est.hecho;
+    $("editor").hidden = est.hecho || (est.ed.k < 0 && llegado());
     actualizarHueco();
   }
   function pintar() {
