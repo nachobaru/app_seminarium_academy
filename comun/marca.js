@@ -22,7 +22,7 @@ const MARCA = (function () {
     if (p === "azul" || p === "verde") {
       raiz.dataset.paleta = p;
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = p === "azul" ? "#3446b0" : "#2f802b";
+      if (meta) meta.content = p === "azul" ? "#324376" : "#33663c";
     }
   } catch (e) { /* nada */ }
   // Ruta a la raíz de la Academia, desde la carpeta de este script (comun/)
