@@ -394,7 +394,6 @@ a.ch[aria-current=true] .gen { color: #f3dede; }
 }
 :root[data-marca=iset][data-tema=oscuro] { --granate: #5a86d8; --papel: #0f141d; --tarjeta: #18202d; --borde: #2a3446; }
 :root[data-marca=iset] header.top { background: linear-gradient(135deg, #10244a, #1f4180); }
-:root[data-marca=iset] .tarjeta .ico { background: linear-gradient(135deg, #142c58, #24498c); }
 :root[data-marca=iset] a.ch[aria-current=true] .gen { color: #dfe7f6; }
 /* Portada de ISET Academy: sin barra de volver; en el ordenador, más ancha y con las asignaturas en columnas */
 .portada-iset header.top .top-in { padding-top: calc(14px + env(safe-area-inset-top)); padding-bottom: 14px; }
@@ -407,5 +406,3 @@ a.ch[aria-current=true] .gen { color: #f3dede; }
 }
 /* El logo de ISET va sin marco: solo la cruz, sin cuadrado ni borde */
 :root[data-marca=iset] .logo { box-shadow: none; border-radius: 0; }
-/* En ISET, las tarjetas sin el cuadrado con la inicial */
-:root[data-marca=iset] .tarjeta .ico { display: none; }
