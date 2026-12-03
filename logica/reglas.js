@@ -1,116 +1,135 @@
 "use strict";
 /* Reglas de inferencia de la deducción natural (Introducción a la Filosofía, ISET), el verificador de líneas y el
-   buscador de pistas.
+   buscador de pistas. El catálogo sigue la tabla de clase «Reglas de inferencia» (págs. 72-75), agrupada por
+   conectivas como allí: negador, conjuntor, disyuntor, implicador y bicondicionador.
 
-   Cada regla es uno o varios esquemas («formas») con metavariables A, B, C, D: premisas ⊢ conclusión. Una línea
-   está bien si las líneas que cita encajan (por unificación, formulas.js) en las premisas de alguna forma, en
-   cualquier orden, y lo que se ha escrito encaja en la conclusión con esa misma sustitución.
+   Cada regla es uno o varios esquemas («formas») con metavariables A, B, C, D (en la guía salen como p, q, r, s):
+   premisas ⊢ conclusión. Una línea está bien si las líneas que cita encajan (por unificación, formulas.js) en las
+   premisas de alguna forma, en cualquier orden, y lo que se ha escrito encaja en la conclusión con esa sustitución.
      id        clave interna (la que se guarda en el progreso)
-     siglas    la primera es la que sale en los botones; las demás se aceptan igual (IC = Prod…)
-     tipo      "basica" o "derivada"
+     siglas    la primera es la que sale en los botones; las demás se aceptan igual (IC = Prod…). Una sigla puede
+               ser de dos reglas (Def. C.1 es la del conjuntor y la del implicador): vale la que encaje.
+     grupo     conectiva a la que pertenece en la tabla de clase
+     tipo      "basica" (en rojo en la tabla) o "derivada"
      dada      activa por defecto (ya explicada en clase)
      formas    [{ n: nombre de la forma, prem: [esquemas], conc: esquema, d: [qué es cada premisa] }]
                En d, {0} es el número de la línea que ocupa la premisa 0 («el antecedente de la {0}»).
-     dosSentidos  la regla vale también al revés (definiciones, De Morgan, conmutativas…)
+     dosSentidos  la regla vale también al revés (definiciones, De Morgan, conmutativas)
      pide      lo que pide la regla, para los mensajes de error («MP pide una condicional y su antecedente»)
      limitar   en el buscador de pistas, solo construye fórmulas que salen en el ejercicio (Prod, Ad, EN…)
-     supuesto  necesita subdeducciones (II/TD, In/Abs, Cas): segunda fase
-     verificar sin contrastar todavía con el PDF de clase
+     supuesto  necesita subdeducciones (In/Abs, II/TD, Cas): segunda fase
    Las líneas de una deducción: { f: texto, regla: "MP", citas: [2, 4], premisa: bool, nivel: 0, supuesto: bool }.
    nivel y supuesto son para las subdeducciones (segunda fase): una línea de nivel 1 que abre un supuesto y las
    siguientes de nivel ≥ 1 forman un bloque que, al cerrarse, ya no se puede citar. */
 const REGLAS = (function () {
   const F = typeof FORMULAS !== "undefined" ? FORMULAS : require("./formulas.js");
   const L = (t) => F.leer(t, { meta: true });
+  const GRUPOS = [["negador", "Negador ¬"], ["conjuntor", "Conjuntor ∧"], ["disyuntor", "Disyuntor ∨"], ["implicador", "Implicador →"], ["bicondicionador", "Bicondicionador ↔"]];
 
   const CATALOGO = [
-    /* ---------- básicas: introducción y eliminación de cada conectiva ---------- */
-    { id: "IC", siglas: ["Prod", "IC"], nombre: "Introducción del conjuntor (producto)", tipo: "basica", dada: true, limitar: true,
-      pide: "los dos miembros de la conjunción, cada uno en su línea",
-      formas: [{ prem: ["A", "B"], conc: "A ∧ B", d: ["una fórmula", "una fórmula"] }] },
-    { id: "EC", siglas: ["Simp", "EC"], nombre: "Eliminación del conjuntor (simplificación)", tipo: "basica", dada: true,
-      pide: "una conjunción, de la que se saca uno de sus miembros",
-      formas: [{ n: "EC 1", prem: ["A ∧ B"], conc: "A", d: ["una conjunción"] }, { n: "EC 2", prem: ["A ∧ B"], conc: "B", d: ["una conjunción"] }] },
-    { id: "ID", siglas: ["Ad", "ID"], nombre: "Introducción del disyuntor (adición)", tipo: "basica", dada: true, limitar: true,
-      pide: "uno de los miembros de la disyunción",
-      formas: [{ n: "ID 1", prem: ["A"], conc: "A ∨ B", d: ["una fórmula"] }, { n: "ID 2", prem: ["A"], conc: "B ∨ A", d: ["una fórmula"] }] },
-    { id: "EI", siglas: ["MP", "EI"], nombre: "Eliminación del implicador (modus ponens)", tipo: "basica", dada: true,
-      pide: "una condicional y su antecedente",
-      formas: [{ prem: ["A → B", "A"], conc: "B", d: ["una condicional", "el antecedente de la {0}"] }] },
-    { id: "IB", siglas: ["IB", "ICO"], nombre: "Introducción del bicondicional (coimplicador)", tipo: "basica", dada: true,
-      pide: "dos condicionales inversas (A → B y B → A)",
-      formas: [{ prem: ["A → B", "B → A"], conc: "A ↔ B", d: ["una condicional", "la condicional inversa de la {0}"] }] },
-    { id: "EB", siglas: ["EB", "ECO"], nombre: "Eliminación del bicondicional (coimplicador)", tipo: "basica", dada: true,
-      pide: "una bicondicional",
-      formas: [{ n: "EB 1", prem: ["A ↔ B"], conc: "A → B", d: ["una bicondicional"] }, { n: "EB 2", prem: ["A ↔ B"], conc: "B → A", d: ["una bicondicional"] }] },
-    { id: "DN", siglas: ["DN"], nombre: "Doble negación", tipo: "basica", dada: true,
+    /* ---------- negador ¬ ---------- */
+    { id: "IN", siglas: ["In", "Abs"], grupo: "negador", nombre: "Introducción del negador o reducción al absurdo", tipo: "basica", supuesto: true,
+      pide: "una subdeducción que parte del supuesto p y llega a una contradicción q ∧ ¬q",
+      guia: "Supuesto p … q ∧ ¬q ⊢ ¬p", formas: [] },
+    { id: "DN", siglas: ["DN"], grupo: "negador", nombre: "Doble negación", tipo: "basica", dada: true,
       pide: "una doble negación",
       formas: [{ prem: ["¬¬A"], conc: "A", d: ["una doble negación"] }] },
-    { id: "EN", siglas: ["EN"], nombre: "Eliminación del negador (de una contradicción se sigue cualquier cosa)", tipo: "basica", dada: true, limitar: true,
+    { id: "EN", siglas: ["EN"], grupo: "negador", nombre: "Eliminación del negador", tipo: "basica", dada: true, limitar: true,
       pide: "una fórmula y su negación",
       formas: [{ prem: ["A", "¬A"], conc: "B", d: ["una fórmula", "la negación de la {0}"] }] },
-    // Con supuesto: necesitan subdeducciones (segunda fase). Las formas son solo para la guía.
-    { id: "II", siglas: ["TD", "II"], nombre: "Introducción del implicador (teorema de la deducción)", tipo: "basica", supuesto: true,
-      pide: "una subdeducción que parte del supuesto A y llega a B",
-      guia: "Supuesto A … B ⊢ A → B", formas: [] },
-    { id: "IN", siglas: ["Abs", "IN"], nombre: "Introducción del negador (reducción al absurdo)", tipo: "basica", supuesto: true,
-      pide: "una subdeducción que parte del supuesto A y llega a una contradicción",
-      guia: "Supuesto A … B, ¬B ⊢ ¬A", formas: [] },
-    { id: "ED", siglas: ["Cas", "ED"], nombre: "Eliminación del disyuntor (prueba por casos)", tipo: "basica", supuesto: true, verificar: true,
-      pide: "una disyunción y dos subdeducciones, una desde cada miembro, que llegan a lo mismo",
-      guia: "A ∨ B; supuesto A … C; supuesto B … C ⊢ C", formas: [] },
+    { id: "DM1", siglas: ["DM 1", "DM"], grupo: "negador", nombre: "Distributiva del negador (De Morgan 1)", tipo: "derivada", dosSentidos: true, limitar: true,
+      pide: "una conjunción negada, ¬(p ∧ q), o una disyunción de negaciones, ¬p ∨ ¬q",
+      formas: [{ prem: ["¬(A ∧ B)"], conc: "¬A ∨ ¬B" }] },
+    { id: "DM2", siglas: ["DM 2", "DM"], grupo: "negador", nombre: "Distributiva del negador (De Morgan 2)", tipo: "derivada", dosSentidos: true, limitar: true,
+      pide: "una disyunción negada, ¬(p ∨ q), o una conjunción de negaciones, ¬p ∧ ¬q",
+      formas: [{ prem: ["¬(A ∨ B)"], conc: "¬A ∧ ¬B" }] },
 
-    /* ---------- derivadas ---------- */
-    { id: "SD", siglas: ["SD"], nombre: "Silogismo disyuntivo", tipo: "derivada", dada: true,
+    /* ---------- conjuntor ∧ ---------- */
+    { id: "IC", siglas: ["Prod", "IC"], grupo: "conjuntor", nombre: "Introducción del conjuntor o ley del producto", tipo: "basica", dada: true, limitar: true,
+      pide: "los dos miembros de la conjunción, cada uno en su línea",
+      formas: [{ prem: ["A", "B"], conc: "A ∧ B", d: ["una fórmula", "una fórmula"] }] },
+    { id: "EC", siglas: ["Simp", "EC"], grupo: "conjuntor", nombre: "Eliminación del conjuntor o ley de simplificación", tipo: "basica", dada: true,
+      pide: "una conjunción, de la que se saca uno de sus miembros",
+      formas: [{ n: "EC 1", prem: ["A ∧ B"], conc: "A", d: ["una conjunción"] }, { n: "EC 2", prem: ["A ∧ B"], conc: "B", d: ["una conjunción"] }] },
+    { id: "CC", siglas: ["CC"], grupo: "conjuntor", nombre: "Conmutativa del conjuntor", tipo: "derivada", dada: true,
+      pide: "una conjunción",
+      formas: [{ prem: ["A ∧ B"], conc: "B ∧ A", d: ["una conjunción"] }] },
+    { id: "DefC1", siglas: ["Def. C.1"], grupo: "conjuntor", nombre: "Definición del conjuntor por ¬ y →", tipo: "derivada", dosSentidos: true, limitar: true,
+      pide: "una conjunción p ∧ q, o su equivalente ¬(p → ¬q)",
+      formas: [{ prem: ["A ∧ B"], conc: "¬(A → ¬B)" }] },
+    { id: "DefC2", siglas: ["Def. C.2"], grupo: "conjuntor", nombre: "Definición del conjuntor por ¬ y ∨", tipo: "derivada", dosSentidos: true, limitar: true,
+      pide: "una conjunción p ∧ q, o su equivalente ¬(¬p ∨ ¬q)",
+      formas: [{ prem: ["A ∧ B"], conc: "¬(¬A ∨ ¬B)" }] },
+
+    /* ---------- disyuntor ∨ ---------- */
+    { id: "ID", siglas: ["Ad", "ID"], grupo: "disyuntor", nombre: "Introducción del disyuntor o ley de adición", tipo: "basica", dada: true, limitar: true,
+      pide: "el primer miembro de la disyunción",
+      formas: [{ prem: ["A"], conc: "A ∨ B", d: ["una fórmula"] }] },
+    { id: "ED", siglas: ["ED"], grupo: "disyuntor", nombre: "Eliminación del disyuntor", tipo: "basica",
+      pide: "una disyunción con los dos miembros iguales, p ∨ p",
+      formas: [{ prem: ["A ∨ A"], conc: "A", d: ["una disyunción con los dos miembros iguales"] }] },
+    { id: "Cas", siglas: ["Cas"], grupo: "disyuntor", nombre: "Casos", tipo: "derivada", supuesto: true,
+      pide: "una disyunción y dos subdeducciones, una desde cada miembro, que llegan a lo mismo",
+      guia: "p ∨ q; supuesto p … r; supuesto q … r ⊢ r", formas: [] },
+    { id: "CD", siglas: ["CD"], grupo: "disyuntor", nombre: "Conmutativa del disyuntor", tipo: "derivada",
+      pide: "una disyunción",
+      formas: [{ prem: ["A ∨ B"], conc: "B ∨ A", d: ["una disyunción"] }] },
+    { id: "SD", siglas: ["SD"], grupo: "disyuntor", nombre: "Silogismo disyuntivo", tipo: "derivada", dada: true,
       pide: "una disyunción y la negación de uno de sus miembros",
       formas: [{ n: "SD 1", prem: ["A ∨ B", "¬A"], conc: "B", d: ["una disyunción", "la negación del primer miembro de la {0}"] },
         { n: "SD 2", prem: ["A ∨ B", "¬B"], conc: "A", d: ["una disyunción", "la negación del segundo miembro de la {0}"] }] },
-    { id: "MT", siglas: ["MT"], nombre: "Modus tollens", tipo: "derivada", dada: true,
+    { id: "Dil1", siglas: ["Dil. C.1", "Dil.1"], grupo: "disyuntor", nombre: "Dilema constructivo simple", tipo: "derivada",
+      pide: "una disyunción y dos condicionales, una desde cada miembro, con el mismo consecuente",
+      formas: [{ prem: ["A ∨ B", "A → C", "B → C"], conc: "C", d: ["una disyunción", "una condicional desde el primer miembro de la {0}", "una condicional desde el segundo miembro de la {0}, con el mismo consecuente que la {1}"] }] },
+    { id: "Dil2", siglas: ["Dil. D.1", "Dil.2"], grupo: "disyuntor", nombre: "Dilema destructivo simple", tipo: "derivada",
+      pide: "una disyunción de dos negaciones, ¬p ∨ ¬q, y dos condicionales con el mismo antecedente, r → p y r → q",
+      formas: [{ prem: ["¬A ∨ ¬B", "C → A", "C → B"], conc: "¬C", d: ["una disyunción de dos negaciones", "una condicional cuyo consecuente se niega en el primer miembro de la {0}", "una condicional con el mismo antecedente que la {1} y cuyo consecuente se niega en el segundo miembro de la {0}"] }] },
+    { id: "Dil3", siglas: ["Dil. C.2", "Dil.3"], grupo: "disyuntor", nombre: "Dilema constructivo compuesto", tipo: "derivada",
+      pide: "una disyunción y dos condicionales, una desde cada miembro",
+      formas: [{ prem: ["A ∨ B", "A → C", "B → D"], conc: "C ∨ D", d: ["una disyunción", "una condicional desde el primer miembro de la {0}", "una condicional desde el segundo miembro de la {0}"] }] },
+    { id: "Dil4", siglas: ["Dil. D.2", "Dil.4"], grupo: "disyuntor", nombre: "Dilema destructivo compuesto", tipo: "derivada",
+      pide: "una disyunción de dos negaciones, ¬p ∨ ¬q, y dos condicionales, r → p y s → q",
+      formas: [{ prem: ["¬A ∨ ¬B", "C → A", "D → B"], conc: "¬C ∨ ¬D", d: ["una disyunción de dos negaciones", "una condicional cuyo consecuente se niega en el primer miembro de la {0}", "una condicional cuyo consecuente se niega en el segundo miembro de la {0}"] }] },
+    { id: "DefD1", siglas: ["Def. D.1"], grupo: "disyuntor", nombre: "Definición del disyuntor por ¬ y →", tipo: "derivada", dosSentidos: true, limitar: true,
+      pide: "una disyunción p ∨ q, o su equivalente ¬p → q",
+      formas: [{ prem: ["A ∨ B"], conc: "¬A → B" }] },
+    { id: "DefD2", siglas: ["Def. D.2"], grupo: "disyuntor", nombre: "Definición del disyuntor por ¬ y ∧", tipo: "derivada", dosSentidos: true, limitar: true,
+      pide: "una disyunción p ∨ q, o su equivalente ¬(¬p ∧ ¬q)",
+      formas: [{ prem: ["A ∨ B"], conc: "¬(¬A ∧ ¬B)" }] },
+
+    /* ---------- implicador → ---------- */
+    { id: "EI", siglas: ["MP", "EI"], grupo: "implicador", nombre: "Eliminación del implicador o modus ponens", tipo: "basica", dada: true,
+      pide: "una condicional y su antecedente",
+      formas: [{ prem: ["A → B", "A"], conc: "B", d: ["una condicional", "el antecedente de la {0}"] }] },
+    { id: "II", siglas: ["TD", "II"], grupo: "implicador", nombre: "Introducción del implicador o teorema de la deducción", tipo: "basica", supuesto: true,
+      pide: "una subdeducción que parte del supuesto p y llega a q",
+      guia: "Supuesto p … q ⊢ p → q", formas: [] },
+    { id: "MT", siglas: ["MT"], grupo: "implicador", nombre: "Modus tollens", tipo: "derivada", dada: true,
       pide: "una condicional y la negación de su consecuente",
       formas: [{ prem: ["A → B", "¬B"], conc: "¬A", d: ["una condicional", "la negación del consecuente de la {0}"] }] },
-    { id: "Sil", siglas: ["Sil", "SH"], nombre: "Silogismo hipotético (transitividad)", tipo: "derivada", dada: true,
-      pide: "dos condicionales encadenadas (A → B y B → C)",
+    { id: "Sil", siglas: ["Sil"], grupo: "implicador", nombre: "Transitiva del implicador o silogismo", tipo: "derivada", dada: true,
+      pide: "dos condicionales encadenadas (p → q y q → r)",
       formas: [{ prem: ["A → B", "B → C"], conc: "A → C", d: ["una condicional", "una condicional cuyo antecedente sea el consecuente de la {0}"] }] },
-    { id: "CC", siglas: ["CC", "Conm.C"], nombre: "Conmutativa de la conjunción", tipo: "derivada", dada: true, dosSentidos: true,
-      pide: "una conjunción",
-      formas: [{ prem: ["A ∧ B"], conc: "B ∧ A", d: ["una conjunción"] }] },
-    { id: "CB", siglas: ["Conm.B", "CB"], nombre: "Conmutativa del bicondicional", tipo: "derivada", dada: true, dosSentidos: true,
+    { id: "Df1", siglas: ["Df. 1", "Def. C.1"], grupo: "implicador", nombre: "Definición del implicador por ¬ y ∧", tipo: "derivada", dosSentidos: true, limitar: true,
+      pide: "una condicional p → q, o su equivalente ¬(p ∧ ¬q)",
+      formas: [{ prem: ["A → B"], conc: "¬(A ∧ ¬B)" }] },
+    { id: "Df2", siglas: ["Df. 2", "Def. C.2"], grupo: "implicador", nombre: "Definición del implicador por ¬ y ∨", tipo: "derivada", dosSentidos: true, limitar: true,
+      pide: "una condicional p → q, o su equivalente ¬p ∨ q",
+      formas: [{ prem: ["A → B"], conc: "¬A ∨ B" }] },
+
+    /* ---------- bicondicionador ↔ ---------- */
+    { id: "IB", siglas: ["IB", "ICO"], grupo: "bicondicionador", nombre: "Introducción del bicondicionador", tipo: "basica", dada: true,
+      pide: "dos condicionales inversas (p → q y q → p)",
+      formas: [{ prem: ["A → B", "B → A"], conc: "A ↔ B", d: ["una condicional", "la condicional inversa de la {0}"] }] },
+    { id: "EB", siglas: ["EB", "ECO"], grupo: "bicondicionador", nombre: "Eliminación del bicondicionador", tipo: "basica", dada: true,
+      pide: "una bicondicional",
+      formas: [{ n: "EB 1", prem: ["A ↔ B"], conc: "A → B", d: ["una bicondicional"] }, { n: "EB 2", prem: ["A ↔ B"], conc: "B → A", d: ["una bicondicional"] }] },
+    { id: "CB", siglas: ["Conm. B", "CB"], grupo: "bicondicionador", nombre: "Ley conmutativa del bicondicionador", tipo: "derivada", dada: true,
       pide: "una bicondicional",
       formas: [{ prem: ["A ↔ B"], conc: "B ↔ A", d: ["una bicondicional"] }] },
-    { id: "CD", siglas: ["Conm.D", "CD"], nombre: "Conmutativa de la disyunción", tipo: "derivada", dosSentidos: true, verificar: true,
-      pide: "una disyunción",
-      formas: [{ prem: ["A ∨ B"], conc: "B ∨ A", d: ["una disyunción"] }] },
-    { id: "IDN", siglas: ["IDN"], nombre: "Introducción de la doble negación", tipo: "derivada", verificar: true, limitar: true,
-      pide: "la fórmula que se niega dos veces",
-      formas: [{ prem: ["A"], conc: "¬¬A", d: ["una fórmula"] }] },
-    { id: "CP", siglas: ["CP", "Contr"], nombre: "Contraposición", tipo: "derivada", dosSentidos: true, verificar: true, limitar: true,
-      pide: "una condicional",
-      formas: [{ prem: ["A → B"], conc: "¬B → ¬A", d: ["una condicional"] }] },
-    { id: "DC", siglas: ["DC"], nombre: "Dilema constructivo", tipo: "derivada", verificar: true,
-      pide: "una disyunción y dos condicionales, una desde cada miembro",
-      formas: [{ n: "DC simple", prem: ["A ∨ B", "A → C", "B → C"], conc: "C", d: ["una disyunción", "una condicional desde el primer miembro de la {0}", "una condicional desde el segundo miembro de la {0} con el mismo consecuente"] },
-        { n: "DC complejo", prem: ["A ∨ B", "A → C", "B → D"], conc: "C ∨ D", d: ["una disyunción", "una condicional desde el primer miembro de la {0}", "una condicional desde el segundo miembro de la {0}"] }] },
-    { id: "DD", siglas: ["DD"], nombre: "Dilema destructivo", tipo: "derivada", verificar: true,
-      pide: "una disyunción de negaciones y dos condicionales",
-      formas: [{ prem: ["¬C ∨ ¬D", "A → C", "B → D"], conc: "¬A ∨ ¬B", d: ["una disyunción de dos negaciones", "una condicional cuyo consecuente se niega en el primer miembro de la {0}", "una condicional cuyo consecuente se niega en el segundo miembro de la {0}"] }] },
-    { id: "DM", siglas: ["DM"], nombre: "Leyes de De Morgan", tipo: "derivada", dosSentidos: true, verificar: true, limitar: true,
-      pide: "una conjunción o disyunción negada, o una disyunción o conjunción de negaciones",
-      formas: [{ n: "DM ∧", prem: ["¬(A ∧ B)"], conc: "¬A ∨ ¬B" }, { n: "DM ∨", prem: ["¬(A ∨ B)"], conc: "¬A ∧ ¬B" }] },
-    { id: "DefC", siglas: ["Def.→", "Def.C", "DefC"], nombre: "Definición del condicional", tipo: "derivada", dosSentidos: true, verificar: true, limitar: true,
-      pide: "una condicional, o su equivalente con ∨ o con ∧",
-      formas: [{ n: "con ∨", prem: ["A → B"], conc: "¬A ∨ B" }, { n: "con ∧", prem: ["A → B"], conc: "¬(A ∧ ¬B)" }] },
-    { id: "DefB", siglas: ["Def.↔", "Def.B", "DefB"], nombre: "Definición del bicondicional", tipo: "derivada", dosSentidos: true, verificar: true, limitar: true,
-      pide: "una bicondicional, o la conjunción de las dos condicionales",
-      formas: [{ prem: ["A ↔ B"], conc: "(A → B) ∧ (B → A)" }] },
-    { id: "Asoc", siglas: ["Asoc"], nombre: "Asociativas", tipo: "derivada", dosSentidos: true, verificar: true, limitar: true,
-      pide: "tres miembros unidos por la misma conectiva (∧ o ∨)",
-      formas: [{ n: "de ∧", prem: ["(A ∧ B) ∧ C"], conc: "A ∧ (B ∧ C)" }, { n: "de ∨", prem: ["(A ∨ B) ∨ C"], conc: "A ∨ (B ∨ C)" }] },
-    { id: "Dist", siglas: ["Dist"], nombre: "Distributivas", tipo: "derivada", dosSentidos: true, verificar: true, limitar: true,
-      pide: "una conjunción con una disyunción dentro, o al revés",
-      formas: [{ n: "∧ sobre ∨", prem: ["A ∧ (B ∨ C)"], conc: "(A ∧ B) ∨ (A ∧ C)" }, { n: "∨ sobre ∧", prem: ["A ∨ (B ∧ C)"], conc: "(A ∨ B) ∧ (A ∨ C)" }] },
-    { id: "Exp", siglas: ["Exp"], nombre: "Exportación", tipo: "derivada", dosSentidos: true, verificar: true, limitar: true,
-      pide: "una condicional con una conjunción en el antecedente, o una condicional dentro de otra",
-      formas: [{ prem: ["(A ∧ B) → C"], conc: "A → (B → C)" }] },
+    { id: "TB", siglas: ["Trans. B", "TB"], grupo: "bicondicionador", nombre: "Ley transitiva del bicondicionador", tipo: "derivada",
+      pide: "dos bicondicionales encadenadas (p ↔ q y q ↔ r)",
+      formas: [{ prem: ["A ↔ B", "B ↔ C"], conc: "A ↔ C", d: ["una bicondicional", "una bicondicional que empiece por el segundo miembro de la {0}"] }] },
   ];
 
   /* Prepara el catálogo: lee los esquemas y añade la forma al revés de las que valen en los dos sentidos */
@@ -132,18 +151,19 @@ const REGLAS = (function () {
 
   /* «SD 2», «sd2», «Conm. B», «MP»… → { R, forma } (forma: índice si se ha escrito un número, si no null) */
   const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[\s.]/g, "");
-  const ALIAS = new Map();
-  for (const R of CATALOGO) for (const s of [R.id, ...R.siglas]) ALIAS.set(norm(s), R);
+  const ALIAS = new Map(); // sigla → [reglas] (casi siempre una; Def. C.1 y Def. C.2 son dos)
+  for (const R of CATALOGO) for (const s of new Set([R.id, ...R.siglas].map(norm))) ALIAS.set(s, [...(ALIAS.get(s) || []), R]);
+  /* Devuelve { R, todas, forma }: R la primera regla con esa sigla, todas las que la tienen */
   function buscarRegla(sigla) {
     const s = norm(sigla);
-    if (ALIAS.has(s)) return { R: ALIAS.get(s), forma: null };
+    if (ALIAS.has(s)) return { R: ALIAS.get(s)[0], todas: ALIAS.get(s), forma: null };
     const m = s.match(/^(.*?)(\d)$/);
-    if (m && ALIAS.has(m[1])) {
-      const R = ALIAS.get(m[1]), k = +m[2] - 1;
+    if (m && ALIAS.has(m[1]) && ALIAS.get(m[1]).length === 1) {
+      const R = ALIAS.get(m[1])[0], k = +m[2] - 1;
       // Solo cuentan los números de las formas con nombre («SD 1», «EB 2»…)
       const conNumero = R.formas.filter((f) => /\d$/.test(f.n));
-      if (k >= 0 && k < conNumero.length) return { R, forma: R.formas.indexOf(conNumero[k]) };
-      return { R, forma: null };
+      if (k >= 0 && k < conNumero.length) return { R, todas: [R], forma: R.formas.indexOf(conNumero[k]) };
+      return { R, todas: [R], forma: null };
     }
     return null;
   }
@@ -207,7 +227,13 @@ const REGLAS = (function () {
     if (!l.regla) return { ok: false, msg: "Falta la regla." };
     const b = buscarRegla(l.regla);
     if (!b) return { ok: false, msg: `No conozco la regla «${l.regla}».` };
-    const { R } = b, sig = l.regla;
+    // Si la sigla es de varias reglas, vale la que encaje; si ninguna, se explica con la primera
+    const intentos = b.todas.map((R) => conRegla(lineas, i, f, R, b.forma, opciones));
+    return intentos.find((x) => x.ok) || intentos[0];
+  }
+
+  function conRegla(lineas, i, f, R, soloForma, opciones) {
+    const l = lineas[i], num = i + 1, sig = l.regla, b = { forma: soloForma };
     if (R.supuesto) return { ok: false, id: R.id, msg: `${R.sigla} necesita subdeducciones con supuesto: llegará en una segunda fase.` };
     if (opciones.activas && !opciones.activas.includes(R.id)) return { ok: false, id: R.id, msg: `${sig} no está entre las reglas dadas (puedes marcarla en «Qué practicar»).` };
     const citas = l.citas || [];
@@ -343,7 +369,7 @@ const REGLAS = (function () {
     return !!buscarPlan(E.premisas.map((f, i) => ({ f: F.leer(f), n: i + 1 })), E.conclusion, activas);
   }
 
-  return { CATALOGO, POR_ID, DADAS, buscarRegla, cita, comprobarLinea, corregir, deducidas, buscarPlan, resoluble, accesible, leerLinea };
+  return { CATALOGO, GRUPOS, POR_ID, DADAS, buscarRegla, cita, comprobarLinea, corregir, deducidas, buscarPlan, resoluble, accesible, leerLinea };
 })();
 
 if (typeof module !== "undefined") module.exports = REGLAS;

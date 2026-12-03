@@ -44,7 +44,11 @@ prueba("catálogo: siglas y alias", () => {
   const es = (sigla, id) => assert.strictEqual((R.buscarRegla(sigla) || {}).R?.id, id, sigla);
   es("IC", "IC"); es("Prod", "IC"); es("EC", "EC"); es("Simp", "EC"); es("ID", "ID"); es("Ad", "ID");
   es("EI", "EI"); es("MP", "EI"); es("II", "II"); es("TD", "II"); es("IB", "IB"); es("ICO", "IB"); es("EB", "EB"); es("ECO", "EB");
-  es("SD1", "SD"); es("SD 2", "SD"); es("EB1", "EB"); es("Conm.B", "CB"); es("conm b", "CB"); es("In", "IN"); es("Abs", "IN"); es("Cas", "ED");
+  es("SD1", "SD"); es("SD 2", "SD"); es("EB1", "EB"); es("Conm.B", "CB"); es("conm b", "CB"); es("In", "IN"); es("Abs", "IN"); es("Cas", "Cas"); es("ED", "ED");
+  es("Dil.1", "Dil1"); es("Dil. D.1", "Dil2"); es("Dil.3", "Dil3"); es("Dil.4", "Dil4"); es("Df.2", "Df2"); es("Trans. B", "TB"); es("DM 1", "DM1");
+  // Def. C.1 es del conjuntor y del implicador; DM, de las dos leyes de De Morgan
+  assert.deepStrictEqual(R.buscarRegla("Def. C.1").todas.map((x) => x.id), ["DefC1", "Df1"]);
+  assert.deepStrictEqual(R.buscarRegla("DM").todas.map((x) => x.id), ["DM1", "DM2"]);
   assert.strictEqual(R.buscarRegla("SD2").forma, 1);
   assert.strictEqual(R.buscarRegla("XYZ"), null);
   const dadas = ["DN", "EN", "IC", "EC", "CC", "ID", "SD", "EI", "MT", "Sil", "IB", "CB", "EB"];
@@ -60,12 +64,31 @@ prueba("reglas: las de definición, De Morgan y conmutativas valen en los dos se
     const r = R.corregir({ premisas: [prem], conclusion: conc, pasos: 1 }, [{ f: conc, regla, citas: [1] }]);
     assert(r.todasBien, `${prem} ⊢ ${conc} por ${regla}: ${r.lineas[0].msg}`);
   };
-  vale("¬(p ∧ q)", "¬p ∨ ¬q", "DM"); vale("¬p ∨ ¬q", "¬(p ∧ q)", "DM");
-  vale("¬(p ∨ q)", "¬p ∧ ¬q", "DM"); vale("¬p ∧ ¬q", "¬(p ∨ q)", "DM");
-  vale("p → q", "¬p ∨ q", "Def.→"); vale("¬p ∨ q", "p → q", "Def.→"); vale("¬(p ∧ ¬q)", "p → q", "Def.→");
-  vale("p ↔ q", "(p → q) ∧ (q → p)", "Def.↔"); vale("(p → q) ∧ (q → p)", "p ↔ q", "Def.↔");
-  vale("p ∧ q", "q ∧ p", "CC"); vale("p ↔ q", "q ↔ p", "Conm.B"); vale("p ∨ q", "q ∨ p", "Conm.D");
-  vale("p → q", "¬q → ¬p", "CP"); vale("¬q → ¬p", "p → q", "CP");
+  vale("¬(p ∧ q)", "¬p ∨ ¬q", "DM 1"); vale("¬p ∨ ¬q", "¬(p ∧ q)", "DM 1"); vale("¬p ∨ ¬q", "¬(p ∧ q)", "DM");
+  vale("¬(p ∨ q)", "¬p ∧ ¬q", "DM 2"); vale("¬p ∧ ¬q", "¬(p ∨ q)", "DM 2");
+  vale("p ∧ q", "¬(p → ¬q)", "Def. C.1"); vale("¬(p → ¬q)", "p ∧ q", "Def. C.1");
+  vale("p → q", "¬(p ∧ ¬q)", "Def. C.1"); vale("¬(p ∧ ¬q)", "p → q", "Df. 1");
+  vale("p ∧ q", "¬(¬p ∨ ¬q)", "Def. C.2"); vale("p → q", "¬p ∨ q", "Def. C.2"); vale("¬p ∨ q", "p → q", "Df. 2");
+  vale("p ∨ q", "¬p → q", "Def. D.1"); vale("¬p → q", "p ∨ q", "Def. D.1");
+  vale("p ∨ q", "¬(¬p ∧ ¬q)", "Def. D.2"); vale("¬(¬p ∧ ¬q)", "p ∨ q", "Def. D.2");
+  vale("p ∧ q", "q ∧ p", "CC"); vale("p ↔ q", "q ↔ p", "Conm.B"); vale("p ∨ q", "q ∨ p", "CD"); vale("q ∨ q", "q", "ED");
+  const r = R.corregir({ premisas: ["p → q"], conclusion: "¬(p ∧ ¬q)", pasos: 1 }, [{ f: "¬(p ∧ ¬q)", regla: "Df. 2", citas: [1] }]);
+  assert(!r.todasBien, "Df. 2 no da ¬(p ∧ ¬q)");
+});
+
+prueba("reglas: dilemas, transitiva del bicondicional y adición solo por la derecha, como en la tabla", () => {
+  const vale = (premisas, conc, regla, citas) => {
+    const r = R.corregir({ premisas, conclusion: conc, pasos: 1 }, [{ f: conc, regla, citas }]);
+    assert(r.todasBien, `${premisas.join(", ")} ⊢ ${conc} por ${regla}: ${r.lineas[0].msg}`);
+  };
+  vale(["p ∨ q", "p → r", "q → r"], "r", "Dil.1", [1, 2, 3]);
+  vale(["¬p ∨ ¬q", "r → p", "r → q"], "¬r", "Dil.2", [1, 2, 3]);
+  vale(["p ∨ q", "p → r", "q → s"], "r ∨ s", "Dil.3", [1, 2, 3]);
+  vale(["¬p ∨ ¬q", "r → p", "s → q"], "¬r ∨ ¬s", "Dil.4", [1, 2, 3]);
+  vale(["p ↔ q", "q ↔ r"], "p ↔ r", "Trans. B", [1, 2]);
+  vale(["p"], "p ∨ q", "Ad", [1]);
+  const r = R.corregir({ premisas: ["p"], conclusion: "q ∨ p", pasos: 1 }, [{ f: "q ∨ p", regla: "Ad", citas: [1] }]);
+  assert(!r.todasBien, "Ad da p ∨ q, no q ∨ p");
 });
 
 /* Comprueba cada ejercicio con su solución de referencia */
@@ -144,7 +167,7 @@ prueba("rechaza: número de líneas equivocado", () => {
 });
 prueba("rechaza: regla que no está entre las dadas", () => {
   const E = { premisas: ["¬(p ∧ q)"], conclusion: "¬p ∨ ¬q", pasos: 1 };
-  mal(E, [["¬p ∨ ¬q", "DM", [1]]], 2, "no está entre las reglas dadas");
+  mal(E, [["¬p ∨ ¬q", "DM 1", [1]]], 2, "no está entre las reglas dadas");
 });
 prueba("rechaza: regla con supuesto (segunda fase)", () => {
   mal(E5, [["p → q", "TD", [1]]], 4, "segunda fase");

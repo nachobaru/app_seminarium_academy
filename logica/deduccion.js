@@ -87,7 +87,7 @@
       + `<div class="lab">Reglas dadas</div><p class="suave" style="margin:0 0 4px">Marca las que llevamos en clase: solo saldrán ejercicios que se puedan hacer con ellas.</p>
       <p class="sub-lab">Básicas</p>${chips("regla-activa", grupo("basica"), (v) => est.activas.includes(v))}
       <p class="sub-lab">Derivadas</p>${chips("regla-activa", grupo("derivada"), (v) => est.activas.includes(v))}
-      <p class="suave" style="margin:6px 0 0">Las de supuesto (TD, Abs, Cas) llegarán más adelante. <button type="button" class="boton-texto" data-reglas="clase">Volver a las de clase</button></p>
+      <p class="suave" style="margin:6px 0 0">Las de supuesto (In/Abs, TD, Cas) llegarán más adelante. <button type="button" class="boton-texto" data-reglas="clase">Volver a las de clase</button></p>
       <div class="lab">Ejercicio</div>`
       + chips("ir", EJERCICIOS.map((E, i) => [E.id, `${i + 1}${est.hechos.includes(E.id) ? " ✓" : ""}`, !ok.includes(E)]), (v) => est.E && v === est.E.id)
       + `<p class="suave" style="margin:8px 0 0">Con estas reglas hay <b>${ok.length}</b> de ${EJERCICIOS.length} ejercicios. ✓ = hecho bien. Se guarda en este móvil.</p>`;

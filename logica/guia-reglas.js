@@ -12,31 +12,22 @@
 
   function tabla(reglas, titulo) {
     const filas = reglas.map((Q) => {
-      const formas = Q.supuesto ? [esc(Q.guia)] : Q.formas.filter((fo) => !/al revés$/.test(fo.n)).map((fo) => esc(esquema(fo, Q.dosSentidos && !F.unificar(fo.conc, fo.prem[0]))));
-      const sig = Q.siglas.map(esc).join(" / ");
-      const etq = (Q.dada ? '<span class="etq dada">dada</span>' : "") + (Q.verificar ? '<span class="etq pend">por confirmar</span>' : "");
+      const formas = Q.supuesto ? [esc(Q.guia)] : Q.formas.filter((fo) => !/al revés$/.test(fo.n)).map((fo) => esc(esquema(fo, !!Q.dosSentidos)));
+      const sig = Q.siglas.filter((x) => x !== "DM").map(esc).join(" / ");
+      const etq = `<span class="etq ${Q.tipo === "basica" ? "basica" : "derivada"}">${Q.tipo === "basica" ? "básica" : "derivada"}</span>`
+        + (Q.dada ? '<span class="etq dada">dada</span>' : "") + (Q.supuesto ? '<span class="etq pend">con supuesto</span>' : "");
       return `<tr><th class="sig">${sig}</th><td><span class="esq">${formas.join("<br>")}</span><span class="nom">${esc(Q.nombre)}${etq}</span></td></tr>`;
     }).join("");
     return `<div class="tablas"><div class="tabla ancha"><table class="regla-tabla"><caption>${esc(titulo)}</caption>${filas}</table></div></div>`;
   }
-  const basicas = R.CATALOGO.filter((Q) => Q.tipo === "basica" && !Q.supuesto);
-  const derivadas = R.CATALOGO.filter((Q) => Q.tipo === "derivada");
-  const supuesto = R.CATALOGO.filter((Q) => Q.supuesto);
   const dadas = R.CATALOGO.filter((Q) => Q.dada);
 
-  art.insertAdjacentHTML("beforeend", `
-    <h2>2. Reglas básicas</h2>
-    <p>Una de introducción y otra de eliminación por cada conectiva. Las marcadas <span class="etq dada">dada</span> ya se han explicado en clase y son las que usa el ejercicio al empezar.</p>
-    ${tabla(basicas, "Básicas")}
-    <h2>3. Reglas derivadas</h2>
-    <p>Se demuestran con las básicas y sirven de atajo. Las que llevan <b>⊣⊢</b> valen en los dos sentidos: se puede pasar de la izquierda a la derecha o al revés (definiciones, De Morgan, conmutativas…).</p>
-    ${tabla(derivadas, "Derivadas")}
-    <h2>4. Reglas con supuesto</h2>
-    <p>Abren una subdeducción con sangría: se supone algo, se razona dentro y, al cerrar, se saca la conclusión. Lo de dentro ya no se puede citar después. En el ejercicio llegarán en una segunda fase.</p>
-    ${tabla(supuesto, "Con supuesto")}
-    <h2>5. Las reglas de clase, de un vistazo</h2>
+  art.insertAdjacentHTML("beforeend", R.GRUPOS.map(([g, nombre], k) => `
+    <h2>${k + 2}. Reglas del ${esc(nombre)}</h2>
+    ${tabla(R.CATALOGO.filter((Q) => Q.grupo === g), "Básicas y derivadas del " + nombre.split(" ")[0].toLowerCase())}`).join("") + `
+    <h2>7. Las reglas de clase, de un vistazo</h2>
     <div class="tablas anchas">${dadas.map((Q) => `<div class="tabla"><h4>${esc(Q.siglas.join(" / "))}</h4><p class="esq-mini">${Q.formas.filter((fo) => !/al revés$/.test(fo.n)).map((fo) => esc(esquema(fo, false))).join("<br>")}</p></div>`).join("")}</div>
-    <h2>6. Cómo buscar la deducción</h2>
+    <h2>8. Cómo buscar la deducción</h2>
     <ul>
       <li><b>Mira la conclusión.</b> Si es una conjunción, busca sus dos miembros por separado y júntalos con <b>Prod</b>. Si es una disyunción, a menudo basta con uno de sus miembros y <b>Ad</b>. Si es una bicondicional, busca las dos condicionales y usa <b>IB</b>.</li>
       <li><b>Desmonta las premisas.</b> De una conjunción saca sus miembros con <b>Simp</b>; de una bicondicional, sus condicionales con <b>EB</b>; quita las dobles negaciones con <b>DN</b>.</li>

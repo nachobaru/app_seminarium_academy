@@ -352,3 +352,5 @@ a.ch[aria-current=true] .gen { color: #f3dede; }
 .etq { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 6px; padding: 1px 6px; margin-left: 4px; vertical-align: middle; }
 .etq.dada { background: var(--oro-claro); color: var(--oro-tinta); }
 .etq.pend { border: 1px dashed var(--suave); color: var(--suave); }
+.etq.basica { background: var(--granate); color: #fff; }
+.etq.derivada { border: 1px solid var(--borde); color: var(--suave); }
