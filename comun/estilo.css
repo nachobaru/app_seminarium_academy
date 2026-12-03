@@ -1,4 +1,5 @@
-/* Academia · Seminarium. Misma paleta que Seminarium y Liturgia: papel marfil, granate y oro. ISET Academy: azul y oro (al final). */
+/* Academia · Seminarium. Misma paleta que Seminarium y Liturgia: papel marfil, granate y oro (o el color elegido en
+   Seminarium, casi al final). ISET Academy: azul y oro (al final). */
 /* EB Garamond (licencia OFL, fuentes/OFL.txt), incluida para que funcione sin conexión */
 @font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url(../fuentes/eb-garamond-400.woff2) format("woff2"); }
 @font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url(../fuentes/eb-garamond-600.woff2) format("woff2"); }
@@ -9,6 +10,7 @@
   --papel: #f7f2e8; --tarjeta: #fffdf9; --tinta: #2a2420; --suave: #7b6f64; --borde: #e7dccb;
   --granate: #7b1e2b; --granate-2: #5d1420; --oro: #b48a3c; --oro-claro: #f3e7c8; --oro-tinta: #6b5116;
   --bien: #2f6b3f; --mal: #a3262a;
+  --cab-a: #5d1420; --cab-b: #7b1e2b; --ico-b: #8a2433;
   --sombra: 0 1px 2px rgba(60, 40, 20, .06), 0 6px 18px rgba(60, 40, 20, .07);
   --serif: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
 }
@@ -35,7 +37,7 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
 
 /* Cabecera: barra «Volver a …» y título, como en Liturgia */
-header.top { background: linear-gradient(135deg, #5d1420, #7b1e2b); color: #fff; border-bottom: 3px solid var(--oro); }
+header.top { background: linear-gradient(135deg, var(--cab-a), var(--cab-b)); color: #fff; border-bottom: 3px solid var(--oro); }
 .volver-a { display: block; background: rgb(0 0 0 / .22); color: #f3e7c8; text-decoration: none;
   padding: calc(8px + env(safe-area-inset-top)) 16px 8px; font-size: .9rem; font-weight: 600; letter-spacing: .02em; }
 .volver-a span { display: flex; align-items: center; gap: 8px; max-width: 720px; margin: 0 auto; }
@@ -67,7 +69,7 @@ main.con-barra { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 a.tarjeta:hover { border-color: var(--oro); }
 a.tarjeta:active { transform: scale(.985); }
 .tarjeta .ico { flex: none; width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center;
-  background: linear-gradient(135deg, #5d1420, #8a2433); box-shadow: inset 0 0 0 2px rgba(217, 181, 106, .55);
+  background: linear-gradient(135deg, var(--cab-a), var(--ico-b)); box-shadow: inset 0 0 0 2px rgba(217, 181, 106, .55);
   font: 600 1.35rem var(--serif); color: #e7c983; }
 .tarjeta .ico svg { width: 26px; height: 26px; fill: none; stroke: #e7c983; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tarjeta h2 { margin: 0; font: 600 1.35rem/1.15 var(--serif); color: var(--granate); }
@@ -192,7 +194,7 @@ select { font: inherit; color: var(--tinta); background: var(--tarjeta); border:
 .subtitulo { font: 600 1.15rem var(--serif); color: var(--tinta); margin: 14px 0 6px; padding-bottom: 2px; border-bottom: 1px solid var(--borde); }
 a.ch { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: var(--tinta); }
 a.ch[aria-current=true] { background: var(--granate); color: #fff; border-color: var(--granate); }
-a.ch[aria-current=true] .gen { color: #f3dede; }
+a.ch[aria-current=true] .gen { color: rgba(255, 255, 255, .82); }
 .elegir-verbo { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 2px 12px 10px; margin-bottom: 10px; }
 .enunciado-teoria { font: 1.3rem var(--serif); margin: 4px 0 2px; }
 .enunciado-teoria b { color: var(--granate); font-weight: 600; }
@@ -385,6 +387,18 @@ a.ch[aria-current=true] .gen { color: #f3dede; }
 .etq.pend { border: 1px dashed var(--suave); color: var(--suave); }
 .etq.basica { background: var(--granate); color: #fff; }
 .etq.derivada { border: 1px solid var(--borde); color: var(--suave); }
+
+/* ---------- Color elegido en Ajustes de Seminarium: Granate (por defecto), Azul o Verde, siempre con el oro ----------
+   «seminarium.paleta» → data-paleta en <html> (lo pone comun/marca.js, nunca en ISET Academy, que va en su azul).
+   Los mismos tonos que en Seminarium. Los oscuros llevan más especificidad para ganar al claro. */
+:root[data-paleta=azul]:not([data-marca=iset]) { --granate: #3446b0; --granate-2: #26338a; --cab-a: #26338a; --cab-b: #3446b0; --ico-b: #4152c4; }
+:root[data-paleta=verde]:not([data-marca=iset]) { --granate: #2f802b; --granate-2: #23621f; --cab-a: #23621f; --cab-b: #2f802b; --ico-b: #2f802b; }
+@media (prefers-color-scheme: dark) {
+  :root[data-paleta=azul]:not([data-marca=iset]):not([data-tema=claro]) { --granate: #6577e6; }
+  :root[data-paleta=verde]:not([data-marca=iset]):not([data-tema=claro]) { --granate: #3d9538; }
+}
+:root[data-paleta=azul]:not([data-marca=iset])[data-tema=oscuro] { --granate: #6577e6; }
+:root[data-paleta=verde]:not([data-marca=iset])[data-tema=oscuro] { --granate: #3d9538; }
 
 /* ---------- ISET Academy (iset/): el mismo contenido en azul y oro, sin Seminarium (comun/marca.js) ----------
    «--granate» es el color principal: aquí vale azul. Los oscuros tienen más especificidad para ganar al claro. */

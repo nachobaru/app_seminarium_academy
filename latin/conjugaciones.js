@@ -20,7 +20,7 @@
   };
   const DEP = "Deponente: forma pasiva con significado activo. Se conjuga como la pasiva de su conjugación.";
 
-  /* Forma con el tema normal, la marca en oro y la desinencia en granate */
+  /* Forma con el tema normal, la marca en oro y la desinencia en el color principal (--granate) */
   function fmt(e) {
     const p = e.parts;
     if (p.length === 3) return `${esc(p[0])}<span class="mk">${esc(p[1])}</span><span class="ds">${esc(p[2])}</span>`;
