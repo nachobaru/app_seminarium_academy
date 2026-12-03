@@ -50,10 +50,10 @@
       <p class="paso-n" id="paso-n"></p></section>
     <p class="marcador" id="marcador"></p>
     </div>
-    <div class="col-ed">
+    <div class="col-ed"><div class="ed-fijo">
     <section class="panel editor" id="editor"></section>
     <div id="salida" aria-live="polite"></div>
-    </div>
+    </div></div>
     </div>
     </div>
     <section class="panel" id="progreso" hidden><h3>Mi progreso</h3><div id="progreso-in"></div></section>`;
