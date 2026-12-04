@@ -49,6 +49,7 @@ latin/
   sustantivos.js      configuración del ejercicio (textos, pistas, corrección)
   verbos.js           ídem para los verbos
   traduccion.js       traducción guiada: verbo, sujeto, complementos y traducción, paso a paso
+  guiado.js           frases guiadas: como la traducción guiada pero sin avanzar hasta acertar, con pistas escalonadas, explicación de cada fallo y botón Solución (todas las frases, también las de clase)
   frases.js           frases de la traducción guiada, con la función de cada palabra
   completo.js         análisis completo (morfología, sintaxis y traducción) y modo examen; lo usan completo.html y examen.html
   teoria-*.html       guías: sustantivos, verbos, pronombres, grados y numerales, adverbios, preposiciones, conjunciones
