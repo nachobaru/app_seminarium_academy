@@ -420,3 +420,64 @@ a.ch[aria-current=true] .gen { color: rgba(255, 255, 255, .82); }
 }
 /* El logo de ISET va sin marco: solo la cruz, sin cuadrado ni borde */
 :root[data-marca=iset] .logo { box-shadow: none; border-radius: 0; }
+
+/* ---------- Filosofía Antigua: esquemas (Teoría), PDF y test (Práctica) ---------- */
+.esquema ul { padding-left: 20px; margin: 6px 0; }
+.esquema li { margin: 4px 0; }
+.esquema .small, .pdf-doc .small { color: var(--suave); font-size: .88rem; }
+.pdf-acciones { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.pdf-acciones .boton-grande { width: auto; flex: 2 1 240px; padding: 0 16px; }
+.pdf-acciones .ch { flex: 1 1 200px; font-weight: 600; }
+.pdf-estado { min-height: 1.3em; margin: 4px 0 6px; }
+.pdf-panel { margin: 12px 0 0; }
+.pdf-panel .pdf-estado { margin-bottom: 0; }
+.boton-grande:disabled { opacity: .6; cursor: progress; }
+.boton-grande.sec { background: none; color: var(--granate); border: 1.5px solid var(--granate); }
+.tabla-esq { overflow-x: auto; margin: 8px 0; }
+.esquema table, .pdf-doc table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.esquema th, .esquema td, .pdf-doc th, .pdf-doc td { padding: 6px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--borde); }
+.esquema th, .pdf-doc th { color: var(--suave); font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; border-bottom: 2px solid var(--oro); }
+.esquema td:first-child, .pdf-doc td:first-child { font-weight: 600; color: var(--tinta); }
+@media (max-width: 560px) {
+  /* Tablas de varias columnas: cada fila pasa a una ficha con la etiqueta de cada dato */
+  .esquema table.stack thead { display: none; }
+  .esquema table.stack tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--borde); }
+  .esquema table.stack td { display: block; border: 0; padding: 2px 0 2px 7.5em; position: relative; }
+  .esquema table.stack td::before { content: attr(data-l); position: absolute; left: 0; width: 7em; color: var(--suave); font-size: .78rem; font-weight: 400; padding-top: .15em; }
+  .esquema table.stack td:empty { display: none; }
+}
+/* Test */
+.fa-meta { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: .85rem; color: var(--suave); }
+.fa-meta b { color: var(--tinta); }
+.fa-barra { height: 6px; border-radius: 99px; background: var(--borde); overflow: hidden; margin: 8px 0 14px; }
+.fa-barra i { display: block; height: 100%; background: var(--oro); border-radius: 99px; transition: width .25s; }
+.fa-q { font: 600 1.4rem/1.25 var(--serif); margin: 0 0 14px; color: var(--tinta); text-wrap: balance; }
+.fa-opciones { display: grid; gap: 8px; }
+.fa-opc { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; min-height: 52px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--borde);
+  background: var(--papel); color: var(--tinta); cursor: pointer; touch-action: manipulation; line-height: 1.35; }
+.fa-opc b { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--tarjeta); border: 1px solid var(--borde); color: var(--granate); font-size: .9rem; }
+.fa-opc:hover:not(:disabled) { border-color: var(--oro); }
+.fa-opc.sel { border-color: var(--granate); box-shadow: 0 0 0 1px var(--granate) inset; }
+.fa-opc.sel b { background: var(--granate); border-color: var(--granate); color: #fff; }
+.fa-opc.ok { border-color: var(--bien); background: color-mix(in srgb, var(--bien) 14%, var(--tarjeta)); opacity: 1; }
+.fa-opc.ok b { background: var(--bien); border-color: var(--bien); color: #fff; }
+.fa-opc.ko { border-color: var(--mal); background: color-mix(in srgb, var(--mal) 12%, var(--tarjeta)); opacity: 1; }
+.fa-opc.ko b { background: var(--mal); border-color: var(--mal); color: #fff; }
+.fa-opc:disabled { cursor: default; color: var(--tinta); }
+.fa-opc:disabled:not(.ok):not(.ko) { opacity: .55; }
+.fa-pie { margin: 12px 0 0; text-align: center; font-size: .8rem; }
+.fa-final { display: grid; gap: 8px; }
+.fa-config .ch small { opacity: .75; }
+/* PDF: documento claro que se fotografía fuera de pantalla (siempre con papel blanco, aunque la app esté en oscuro) */
+.pdf-doc { position: fixed; left: -12000px; top: 0; background: #fff; color: #2a2420; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tinta: #2a2420; --suave: #6b5f55; --borde: #e7dccb; --granate: #7b1e2b; --oro: #b48a3c; --tarjeta: #fff; --papel: #fff; }
+:root[data-marca=iset] .pdf-doc { --granate: #1f4180; }
+.pdf-doc .pdf-bloque { padding: 0 4px 8px; background: #fff; }
+.pdf-doc .pdf-titulo { border-bottom: 3px solid var(--oro); margin: 0 0 12px; padding: 0 0 8px; }
+.pdf-doc .pdf-titulo h1 { margin: 0; font: 600 32px/1.1 var(--serif); color: var(--granate); }
+.pdf-doc .pdf-titulo p { margin: 4px 0 0; color: var(--suave); font-size: 15px; }
+.pdf-doc h2 { margin: 12px 0 4px; padding-bottom: 3px; font: 600 22px/1.2 var(--serif); color: var(--granate); border-bottom: 1px solid var(--borde); }
+.pdf-doc ul { padding-left: 20px; margin: 6px 0; }
+.pdf-doc li { margin: 3px 0; }
+.pdf-doc p { margin: 6px 0; }
+.pdf-doc .tabla-esq { overflow: visible; }

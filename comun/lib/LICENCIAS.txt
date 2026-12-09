@@ -1,0 +1,3 @@
+Bibliotecas de terceros incluidas tal cual (licencia MIT), cargadas solo al descargar un PDF:
+- html2canvas.min.js: html2canvas 1.4.1 (Niklas von Hertzen)
+- jspdf.umd.min.js: jsPDF 4.2.1 (James Hall, yWorks GmbH)

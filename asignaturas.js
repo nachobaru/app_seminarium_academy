@@ -34,6 +34,16 @@ const ASIGNATURAS = [
       { id: "logica-deduccion", nombre: "Deducción natural", inicial: "⊢", desc: "Escribe los pasos con su regla y las líneas que usa. Con pistas y corrección.", url: "deduccion.html" },
       { id: "logica-examen", nombre: "Ejercicios Examen", inicial: "E", desc: "Los 61 ejercicios de las hojas de clase, de donde saldrán los del examen.", url: "examen.html" },
     ] },
+  { id: "filosofia-antigua", nombre: "Historia de la Filosofía Antigua", inicial: "FA", desc: "De Aristóteles a Plotino: esquemas de repaso (con PDF) y test tipo examen.", url: "filosofia-antigua/",
+    guias: [
+      { nombre: "Aristóteles I", inicial: "A1", desc: "Vida y obra, causas, categorías, sustancia, acto y potencia, y Dios.", url: "teoria-aristoteles-1.html" },
+      { nombre: "Aristóteles II", inicial: "A2", desc: "El alma, la ética, la política, la lógica, la retórica y la poética.", url: "teoria-aristoteles-2.html" },
+      { nombre: "Estoicos y Epicuro", inicial: "E", desc: "Contexto helenístico, el estoicismo y Epicuro de Samos.", url: "teoria-helenismo.html" },
+      { nombre: "Roma y neoplatonismo", inicial: "R", desc: "Lucrecio, Séneca, la filosofía alejandrina y Plotino.", url: "teoria-roma.html" },
+    ],
+    practica: [
+      { id: "filosofia-test", nombre: "Test", inicial: "T", desc: "Preguntas tipo examen por temas, con corrección al momento o simulacro, y repaso de falladas.", url: "test.html" },
+    ] },
 ];
 
 /* Pinta tarjetas con el avance guardado en este móvil */

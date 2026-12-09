@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b1e2b">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
+  try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<script src="../comun/marca.js?v=19"></script>
+<meta name="description" content="Vida y obra, las cuatro causas, categorías, sustancia, acto y potencia, y Dios.">
+<title>Aristóteles I · Filosofía Antigua</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun/estilo.css?v=22">
+</head>
+<body>
+<header class="top"><a class="volver-a" href="./"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Filosofía Antigua</b></span></a><div class="top-in">
+  <img class="logo" src="../icono-192.png" alt="" width="44" height="44">
+  <div class="marca"><h1>Aristóteles I</h1><p>Filosofía Antigua · Teoría</p></div>
+  <div class="acciones-top">
+  <button type="button" class="btn-top" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  </div>
+</div></header>
+<main>
+<article class="teoria esquema panel" data-tema="ar1">
+<p><b>Vida, obra y metafísica.</b> Esquema de repaso para el examen tipo test, según los PowerPoints de clase. Cada apartado se despliega; con la estrella guardas los que quieras repasar al final. Pon a prueba lo que has leído en el <a href="test.html">test</a>.</p>
+<div class="pdf-acciones"><button type="button" class="boton-grande" data-pdf="ar1">Descargar este esquema (PDF)</button><button type="button" class="ch" data-pdf="todos">Descargar los cuatro esquemas</button></div>
+<p class="suave pdf-estado" id="pdf-estado" role="status" aria-live="polite"></p>
+<h2>Vida (384-322 a.C.)</h2>
+<div class="tabla-esq"><table><thead><tr><th>Año</th><th>Hecho</th></tr></thead><tbody>
+<tr><td>384</td><td>Nace en <b>Estagira</b>. Su padre, Nicómaco, médico del rey de Macedonia.</td></tr>
+<tr><td>366</td><td>A los 18 años entra en la <b>Academia</b>: 20 años con Platón.</td></tr>
+<tr><td>347</td><td>Muere Platón. Enseña en <b>Aso</b> e investiga en <b>Mitilene (Lesbos)</b>.</td></tr>
+<tr><td>343</td><td>Filipo le confía la educación de <b>Alejandro</b> (343-336).</td></tr>
+<tr><td>335</td><td>Vuelve a Atenas y funda el <b>Liceo</b> (junto al templo de Apolo Liceo). Enseña paseando: <i>peripatos</i>, «peripatéticos».</td></tr>
+<tr><td>323</td><td>Muere Alejandro; acusado, huye a <b>Calcis</b>: «No permitiré que los atenienses pequen dos veces contra la filosofía» (recuerda a Sócrates).</td></tr>
+<tr><td>322</td><td>Muere en Calcis.</td></tr></tbody></table></div>
+<h2>Escritos</h2>
+<ul>
+<li><b>Exotéricos</b> («hacia fuera»): diálogos para el público; solo quedan títulos y fragmentos: <i>Grilo, Protréptico, De la filosofía, Sobre las ideas, Sobre el Bien, Eudemo</i>.</li>
+<li><b>Esotéricos</b> («hacia dentro»): lecciones para los discípulos; se conservan: el <b>Corpus Aristotelicum</b> (apuntes de clase, sin unidad literaria).</li>
+<li>Lógica = <b>Organon</b>: Categorías, De la interpretación, Analíticos I y II, Tópicos, Refutaciones sofísticas.</li>
+<li>Física, Del cielo, Generación y corrupción, Meteorológicos · Sobre el alma, Parva naturalia · Metafísica (14 libros) · Ética a Nicómaco, Gran ética, Ética a Eudemo, Política · Retórica, Poética · Biología (Historia de los animales…).</li>
+<li>La palabra «metafísica» no es suya: viene de los editores (¿Andrónico de Rodas, s. I a.C.?): los libros «después de la Física» (<i>ta metà ta physiká</i>). Él decía <b>filosofía primera</b> o <b>teología</b>.</li></ul>
+<h2>Platón y Aristóteles</h2>
+<ul>
+<li>«El más genuino de los discípulos de Platón» (Diógenes Laercio): va más allá dentro de su mismo espíritu (Reale).</li>
+<li>Diferencias, no en el núcleo filosófico, sino en los demás intereses: deja fuera lo místico-religioso (más logos, menos fe); cultiva las ciencias empíricas; construye un <b>sistema</b> (Platón: espiral abierta, diálogo).</li>
+<li>Platón: «Aristóteles me ha dado coces, como los potrillos a la madre».</li>
+<li><i>Amicus Plato, sed magis amica veritas</i> (Ética a Nicómaco I, 6: crítica de las Ideas).</li></ul>
+<h2>Sistema del saber</h2>
+<ul>
+<li><b>Teóricas</b> (saber por saber): metafísica, física (con psicología), matemática.</li>
+<li><b>Prácticas</b> (obrar bien): ética, política.</li>
+<li><b>Productivas</b> (hacer): poética, retórica, artes.</li>
+<li>La <b>lógica</b> no es una ciencia más: es el <i>organon</i>, instrumento de todas.</li></ul>
+<h2>La metafísica</h2>
+<ul>
+<li>Indaga: las <b>causas y principios primeros</b>, el <b>ser en cuanto ser</b>, la <b>sustancia</b>, <b>Dios</b> (sustancia suprasensible). Todas llevan a Dios (teología).</li>
+<li>«Todos los hombres desean por naturaleza saber» (Met. I, 1). Se empieza a filosofar por la <b>admiración</b>, que reconoce la ignorancia.</li>
+<li><b>Ciencia libre</b>: la única que existe para sí misma. Las demás son más necesarias, ninguna superior.</li>
+<li>Platón: ideas trascendentes; lo sensible es «intermedio» (metaxy). Parménides: el ser es uno y unívoco.</li>
+<li>«<b>El ser se dice de muchas maneras</b>», pero siempre referido a la sustancia (analogía de «sano»).</li>
+<li>Cuatro significados del ser: <b>categorías</b> y <b>acto/potencia</b> (los estudia la metafísica); <b>accidente</b> (no hay ciencia de lo fortuito); <b>verdadero</b> (lo estudia la lógica).</li></ul>
+<div class="tabla-esq"><table class="stack"><thead><tr><th>Causa</th><th>Pregunta</th><th>Estatua</th><th>Hombre</th></tr></thead><tbody>
+<tr><td data-l="Causa">Material</td><td data-l="Pregunta">¿De qué?</td><td data-l="Estatua">bronce</td><td data-l="Hombre">carne y huesos</td></tr>
+<tr><td data-l="Causa">Formal</td><td data-l="Pregunta">¿Qué es?</td><td data-l="Estatua">figura de la diosa</td><td data-l="Hombre">el alma</td></tr>
+<tr><td data-l="Causa">Eficiente</td><td data-l="Pregunta">¿Quién?</td><td data-l="Estatua">escultor</td><td data-l="Hombre">el padre</td></tr>
+<tr><td data-l="Causa">Final</td><td data-l="Pregunta">¿Para qué?</td><td data-l="Estatua">honrar a la diosa</td><td data-l="Hombre">la plenitud</td></tr></tbody></table></div>
+<p class="small">Material y formal explican la cosa (estática); eficiente y final, cómo nace y crece (dinámica). Física II, 3: «la salud es el fin del pasear».</p>
+<h2>Las 10 categorías</h2>
+<p>Sustancia (Sócrates) · cualidad (sabio) · cantidad (bajo) · relación (maestro de Platón) · lugar (en el ágora) · tiempo (en el 399) · acción (pregunta) · pasión (es condenado) · estar/posición (sentado) · tener (con un manto).</p>
+<p class="small">Solo la sustancia existe por sí. Tener y estar quizá se añadieron para llegar a 10, número perfecto pitagórico.</p>
+<h2>La sustancia</h2>
+<ul>
+<li>Naturalistas → la materia; platónicos → la forma (Ideas); sentido común → el individuo. Cada respuesta es parcial.</li>
+<li><b>Materia (hyle)</b> + <b>forma (eidos/morphé)</b> = <b>sínolo</b>. Hilemorfismo.</li>
+<li>Forma <b>inmanente</b> (en la cosa), no separada como las Ideas.</li>
+<li>Materia: sustancia impropia; compuesto: en mayor grado; <b>forma: en el sentido más alto</b>. Para nosotros, primero el individuo; en sí, la forma.</li></ul>
+<h2>Acto y potencia</h2>
+<ul>
+<li>Potencia = materia (capacidad real, no la nada). Acto = forma = <b>entelequia</b>.</li>
+<li>Ejemplos: ojos cerrados/ver; trigal sembrado/espiga; bronce/estatua; sabe edificar/edifica; dormido/despierto.</li>
+<li>No se definen, se muestran por analogía. <b>Prioridad del acto</b>.</li></ul>
+<h2>Dios</h2>
+<ul>
+<li><b>Primer motor inmóvil</b>: movimiento y tiempo eternos → causa eterna, inmóvil, <b>acto puro</b> (no se puede ir al infinito).</li>
+<li>Mueve <b>como lo amado</b>: causa <b>final</b>, atrae. El mundo no tiene comienzo (un caos previo pondría la potencia antes que el acto).</li>
+<li>Es vida; <b>pensamiento de pensamiento</b>; eterno, inmóvil, sin materia, indivisible, impasible, único.</li>
+<li>55 inteligencias motoras: <b>monoteísmo tendencial</b>.</li>
+<li>Límites: <b>no crea, no conoce el mundo, no ama</b> («sería absurdo decir que se ama a Zeus», Gran ética).</li>
+<li>Escuela de Atenas: Platón señala al cielo (Timeo); Aristóteles, la mano hacia la tierra (Ética).</li></ul>
+<h2>Lo que añade el PowerPoint del profesor (filosofía antigua 2)</h2>
+<ul>
+<li>Liceo dedicado a <b>Apolo Likaios</b>. A Platón le sucede en la Academia su sobrino <b>Espeusipo</b>.</li>
+<li>Solo existen las cosas <b>individuales y concretas</b> (sustancias). La <b>esencia</b>: lo que la cosa es y comparte con su especie; «el hombre» ideal no existe realmente.</li>
+<li>La <b>forma</b> es heredera de la Idea platónica: principio universal; por ella comprendemos (la intelección es de lo universal).</li>
+<li><b>Materia prima</b>: principio pasivo, inerte, <b>origen de la individuación</b>. No es la madera o el hierro, ni algo negativo. Ejemplo: el carpintero con una idea fabrica diez mesas.</li>
+<li>Estatua: formal, la idea del escultor; material, el mármol; eficiente, la acción con el cincel; final, ganar dinero o hacer un regalo.</li>
+<li>Causas <b>intrínsecas</b>: formal y material; <b>extrínsecas</b>: eficiente y final. Principio de causalidad: todo efecto tiene una causa.</li></ul>
+<ul>
+<li><b>Movimiento (kínesis)</b>: acto del ente en potencia en cuanto tal.</li>
+<li>Sustancia (<b>hypokeímenon</b>): existe en sí y sostiene los accidentes; <b>9 accidentes</b>: cantidad, cualidad, relación, acción, pasión, lugar, tiempo, posición y hábito. «El <i>gran</i> (cantidad) <i>caballo</i> (sustancia) <i>veloz</i> (cualidad) <i>de Alejandro</i> (relación) <i>está</i> (posición o pasión) <i>comiendo</i> (acción) <i>ensillado</i> (hábito) <i>por la mañana</i> (tiempo) <i>en el patio</i> (lugar)».</li>
+<li>El ser es <b>análogo</b>. La concepción <b>unívoca</b> lleva al monismo o panteísmo (Jenófanes, Parménides); la <b>equívoca</b>, al escepticismo y la negación del cambio (Heráclito, según el PowerPoint).</li>
+<li><b>Física</b>: el ente móvil. <b>Tiempo</b>: medida del movimiento según el antes y el después (Física IV). El instante (<b>nyn</b>): si es límite entre pasado y futuro, tiempo y universo son eternos; argumento circular (petición de principio).</li>
+<li>Ojo: el PowerPoint pone «384-332» (errata: murió en el 322) y resume que al morir Platón se va a educar a Alejandro.</li></ul>
+<h2>Detalles y citas que también pueden caer</h2>
+<ul>
+<li><b>Barco de Teseo</b> (Plutarco): ¿qué permanece en el cambio? Aristóteles responde con materia/forma y potencia/acto.</li>
+<li>Dante lo llama «el <b>maestro de los que saben</b>» (Infierno IV).</li>
+<li>Analogía de «<b>sano</b>»: un paseo sano (conserva la salud), una medicina sana (la produce), un color sano (es su signo): todos se refieren a la salud, como los sentidos del ser a la sustancia.</li>
+<li>«No porque pensemos que eres blanco eres blanco, sino porque eres blanco, al decirlo decimos la verdad» (Met. IX, 10): la verdad depende de la cosa.</li>
+<li>Primero hay que preguntar «¿qué es la sustancia?» y luego «¿qué sustancias existen?»: empezar por lo más evidente para nosotros.</li></ul>
+<ul>
+<li>Platón frente a Aristóteles: formas <b>separadas</b> (trascendentes) / formas <b>en las cosas</b> (inmanentes); lo suprasensible: mundo de Ideas / mundo de inteligencias con Dios en la cima; explicar las cosas: por <b>participación</b> / las Ideas separadas no explican ni el ser ni el conocer. Siglos después: las formas, en la mente de Dios.</li>
+<li>Dios: «el acto de su vivir es placer»; «viviente, eterno y óptimo».</li>
+<li><b>Palabras suyas</b>: sustancia, esencia, accidente, categoría, en potencia, actualizar, energía (de enérgeia, acto), forma y materia, causa final, <b>quintaesencia</b> (el éter, quinto elemento), metafísica, peripatético.</li>
+<li>Preguntas que deja abiertas: el movimiento (→ Física), el alma y el conocimiento (→ Psicología), el razonamiento (→ Lógica).</li></ul>
+</article>
+</main>
+<script src="../comun/tema.js?v=17"></script>
+<script src="../comun/favoritos.js?v=17"></script>
+<script src="../comun/guia.js?v=17"></script>
+<script src="pdf.js?v=1"></script>
+<script src="../comun/registro-sw.js?v=17" data-sw="../sw.js"></script>
+</body>
+</html>
