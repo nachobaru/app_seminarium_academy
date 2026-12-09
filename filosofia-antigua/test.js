@@ -9,7 +9,7 @@
   const $ = (id) => document.getElementById(id);
 
   const TODAS = [];
-  for (const t of FA_TEMAS) t.preguntas.forEach((p, i) => TODAS.push({ ...p, id: t.id + "-" + i, tema: t.id, tn: t.nombre }));
+  for (const t of FA_TEMAS) t.preguntas.forEach((p, i) => p.retirada || TODAS.push({ ...p, id: t.id + "-" + i, tema: t.id, tn: t.nombre }));
   const CANTIDADES = [10, 20, 40, 0];
 
   const guardado = PROGRESO.ajustes(ID);
@@ -54,7 +54,7 @@
     const n = est.cant ? Math.min(est.cant, pool.length) : pool.length;
     caja.innerHTML = `<div class="panel fa-config">
       <div class="lab" style="margin-top:0">Temas</div>
-      <div class="fila">${FA_TEMAS.map((t) => `<button type="button" class="ch" data-tema="${t.id}" aria-pressed="${est.temas.includes(t.id)}">${esc(t.nombre)} <small>${t.preguntas.length}</small></button>`).join("")}</div>
+      <div class="fila">${FA_TEMAS.map((t) => `<button type="button" class="ch" data-tema="${t.id}" aria-pressed="${est.temas.includes(t.id)}">${esc(t.nombre)} <small>${TODAS.filter((q) => q.tema === t.id).length}</small></button>`).join("")}</div>
       <div class="lab">Preguntas</div>
       <div class="fila">${CANTIDADES.map((c) => `<button type="button" class="ch" data-cant="${c}" aria-pressed="${est.cant === c}">${c || "Todas"}</button>`).join("")}</div>
       <div class="lab">Modo</div>

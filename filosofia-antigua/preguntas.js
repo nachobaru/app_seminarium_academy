@@ -1,7 +1,8 @@
 "use strict";
 /* Banco de preguntas del test de Historia de la Filosofía Antigua (de «Test y esquemas - Filosofía Antigua»).
    Cada pregunta: q (enunciado), ok (correcta), mal (tres incorrectas), e (explicación). Su id es «tema-posición»:
-   las preguntas nuevas, siempre al final de su tema, para no descolocar el progreso guardado. */
+   las preguntas nuevas, siempre al final de su tema, para no descolocar el progreso guardado.
+   retirada: true = no sale en el test (el profesor no pregunta fechas concretas); se deja en su sitio para no cambiar los ids. */
 const FA_TEMAS = [
   { id: "ar1", nombre: "Aristóteles I", sub: "Vida, obra y metafísica", preguntas: [
     { q: "¿En qué ciudad nació Aristóteles?", ok: "Estagira", mal: ["Atenas", "Calcis", "Samos"], e: "Nace en Estagira en el 384 a.C.; su padre, Nicómaco, era médico del rey de Macedonia." },
@@ -10,7 +11,7 @@ const FA_TEMAS = [
     { q: "Según el PowerPoint de Aristóteles I, tras la muerte de Platón (347 a.C.), Aristóteles:", ok: "Enseña en Aso e investiga en Mitilene (Lesbos)", mal: ["Funda inmediatamente el Liceo", "Se retira a Calcis", "Dirige la Academia"], e: "Pasa a Aso y luego a Mitilene; en el 343 educa a Alejandro y en el 335 funda el Liceo. El PowerPoint del profesor lo resume: al morir Platón sale de Atenas para educar a Alejandro." },
     { q: "¿Quién confió a Aristóteles la educación de Alejandro?", ok: "Filipo de Macedonia", mal: ["Platón", "Pericles", "Antípatro"], e: "En el 343 a.C. Filipo le encarga educar a su hijo Alejandro." },
     { q: "¿Qué idea de Alejandro NUNCA compartió Aristóteles, según la presentación?", ok: "Igualar a griegos y bárbaros", mal: ["La unión de los griegos bajo Macedonia", "La conquista de Persia", "La educación de los jóvenes"], e: "Pudo compartir la unión de los griegos bajo Macedonia, pero nunca la de igualar griegos y bárbaros." },
-    { q: "¿En qué año funda Aristóteles el Liceo?", ok: "335 a.C.", mal: ["384 a.C.", "347 a.C.", "306 a.C."], e: "Vuelve a Atenas en el 335 y funda el Liceo, junto al templo de Apolo Liceo. (306 es el Jardín de Epicuro)." },
+    { retirada: true, q: "¿En qué año funda Aristóteles el Liceo?", ok: "335 a.C.", mal: ["384 a.C.", "347 a.C.", "306 a.C."], e: "Vuelve a Atenas en el 335 y funda el Liceo, junto al templo de Apolo Liceo. (306 es el Jardín de Epicuro)." },
     { q: "¿Por qué se llama «peripatéticos» a los aristotélicos?", ok: "Porque Aristóteles enseñaba paseando", mal: ["Porque se reunían en un pórtico", "Porque vivían en un jardín", "Porque viajaban por toda Grecia"], e: "Peripatos significa paseo: la escuela del Perípato." },
     { q: "«No permitiré que los atenienses pequen dos veces contra la filosofía» alude a:", ok: "La condena de Sócrates", mal: ["El exilio de Platón", "La muerte de Alejandro", "El cierre de la Academia"], e: "Se le atribuye al huir de Atenas en el 323, recordando la muerte de Sócrates." },
     { q: "¿Dónde muere Aristóteles?", ok: "En Calcis", mal: ["En Atenas", "En Estagira", "En Mitilene"], e: "Huye a Calcis en el 323 y muere allí en el 322 a.C." },
@@ -252,7 +253,7 @@ const FA_TEMAS = [
   ] },
   { id: "rom", nombre: "Roma y neoplatonismo", sub: "Lucrecio, Séneca, filosofía alejandrina y Plotino", preguntas: [
     { q: "Según el PowerPoint, ¿qué se debe al pueblo romano?", ok: "La extensión de la ciencia y la filosofía por todo el Mediterráneo", mal: ["La invención de la metafísica", "La fundación de la Academia", "El atomismo"], e: "Es el germen de la civilización occidental." },
-    { q: "¿Desde cuándo marchan sabios griegos a Roma como preceptores de las familias patricias?", ok: "Desde principios del s. II a.C.", mal: ["Desde el s. V a.C.", "Desde el s. I d.C.", "Desde el s. III d.C."], e: "Roma conquistó Grecia en ese siglo y se apropió de su cultura." },
+    { retirada: true, q: "¿Desde cuándo marchan sabios griegos a Roma como preceptores de las familias patricias?", ok: "Desde principios del s. II a.C.", mal: ["Desde el s. V a.C.", "Desde el s. I d.C.", "Desde el s. III d.C."], e: "Roma conquistó Grecia en ese siglo y se apropió de su cultura." },
     { q: "La filosofía romana es, según el PowerPoint:", ok: "Continuación de las escuelas de la última época de Atenas", mal: ["Totalmente original", "Continuación de los presocráticos", "Una creación cristiana"], e: "El espíritu romano fue sobre todo práctico." },
     { q: "¿Cómo fue el espíritu romano según el PowerPoint?", ok: "Práctico: conquistador, organizador y creador del derecho", mal: ["Especulativo y metafísico", "Místico", "Escéptico"], e: "Creó un derecho que perduró a través de la historia." },
     { q: "¿Qué corriente expuso Lucrecio en verso?", ok: "El epicureísmo", mal: ["El estoicismo", "El neoplatonismo", "El aristotelismo"], e: "Fue el poeta del epicureísmo." },
@@ -268,7 +269,7 @@ const FA_TEMAS = [
     { q: "¿Cómo murió Séneca?", ok: "Se suicidó por orden de Nerón", mal: ["En una batalla", "Ejecutado por los cristianos", "De vejez en Córdoba"], e: "Lo hizo mientras consolaba serenamente a los suyos." },
     { q: "La filosofía alejandrina o neoplatónica es, según el PowerPoint:", ok: "Una reacción del mundo antiguo ante la nueva fe que llegaba del pueblo judío", mal: ["Una escuela de Aristóteles", "El origen del atomismo", "Una escuela romana de derecho"], e: "Es el último fulgor de la filosofía clásica." },
     { q: "¿Quién fundó Alejandría?", ok: "Alejandro Magno", mal: ["Ptolomeo", "Plotino", "Julio César"], e: "Se convirtió en la metrópoli de la cultura griega, con su gran biblioteca." },
-    { q: "¿Cuándo se incendió la gran biblioteca de Alejandría, según el PowerPoint?", ok: "En el año 48", mal: ["En el 322 a.C.", "En el 270", "En el 476"], e: "Dato del PowerPoint del profesor." },
+    { retirada: true, q: "¿Cuándo se incendió la gran biblioteca de Alejandría, según el PowerPoint?", ok: "En el año 48", mal: ["En el 322 a.C.", "En el 270", "En el 476"], e: "Dato del PowerPoint del profesor." },
     { q: "¿Qué intentó Filón (s. I)?", ok: "Una síntesis entre la religión judía y la filosofía platónica", mal: ["Una síntesis de Epicuro y Zenón", "Refutar a Aristóteles", "Fundar el gnosticismo"], e: "Primera corriente alejandrina." },
     { q: "El gnosticismo es:", ok: "Un neoplatonismo pseudocristiano, fuente de las primeras herejías", mal: ["La filosofía de Séneca", "Una escuela atomista", "La lógica de Aristóteles"], e: "Pretendía un saber racional más alto que la fe." },
     { q: "Para los gnósticos, la fe es:", ok: "Una versión popular de lo racional en símbolos y parábolas", mal: ["Superior a la razón", "Lo único verdadero", "Una virtud ética"], e: "Proponían además un dualismo materia-espíritu." },
