@@ -10,3 +10,4 @@ jobs:
       - run: node pruebas/formas.test.js
       - run: node pruebas/logica.test.js
       - run: node pruebas/filosofia.test.js
+      - run: node pruebas/biblia.test.js

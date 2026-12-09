@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b1e2b">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
+  try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<script src="../comun/marca.js?v=19"></script>
+<meta name="description" content="Cómo estudiar los esquemas de las 30 preguntas y las fechas que hay que saber.">
+<title>Método y fechas · El Mundo de la Biblia</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun/estilo.css?v=23">
+</head>
+<body>
+<header class="top"><a class="volver-a" href="./"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>El Mundo de la Biblia</b></span></a><div class="top-in">
+  <img class="logo" src="../icono-192.png" alt="" width="44" height="44">
+  <div class="marca"><h1>Método y fechas</h1><p>El Mundo de la Biblia · Teoría</p></div>
+  <div class="acciones-top">
+  <button type="button" class="btn-top" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  </div>
+</div></header>
+<main>
+<article class="teoria esquema panel" data-tema="t13">
+<p><b>Método y fechas.</b> Cómo estudiar los esquemas de las 30 preguntas y las fechas que aparecen en las respuestas del profesor. Pon a prueba lo que has leído en el <a href="test.html">test</a>.</p>
+<div class="pdf-acciones"><button type="button" class="boton-grande" data-pdf="t13">Descargar este esquema (PDF)</button><button type="button" class="ch" data-pdf="todos">Descargar todos los esquemas</button></div>
+<p class="suave pdf-estado" id="pdf-estado" role="status" aria-live="polite"></p>
+<h2>Cómo usar estos esquemas</h2>
+<p>Cada esquema sigue el orden de los párrafos de la respuesta del profesor: una idea motriz por párrafo. Si recuerdas las ideas en orden, puedes reconstruir la respuesta con tus palabras. <b>B</b> = respuesta breve; <b>D</b> = pregunta de desarrollo. La línea «Frase clave» recoge la fórmula que conviene usar casi literalmente.</p>
+<p><b>Método de estudio:</b> lee el esquema, tapa la hoja y escribe la respuesta de memoria. Después compárala con el PDF.</p>
+<p><b>Pauta que sirve para casi todas las preguntas:</b></p>
+<ol>
+<li>Definir o situar el contexto.</li>
+<li>Exponer los datos y las fuentes.</li>
+<li>Valorar qué establece la fuente, qué hace plausible y qué deja abierto.</li>
+<li>Señalar el anacronismo o el exceso que hay que evitar: «no prueba», «no autoriza», «no equivale».</li>
+</ol>
+<h2>Fechas que hay que saber</h2>
+<p>Todas las fechas que aparecen en las respuestas del profesor, en orden cronológico. La última columna indica en qué preguntas salen.</p>
+<div class="tabla-esq"><table class="stack"><thead><tr><th>Fecha</th><th>Hecho</th><th>Preguntas</th></tr></thead><tbody>
+<tr><td data-l="Fecha">c. 1208 a. C.</td><td data-l="Hecho">Estela de Merneptah</td><td data-l="Preguntas">8, 28</td></tr>
+<tr><td data-l="Fecha">s. X a. C.</td><td data-l="Hecho">Monarquía que la Biblia atribuye a David y Salomón (debatida)</td><td data-l="Preguntas">14</td></tr>
+<tr><td data-l="Fecha">s. IX a. C.</td><td data-l="Hecho">Estelas de Mesá y Tel Dan</td><td data-l="Preguntas">14, 28</td></tr>
+<tr><td data-l="Fecha">722/720 a. C.</td><td data-l="Hecho">Caída de Samaría: fin del reino de Israel</td><td data-l="Preguntas">9, 15</td></tr>
+<tr><td data-l="Fecha">701 a. C.</td><td data-l="Hecho">Campaña de Senaquerib contra Judá (Laquis)</td><td data-l="Preguntas">15, 29</td></tr>
+<tr><td data-l="Fecha">597 a. C.</td><td data-l="Hecho">Primera deportación babilónica</td><td data-l="Preguntas">9, 15</td></tr>
+<tr><td data-l="Fecha">587/586 a. C.</td><td data-l="Hecho">Destrucción de Jerusalén y del templo</td><td data-l="Preguntas">9, 15</td></tr>
+<tr><td data-l="Fecha">539 a. C.</td><td data-l="Hecho">Ciro conquista Babilonia</td><td data-l="Preguntas">9</td></tr>
+<tr><td data-l="Fecha">515 a. C.</td><td data-l="Hecho">Fin de la reconstrucción del templo (tradicional)</td><td data-l="Preguntas">18</td></tr>
+<tr><td data-l="Fecha">s. IV a. C.</td><td data-l="Hecho">Conquistas de Alejandro</td><td data-l="Preguntas">19</td></tr>
+<tr><td data-l="Fecha">164 a. C.</td><td data-l="Hecho">Dedicación del templo tras la revuelta macabea</td><td data-l="Preguntas">19</td></tr>
+<tr><td data-l="Fecha">63 a. C.</td><td data-l="Hecho">Pompeyo interviene en Judea</td><td data-l="Preguntas">24</td></tr>
+<tr><td data-l="Fecha">37–4 a. C.</td><td data-l="Hecho">Herodes el Grande, rey cliente</td><td data-l="Preguntas">24</td></tr>
+<tr><td data-l="Fecha">6 d. C.</td><td data-l="Hecho">Destitución de Arquelao; Judea bajo Roma</td><td data-l="Preguntas">24</td></tr>
+<tr><td data-l="Fecha">26–36 d. C.</td><td data-l="Hecho">Poncio Pilato, prefecto de Judea</td><td data-l="Preguntas">24, 30</td></tr>
+<tr><td data-l="Fecha">66–70 d. C.</td><td data-l="Hecho">Guerra judía; Tito toma Jerusalén en el 70</td><td data-l="Preguntas">27</td></tr>
+</tbody></table></div>
+
+</article>
+</main>
+<script src="../comun/tema.js?v=17"></script>
+<script src="../comun/favoritos.js?v=17"></script>
+<script src="../comun/guia.js?v=17"></script>
+<script src="pdf.js?v=1"></script>
+<script src="../comun/registro-sw.js?v=17" data-sw="../sw.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 // Guarda la Academia en el móvil para que abra sin conexión. Solo afecta a /app_seminarium_academy/.
 // Al cambiar o añadir un fichero, añádelo aquí y sube VERSION.
-const VERSION = "ac-28";
+const VERSION = "ac-29";
 const FICHEROS = ["./", "index.html", "asignaturas.js", "icono-32.png", "icono-180.png", "icono-192.png",
   "comun/estilo.css", "comun/tema.js", "comun/progreso.js", "comun/practica.js", "comun/registro-sw.js", "comun/guia.js", "comun/favoritos.js", "comun/marca.js",
   "iset/", "iset/index.html", "iset/manifest.webmanifest", "iset/icono-32.png", "iset/icono-180.png", "iset/icono-192.png", "iset/icono-512.png",
@@ -10,7 +10,8 @@ const FICHEROS = ["./", "index.html", "asignaturas.js", "icono-32.png", "icono-1
   "logica/", "logica/index.html", "logica/deduccion.html", "logica/teoria-reglas.html", "logica/examen.html",
   "logica/formulas.js", "logica/reglas.js", "logica/ejercicios.js", "logica/deduccion.js", "logica/guia-reglas.js",
   "filosofia-antigua/", "filosofia-antigua/index.html", "filosofia-antigua/test.html", "filosofia-antigua/teoria-aristoteles-1.html", "filosofia-antigua/teoria-aristoteles-2.html", "filosofia-antigua/teoria-helenismo.html", "filosofia-antigua/teoria-roma.html",
-  "filosofia-antigua/preguntas.js", "filosofia-antigua/test.js", "filosofia-antigua/pdf.js", "comun/lib/html2canvas.min.js", "comun/lib/jspdf.umd.min.js"];
+  "filosofia-antigua/preguntas.js", "filosofia-antigua/test.js", "filosofia-antigua/pdf.js", "comun/lib/html2canvas.min.js", "comun/lib/jspdf.umd.min.js",
+  "mundo-biblia/", "mundo-biblia/index.html", "mundo-biblia/test.html", "mundo-biblia/teoria-t1-fuentes.html", "mundo-biblia/teoria-t2-contexto.html", "mundo-biblia/teoria-t3-geografia.html", "mundo-biblia/teoria-t4-egipto.html", "mundo-biblia/teoria-t5-mesopotamia.html", "mundo-biblia/teoria-t6-canaan.html", "mundo-biblia/teoria-t7-origenes-israel.html", "mundo-biblia/teoria-t8-monarquia-exilio.html", "mundo-biblia/teoria-t9-postexilio.html", "mundo-biblia/teoria-t10-instituciones.html", "mundo-biblia/teoria-t11-grecorromano.html", "mundo-biblia/teoria-t12-arqueologia.html", "mundo-biblia/teoria-metodo-fechas.html", "mundo-biblia/preguntas.js", "mundo-biblia/test.js", "mundo-biblia/pdf.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FICHEROS)).then(() => self.skipWaiting()));

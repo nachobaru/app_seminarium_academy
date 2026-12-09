@@ -44,6 +44,25 @@ const ASIGNATURAS = [
     practica: [
       { id: "filosofia-test", nombre: "Test", inicial: "T", desc: "Preguntas tipo examen por temas, con corrección al momento o simulacro, y repaso de falladas.", url: "test.html" },
     ] },
+  { id: "mundo-biblia", nombre: "El Mundo de la Biblia", inicial: "MB", desc: "Las 30 preguntas en esquemas de repaso (con PDF) y test tipo examen.", url: "mundo-biblia/",
+    guias: [
+      { nombre: "Tema 1 · Fuentes y métodos", inicial: "1", desc: "Las fuentes del mundo bíblico, cómo contrastarlas y la estratigrafía.", url: "teoria-t1-fuentes.html" },
+      { nombre: "Tema 2 · Contexto histórico y cultural", inicial: "2", desc: "Acontecimiento, memoria y relato; etapas del mundo bíblico y anacronismos.", url: "teoria-t2-contexto.html" },
+      { nombre: "Tema 3 · Geografía del mundo bíblico", inicial: "3", desc: "Relieve, agua y rutas; el Creciente Fértil y el corredor siro-palestino.", url: "teoria-t3-geografia.html" },
+      { nombre: "Tema 4 · Egipto y la Biblia", inicial: "4", desc: "Egipto y el Levante, alcance histórico del éxodo y la estela de Merneptah.", url: "teoria-t4-egipto.html" },
+      { nombre: "Tema 5 · Mesopotamia y los grandes imperios", inicial: "5", desc: "Asiria, Babilonia y Persia; creación y diluvio frente a Mesopotamia.", url: "teoria-t5-mesopotamia.html" },
+      { nombre: "Tema 6 · Canaán y el mundo siro-palestino", inicial: "6", desc: "El mosaico cultural de Canaán y los textos de Ugarit.", url: "teoria-t6-canaan.html" },
+      { nombre: "Tema 7 · Orígenes y formación de Israel", inicial: "7", desc: "Modelos sobre la formación de Israel y precauciones con Saúl, David y Salomón.", url: "teoria-t7-origenes-israel.html" },
+      { nombre: "Tema 8 · Monarquía, crisis y exilio", inicial: "8", desc: "Israel y Judá, profetismo y justicia social, y consecuencias del exilio.", url: "teoria-t8-monarquia-exilio.html" },
+      { nombre: "Tema 9 · Judaísmo postexílico y Segundo Templo", inicial: "9", desc: "Yehud, el helenismo hasta los asmoneos, Qumrán y la diversidad judía.", url: "teoria-t9-postexilio.html" },
+      { nombre: "Tema 10 · Instituciones del mundo bíblico", inicial: "10", desc: "Casa y parentesco, economía y esclavitud, templo, sinagoga y fiestas.", url: "teoria-t10-instituciones.html" },
+      { nombre: "Tema 11 · El contexto grecorromano", inicial: "11", desc: "Judea, Galilea y Samaría; honor y patronazgo; la guerra del 66–70.", url: "teoria-t11-grecorromano.html" },
+      { nombre: "Tema 12 · Arqueología bíblica y fuentes extrabíblicas", inicial: "12", desc: "Estelas de Merneptah, Mesá y Tel Dan; Senaquerib en 701 y la inscripción de Pilato.", url: "teoria-t12-arqueologia.html" },
+      { nombre: "Método y fechas", inicial: "M", desc: "Cómo usar los esquemas, la pauta de respuesta y las 16 fechas que hay que saber.", url: "teoria-metodo-fechas.html" },
+    ],
+    practica: [
+      { id: "biblia-test", nombre: "Test", inicial: "T", desc: "Preguntas tipo examen por temas, con corrección al momento o simulacro, y repaso de falladas.", url: "test.html" },
+    ] },
 ];
 
 /* Pinta tarjetas con el avance guardado en este móvil */
