@@ -28,6 +28,12 @@ https://nachobaru.github.io/app_seminarium_academy/iset/
   - *Práctica*: deducción natural (banco propio) y «Ejercicios Examen» (`examen.html`, los 61 de las hojas de clase,
     en `EJERCICIOS_EXAMEN`). Mismo motor: se escriben los pasos con su regla y líneas, p. ej. `SD(1,4)`; corrección al
     final o cada paso, pista graduada y cualquier deducción válida. «Reglas dadas» elige con qué reglas se practica.
+- **Historia de la Filosofía Antigua** (`filosofia-antigua/`), de «Test y esquemas - Filosofía Antigua» (Aristóteles I y II, estoicos y Epicuro, Roma y Plotino, según los PowerPoints de clase):
+  - *Teoría*: cuatro esquemas de repaso (`teoria-*.html`, con índice y favoritos como las demás guías) y botón para descargarlos en PDF
+    (uno o los cuatro). `pdf.js` monta una copia clara de las páginas, la pasa a imagen (`comun/lib/`: html2canvas y jsPDF, solo se
+    cargan al pulsar) y descarga con un `<a download>`: en la app Android se guarda en Descargas/Seminarium.
+  - *Práctica*: Test (`test.html`, 276 preguntas en `preguntas.js`) por temas y cantidad, «corrige al momento» o simulacro, repaso de falladas
+    y progreso por tema (`filosofia-test`). Preguntas nuevas, siempre al final de su tema. `node pruebas/filosofia.test.js` valida el banco.
 - Cada ejercicio tiene tres secciones: **Practicar**, **Repasar fallos** y **Mi progreso**.
 - Dos modos en cada ejercicio: **Analizar** (te dan la forma) y **Escribir** (te piden la forma y la escribes).
 - **Progreso guardado en el móvil** (`localStorage`, clave `academia.v1`): aciertos por caso, tiempo, conjugación…,
