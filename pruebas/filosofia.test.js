@@ -16,7 +16,7 @@ for (const t of FA_TEMAS) {
     assert(ops.every((o) => o && o.trim() === o), donde + ": opción vacía o con espacios");
     assert.strictEqual(new Set(ops).size, 4, donde + ": opciones repetidas");
     assert(!vistas.has(p.q), donde + ": pregunta repetida");
-    vistas.add(p.q); n++;
+    vistas.add(p.q); if (!p.retirada) n++;
   });
 }
 const paginas = ["teoria-aristoteles-1", "teoria-aristoteles-2", "teoria-helenismo", "teoria-roma"];
