@@ -424,6 +424,9 @@ a.ch[aria-current=true] .gen { color: rgba(255, 255, 255, .82); }
 /* ---------- Filosofía Antigua: esquemas (Teoría), PDF y test (Práctica) ---------- */
 .esquema ul { padding-left: 20px; margin: 6px 0; }
 .esquema li { margin: 4px 0; }
+.esquema ol, .pdf-doc ol { padding-left: 22px; margin: 6px 0; }
+.esquema ul.letras, .pdf-doc ul.letras { list-style: lower-alpha; }
+.esquema .clave, .pdf-doc .clave { margin: 8px 0; padding: 6px 10px; border-left: 3px solid var(--oro); background: rgba(127,127,127,.08); border-radius: 0 6px 6px 0; }
 .esquema .small, .pdf-doc .small { color: var(--suave); font-size: .88rem; }
 .pdf-acciones { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
 .pdf-acciones .boton-grande { width: auto; flex: 2 1 240px; padding: 0 16px; }

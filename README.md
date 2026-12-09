@@ -34,6 +34,11 @@ https://nachobaru.github.io/app_seminarium_academy/iset/
     cargan al pulsar) y descarga con un `<a download>`: en la app Android se guarda en Descargas/Seminarium.
   - *Práctica*: Test (`test.html`, 276 preguntas en `preguntas.js`) por temas y cantidad, «corrige al momento» o simulacro, repaso de falladas
     y progreso por tema (`filosofia-test`). Preguntas nuevas, siempre al final de su tema. `node pruebas/filosofia.test.js` valida el banco.
+- **El Mundo de la Biblia** (`mundo-biblia/`), de «El Mundo de la Biblia — Esquemas de las 30 preguntas» (PDF de Nacho, a partir de las respuestas del profesor):
+  - *Teoría*: 13 esquemas (uno por tema de las 30 preguntas más «Método y fechas»), con índice, apartados plegables, favoritos y botón de PDF
+    (uno o todos; mismo `pdf.js` que Filosofía Antigua). Cada pregunta P1–P30 es un apartado con sus ideas en orden y su «Frase clave».
+  - *Práctica*: Test (`test.html`, `preguntas.js`) por temas, hecho solo con lo que dice el PDF; progreso `biblia-test`.
+    `node pruebas/biblia.test.js` valida el banco y que cada esquema está en `sw.js`, `pdf.js` y `asignaturas.js`.
 - Cada ejercicio tiene tres secciones: **Practicar**, **Repasar fallos** y **Mi progreso**.
 - Dos modos en cada ejercicio: **Analizar** (te dan la forma) y **Escribir** (te piden la forma y la escribes).
 - **Progreso guardado en el móvil** (`localStorage`, clave `academia.v1`): aciertos por caso, tiempo, conjugación…,

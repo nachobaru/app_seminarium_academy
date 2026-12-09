@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b1e2b">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
+  try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<script src="../comun/marca.js?v=19"></script>
+<meta name="description" content="Egipto y el Levante, alcance histórico del éxodo y la estela de Merneptah.">
+<title>Tema 4 · Egipto y la Biblia · El Mundo de la Biblia</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun/estilo.css?v=23">
+</head>
+<body>
+<header class="top"><a class="volver-a" href="./"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>El Mundo de la Biblia</b></span></a><div class="top-in">
+  <img class="logo" src="../icono-192.png" alt="" width="44" height="44">
+  <div class="marca"><h1>Tema 4 · Egipto y la Biblia</h1><p>El Mundo de la Biblia · Teoría</p></div>
+  <div class="acciones-top">
+  <button type="button" class="btn-top" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  </div>
+</div></header>
+<main>
+<article class="teoria esquema panel" data-tema="t4">
+<p><b>Tema 4. Egipto y la Biblia</b> (P7–P8). Esquema de repaso para el examen, con las ideas de la respuesta del profesor en su orden. B = respuesta breve; D = pregunta de desarrollo. Cada apartado se despliega; con la estrella guardas los que quieras repasar al final. Pon a prueba lo que has leído en el <a href="test.html">test</a>.</p>
+<div class="pdf-acciones"><button type="button" class="boton-grande" data-pdf="t4">Descargar este esquema (PDF)</button><button type="button" class="ch" data-pdf="todos">Descargar todos los esquemas</button></div>
+<p class="suave pdf-estado" id="pdf-estado" role="status" aria-live="polite"></p>
+<h2>P7. Egipto y el Levante; alcance histórico del éxodo (D)</h2>
+<ol>
+<li><b>Egipto:</b> el Nilo sostuvo una agricultura, una administración y una monarquía de gran continuidad, aunque con crisis. El faraón tenía poder político y religioso. En el Bronce tardío Egipto dominó las ciudades del Levante mediante campañas, guarniciones, tributos y gobernantes locales; las cartas de Amarna documentan ese sistema.</li>
+<li><b>Contactos y éxodo:</b> hubo comercio, trabajadores, desplazamientos por necesidad y conflictos. Por eso resulta comprensible que Israel recuerde Egipto como acogida, trabajo forzado, amenaza o refugio.
+<ul><li>Pero no hay consenso para reconstruir un éxodo con todos los detalles y cifras del relato.</li><li>Tampoco se puede identificar con seguridad al faraón.</li></ul></li>
+<li><b>Valoración:</b> hay que distinguir plausibilidad contextual de demostración de un episodio concreto.
+<ul><li>Que no exista una inscripción egipcia del éxodo no lo refuta por sí solo.</li><li>Tampoco cualquier dato sobre grupos semitas lo confirma.</li></ul></li>
+</ol>
+<p class="clave"><b>Frase clave:</b> la memoria de la liberación es constitutiva de la identidad de Israel y se estudia junto con sus posibles trasfondos históricos.</p>
+<h2>P8. Estela de Merneptah: qué aporta y qué no (B)</h2>
+<ol>
+<li><b>Qué es:</b> una estela de hacia 1208 a. C. con la mención extrabíblica de Israel más antigua generalmente reconocida. Es un texto de victoria faraónica que nombra a Israel en el escenario cananeo, escrito con el determinativo de grupo humano, no de ciudad.</li>
+<li><b>Qué permite afirmar:</b> que un grupo llamado Israel era conocido por la administración egipcia a finales del siglo XIII a. C.</li>
+<li><b>Qué no permite afirmar:</b> su organización interna, la existencia de un reino, el éxodo o su itinerario.</li>
+</ol>
+<p class="clave"><b>Frase clave:</b> la «aniquilación» es retórica de victoria, no prueba de que el grupo desapareciera (referencia D1).</p>
+
+</article>
+</main>
+<script src="../comun/tema.js?v=17"></script>
+<script src="../comun/favoritos.js?v=17"></script>
+<script src="../comun/guia.js?v=17"></script>
+<script src="pdf.js?v=1"></script>
+<script src="../comun/registro-sw.js?v=17" data-sw="../sw.js"></script>
+</body>
+</html>
