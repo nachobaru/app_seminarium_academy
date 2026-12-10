@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b1e2b">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
+  try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<script src="../comun/marca.js?v=19"></script>
+<meta name="description" content="Pirrón, la Academia escéptica, Sexto Empírico y el balance de las escuelas helenísticas.">
+<title>Escepticismo · Filosofía Antigua</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun/estilo.css?v=22">
+</head>
+<body>
+<header class="top"><a class="volver-a" href="./"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Filosofía Antigua</b></span></a><div class="top-in">
+  <img class="logo" src="../icono-192.png" alt="" width="44" height="44">
+  <div class="marca"><h1>Escepticismo</h1><p>Filosofía Antigua · Teoría</p></div>
+  <div class="acciones-top">
+  <button type="button" class="btn-top" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  </div>
+</div></header>
+<main>
+<article class="teoria esquema panel" data-tema="esc">
+<p><b>Pirrón, Academia escéptica, Sexto Empírico y balance helenístico.</b> Esquema de repaso para el examen tipo test, según los PowerPoints de clase. Cada apartado se despliega; con la estrella guardas los que quieras repasar al final. Pon a prueba lo que has leído en el <a href="test.html">test</a>.</p>
+<div class="pdf-acciones"><button type="button" class="boton-grande" data-pdf="esc">Descargar este esquema (PDF)</button><button type="button" class="ch" data-pdf="todos">Descargar los cinco esquemas</button></div>
+<p class="suave pdf-estado" id="pdf-estado" role="status" aria-live="polite"></p>
+<h2>Pirrón de Elis</h2>
+<ul>
+<li>Pirrón de Elis (c. 365-275 a.C.): viaja con <b>Alejandro</b> hasta la <b>India</b>, donde conoce a los «<b>gimnosofistas</b>», indiferentes a todo.</li>
+<li><b>No escribe nada</b>: su discípulo <b>Timón</b> pone por escrito su enseñanza.</li>
+<li>Tres escuelas escépticas: <b>antiguos</b> (Pirrón, Timón; s. IV-III a.C.), <b>Academia escéptica</b> (Arcesilao, Carnéades; s. III-I a.C.) y <b>neopirrónicos</b> (Enesidemo, Sexto Empírico; s. I a.C.-III d.C.).</li>
+<li>El <b>cerdito en la tormenta</b> (Diógenes Laercio, IX, 68): ante el pánico de los compañeros en una tempestad, señala un cerdito que sigue comiendo y dice que el sabio debe mantener esa misma calma.</li>
+<li>Vivió casi noventa años; sus discípulos lo salvaban de carros, precipicios y perros, porque no se apartaba ante nada.</li></ul>
+<h2>Las tres preguntas de Pirrón</h2>
+<div class="tabla-esq"><table class="stack"><thead><tr><th>Pregunta</th><th>Respuesta</th></tr></thead><tbody>
+<tr><td data-l="Pregunta">¿Cómo son las cosas?</td><td data-l="Respuesta">inestables, sin medida, imposibles de distinguir</td></tr>
+<tr><td data-l="Pregunta">¿Qué actitud tomar?</td><td data-l="Respuesta">no opinar: de cada cosa, «no es más de lo que no es»</td></tr>
+<tr><td data-l="Pregunta">¿Qué se gana?</td><td data-l="Respuesta">callar (<b>afasia</b>) y luego la paz (<b>ataraxia</b>)</td></tr></tbody></table></div>
+<p class="small">Enseñanza de Pirrón según Timón, recogida por Aristocles (en Reale I, cap. VIII, 5.1).</p>
+<h2>La Academia escéptica</h2>
+<ul>
+<li><b>Arcesilao</b> (c. 315-240 a.C.) dirige la Academia de Platón y duda de todo: no se puede saber nada, ni siquiera lo que Sócrates se reservó («solo sé que no sé nada»). Cicerón, Académicos, I, 45.</li>
+<li>Discute <b>contra los estoicos</b>: ellos dicen que hay impresiones tan claras que no pueden ser falsas; él, que <b>toda impresión verdadera podría ser también falsa</b>.</li>
+<li>Ejemplos: el <b>sueño</b> (parecía real), los <b>gemelos</b> (no sé cuál tengo delante), el <b>remo en el agua</b> (parece quebrado).</li>
+<li>Conclusión: hay que <b>suspender el juicio</b> sobre todo (<b>epoché</b>).</li></ul>
+<h2>Carnéades y lo probable</h2>
+<ul>
+<li><b>Carnéades</b> (c. 214-129 a.C.): sin certezas, <b>en la vida basta lo probable</b>.</li></ul>
+<div class="tabla-esq"><table class="stack"><thead><tr><th>Grado</th><th>Qué es</th><th>Ejemplo (serpiente)</th></tr></thead><tbody>
+<tr><td data-l="Grado">1. Me parece</td><td data-l="Qué es">impresión probable</td><td data-l="Ejemplo (serpiente)">algo enrollado en un cuarto oscuro: parece una serpiente</td></tr>
+<tr><td data-l="Grado">2. Nada lo contradice</td><td data-l="Qué es">encaja todo</td><td data-l="Ejemplo (serpiente)">forma, color y lugar encajan con una serpiente</td></tr>
+<tr><td data-l="Grado">3. Lo examino</td><td data-l="Qué es">comprobación</td><td data-l="Ejemplo (serpiente)">lo toco con un palo y no se mueve: es una cuerda</td></tr></tbody></table></div>
+<p class="small">Ejemplo recogido por Sexto Empírico, Contra los matemáticos, VII, 187-188. Después de la Academia escéptica vendrá el eclecticismo (Filón, Antíoco, Cicerón).</p>
+<h2>Sexto Empírico (s. II-III d.C.)</h2>
+<ul>
+<li><b>Médico</b>; resume todo el escepticismo antiguo (<i>Esbozos pirrónicos</i>).</li>
+<li>El escéptico <b>cura a los otros filósofos</b>, por amor a los hombres: la enfermedad es la <b>presunción de tener la verdad</b> (el dogmatismo).</li>
+<li>Principio: <b>oponer a cada razón otra razón igual</b> → no puedo elegir → <b>epoché</b> → llega la <b>ataraxia</b>, sin buscarla.</li>
+<li>La paz llega <b>como por azar, como la sombra al cuerpo</b> (I, 29). Imagen del pintor <b>Apeles</b>: renuncia a pintar la espuma del caballo, arroja la esponja y la esponja la logra.</li>
+<li>Los escépticos buscaban la ataraxia resolviendo la desigualdad entre lo que aparece y lo que se piensa; al no poder, suspendieron el juicio.</li></ul>
+<h2>Vivir como todos</h2>
+<ul>
+<li>Objeción: «si no opinas sobre nada, no puedes actuar». Respuesta: se vive atendiendo a lo que <b>aparece</b>, sin opiniones dogmáticas.</li></ul>
+<div class="tabla-esq"><table class="stack"><thead><tr><th>Guía de la acción</th><th>En qué consiste</th></tr></thead><tbody>
+<tr><td data-l="Guía de la acción">La naturaleza</td><td data-l="En qué consiste">vemos, oímos y razonamos sin necesitar ninguna teoría</td></tr>
+<tr><td data-l="Guía de la acción">Las necesidades</td><td data-l="En qué consiste">tengo hambre y como; tengo sed y bebo</td></tr>
+<tr><td data-l="Guía de la acción">Leyes y costumbres</td><td data-l="En qué consiste">sigo las de mi país, sin decir que sean verdad absoluta</td></tr>
+<tr><td data-l="Guía de la acción">Un oficio</td><td data-l="En qué consiste">no me quedo parado: ejerzo un arte útil</td></tr></tbody></table></div>
+<h2>Un remedio que se elimina a sí mismo</h2>
+<ul>
+<li>No afirman que sus expresiones sean verdaderas: como los <b>purgantes</b>, que expulsan los humores y son expulsados con ellos (I, 206).</li>
+<li>Objeción: decir «nada es seguro» ya es afirmar algo.</li>
+<li>Reale: el escepticismo libera de los sistemas cerrados (<b>función catártica</b>).</li></ul>
+<h2>Balance: la filosofía como medicina</h2>
+<div class="tabla-esq"><table class="stack"><thead><tr><th>Escuela</th><th>Respuesta</th><th>Ideal</th></tr></thead><tbody>
+<tr><td data-l="Escuela">Cínicos</td><td data-l="Respuesta">necesitar lo mínimo</td><td data-l="Ideal">autarquía</td></tr>
+<tr><td data-l="Escuela">Epicuro</td><td data-l="Respuesta">sin miedo y con amigos</td><td data-l="Ideal">ataraxia</td></tr>
+<tr><td data-l="Escuela">Estoicos</td><td data-l="Respuesta">en lo que depende de mí</td><td data-l="Ideal">apatía</td></tr>
+<tr><td data-l="Escuela">Escépticos</td><td data-l="Respuesta">dejar de opinar</td><td data-l="Ideal">ataraxia</td></tr></tbody></table></div>
+<p class="small">Las cuatro ponen la felicidad dentro del hombre, no en la ciudad (sin polis).</p>
+<h2>Lo que recogerá el pensamiento cristiano</h2>
+<ul>
+<li><b>Deja</b>: el cuidado del alma y el examen de conciencia; el Logos y la providencia (estoicos); la igualdad de todos los hombres; contra el escéptico, «si me engaño, existo» (san Agustín).</li>
+<li><b>Falta</b>: un Dios personal y creador; una esperanza más allá de la muerte; una verdad que no se fabrica, sino que se recibe.</li></ul>
+<h2>Cuadro final de las escuelas</h2>
+<div class="tabla-esq"><table class="stack"><thead><tr><th></th><th>Aristóteles</th><th>Epicuro</th><th>Estoicos</th><th>Escépticos</th></tr></thead><tbody>
+<tr><td data-l="">¿Para qué filosofar?</td><td data-l="Aristóteles">para saber</td><td data-l="Epicuro">para curarse</td><td data-l="Estoicos">para curarse</td><td data-l="Escépticos">para curarse</td></tr>
+<tr><td data-l="">¿Qué nos enferma?</td><td data-l="Aristóteles">—</td><td data-l="Epicuro">el miedo</td><td data-l="Estoicos">los falsos juicios</td><td data-l="Escépticos">creer tener la verdad</td></tr>
+<tr><td data-l="">El remedio</td><td data-l="Aristóteles">—</td><td data-l="Epicuro">cambiar el juicio</td><td data-l="Estoicos">cambiar el juicio</td><td data-l="Escépticos">suspender el juicio</td></tr>
+<tr><td data-l="">El ideal</td><td data-l="Aristóteles">vida teórica</td><td data-l="Epicuro">ataraxia</td><td data-l="Estoicos">apatía</td><td data-l="Escépticos">ataraxia</td></tr>
+<tr><td data-l="">El maestro</td><td data-l="Aristóteles">guía y compañero</td><td data-l="Epicuro">médico, salvador</td><td data-l="Estoicos">médico que enseña a curarse</td><td data-l="Escépticos">médico de los otros filósofos</td></tr>
+<tr><td data-l="">La política</td><td data-l="Aristóteles">necesaria</td><td data-l="Epicuro">apartarse</td><td data-l="Estoicos">aceptar el orden</td><td data-l="Escépticos">seguir las costumbres</td></tr></tbody></table></div>
+<p class="small">Adaptado de A. Cavallini, «L’anima e la sua cura» (2025-26).</p>
+</article>
+</main>
+<script src="../comun/tema.js?v=17"></script>
+<script src="../comun/favoritos.js?v=17"></script>
+<script src="../comun/guia.js?v=17"></script>
+<script src="pdf.js?v=2"></script>
+<script src="../comun/registro-sw.js?v=17" data-sw="../sw.js"></script>
+</body>
+</html>

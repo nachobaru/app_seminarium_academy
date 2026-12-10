@@ -19,7 +19,7 @@ for (const t of FA_TEMAS) {
     vistas.add(p.q); if (!p.retirada) n++;
   });
 }
-const paginas = ["teoria-aristoteles-1", "teoria-aristoteles-2", "teoria-helenismo", "teoria-roma"];
+const paginas = ["teoria-aristoteles-1", "teoria-aristoteles-2", "teoria-helenismo", "teoria-escepticismo", "teoria-roma"];
 for (const p of paginas) {
   const h = fs.readFileSync(path.join(dir, p + ".html"), "utf8");
   assert(/<article class="teoria esquema panel"/.test(h) && /<h2>/.test(h), p + ": sin esquema");
