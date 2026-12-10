@@ -37,4 +37,16 @@ for (const f of paginas) {
   assert(pdf.includes(`"${f}"`), f + ": falta en pdf.js");
   assert(asig.includes(`url: "${f}"`), f + ": falta en asignaturas.js");
 }
+// Estudio de las 30 preguntas: P1–P30 completas y coincidentes con los esquemas (títulos y número de ideas), y en la caché sin conexión
+const EST = new Function(fs.readFileSync(path.join(dir, "estudio-datos.js"), "utf8") + "; return BIB_PREGUNTAS;")();
+assert.deepStrictEqual(EST.map((q) => q.n), Array.from({ length: 30 }, (_, i) => i + 1), "estudio: deben estar P1–P30 en orden");
+const html = paginas.map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
+for (const q of EST) {
+  assert(q.ideas.length >= 2 && q.ideas.every((i) => i.t || i.sub), `P${q.n}: ideas vacías`);
+  assert(/^[BD]$/.test(q.tipo) && q.titulo, `P${q.n}: falta título o tipo`);
+  assert(html.includes(`<h2>P${q.n}. ${q.titulo.replace(/&/g, "&amp;")} (${q.tipo})</h2>`), `P${q.n}: no coincide con su esquema (regenerar estudio-datos.js)`);
+  assert(BIB_TEMAS.some((t) => t.id === q.tema), `P${q.n}: tema sin test`);
+}
+for (const f of ["estudio.html", "estudio.js", "estudio-datos.js", "estudio.css"]) assert(sw.includes(`"mundo-biblia/${f}"`), f + ": falta en sw.js");
+assert(asig.includes('url: "estudio.html"'), "estudio.html: falta en asignaturas.js");
 console.log(`El Mundo de la Biblia: ${n} preguntas en ${BIB_TEMAS.length} temas y ${conEsquema} esquemas, todo correcto`);

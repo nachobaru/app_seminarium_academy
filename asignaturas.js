@@ -62,6 +62,7 @@ const ASIGNATURAS = [
       { nombre: "Método y fechas", inicial: "M", desc: "Cómo usar los esquemas, la pauta de respuesta y las 16 fechas que hay que saber.", url: "teoria-metodo-fechas.html" },
     ],
     practica: [
+      { id: "biblia-estudio", nombre: "Aprender las 30 preguntas", inicial: "30", desc: "Cada pregunta, una a una: léela, recuérdala y compárala, huecos, ordenar ideas y repaso espaciado diario.", url: "estudio.html" },
       { id: "biblia-test", nombre: "Test", inicial: "T", desc: "Preguntas tipo examen por temas, con corrección al momento o simulacro, y repaso de falladas.", url: "test.html" },
     ] },
   { id: "musica", nombre: "Música", inicial: "Mu", desc: "Curso de solfeo básico-medio: 12 lecciones, ejercicios de lectura y ritmo, oído con sonido y test.", url: "musica/",

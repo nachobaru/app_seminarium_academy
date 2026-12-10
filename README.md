@@ -39,6 +39,10 @@ https://nachobaru.github.io/app_seminarium_academy/iset/
     (uno o todos; mismo `pdf.js` que Filosofía Antigua). Cada pregunta P1–P30 es un apartado con sus ideas en orden y su «Frase clave».
   - *Práctica*: Test (`test.html`, `preguntas.js`) por temas, hecho solo con lo que dice el PDF; progreso `biblia-test`.
     `node pruebas/biblia.test.js` valida el banco y que cada esquema está en `sw.js`, `pdf.js` y `asignaturas.js`.
+  - *Práctica*: **Aprender las 30 preguntas** (`estudio.html`, `estudio.js`, `estudio-datos.js`, `estudio.css`): cada P1–P30 con cuatro modos
+    (Leer · Recordar y comparar con autovaloración · Huecos con palabras elegidas del propio esquema · Ordenar las ideas) y repaso espaciado
+    (cajas de 0, 1, 3, 7, 15 y 30 días; «Hoy toca» = lo que vence + 3 nuevas al día). Progreso en `academia.v1` → `biblia-estudio` (ajustes).
+    `estudio-datos.js` se genera de los esquemas `teoria-t*.html` (no tiene contenido propio); si cambian, regenerarlo. La prueba comprueba que coincide.
 - Cada ejercicio tiene tres secciones: **Practicar**, **Repasar fallos** y **Mi progreso**.
 - Dos modos en cada ejercicio: **Analizar** (te dan la forma) y **Escribir** (te piden la forma y la escribes).
 - **Progreso guardado en el móvil** (`localStorage`, clave `academia.v1`): aciertos por caso, tiempo, conjugación…,
