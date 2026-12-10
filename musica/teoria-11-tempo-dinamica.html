@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b1e2b">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
+  try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<script src="../comun/marca.js?v=19"></script>
+<meta name="description" content="Velocidad, cambios de tempo, intensidad, articulación y términos de expresión.">
+<title>11 · Tempo, dinámica y carácter · Academia</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fuentes/bravura-musica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun/estilo.css?v=23">
+<link rel="stylesheet" href="musica.css?v=1">
+</head>
+<body>
+<header class="top"><a class="volver-a" href="./"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Música</b></span></a><div class="top-in">
+  <img class="logo" src="../icono-192.png" alt="" width="44" height="44">
+  <div class="marca"><h1>11 · Tempo, dinámica y carácter</h1><p>Música · Teoría</p></div>
+  <div class="acciones-top">
+  <button type="button" class="btn-top" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  </div>
+</div></header>
+<main>
+<article class="teoria esquema panel" data-tema="m11">
+<p><b>Lección 11.</b> Además de las notas y el ritmo, la partitura indica <b>cómo</b> tocarlas. Casi todos los términos están en italiano. Cada apartado se despliega; con la estrella guardas los que quieras repasar. Pon a prueba lo aprendido en los <a href="./#practica">ejercicios</a> y en el <a href="test.html">test</a>.</p>
+<h2>1. El tempo</h2>
+<p>El <b>tempo</b> es la velocidad del pulso. Se indica al comienzo con una palabra (en italiano) y, a veces, con una marca del <b>metrónomo</b>: «♩ = 60» significa 60 negras por minuto (una por segundo).</p>
+<table class="tabla-mus"><thead><tr><th>Término</th><th>Significado</th><th>Metrónomo (orientativo)</th></tr></thead><tbody><tr><td>Largo</td><td>muy lento y amplio</td><td>40–60</td></tr><tr><td>Adagio</td><td>lento, «a gusto»</td><td>66–76</td></tr><tr><td>Andante</td><td>a paso de andar</td><td>76–108</td></tr><tr><td>Moderato</td><td>moderado</td><td>108–120</td></tr><tr><td>Allegro</td><td>rápido, alegre</td><td>120–156</td></tr><tr><td>Vivace</td><td>vivo</td><td>156–176</td></tr><tr><td>Presto</td><td>muy rápido</td><td>168–200</td></tr></tbody></table>
+<p>Las cifras son <b>orientativas</b>: cada autor y cada época entienden los términos de manera algo distinta. Prueba el <a href="metronomo.html">metrónomo</a>.</p>
+<dl class="glosario"><dt>Largo</dt><dd>muy lento y amplio</dd><dt>Lento</dt><dd>lento</dd><dt>Adagio</dt><dd>lento, «a gusto» (más vivo que largo)</dd><dt>Andante</dt><dd>a paso de andar: moderadamente lento</dd><dt>Moderato</dt><dd>moderado</dd><dt>Allegretto</dt><dd>algo menos rápido que allegro</dd><dt>Allegro</dt><dd>rápido y alegre</dd><dt>Vivace</dt><dd>vivo, muy rápido</dd><dt>Presto</dt><dd>muy rápido</dd><dt>Prestissimo</dt><dd>rapidísimo</dd></dl>
+<h2>2. Cambios de tempo</h2>
+<dl class="glosario"><dt>Accelerando</dt><dd>ir acelerando poco a poco</dd><dt>Ritardando (rit.)</dt><dd>ir retrasando poco a poco</dd><dt>Rallentando (rall.)</dt><dd>ir frenando poco a poco</dd><dt>Ritenuto</dt><dd>retener: más lento de golpe</dd><dt>Allargando</dt><dd>ensanchar: más lento y más amplio</dd><dt>A tempo</dt><dd>volver al tempo anterior</dd><dt>Rubato</dt><dd>tempo flexible, con libertad</dd><dt>Meno mosso</dt><dd>menos movido, más lento</dd><dt>Più mosso</dt><dd>más movido, más rápido</dd><dt>Tempo primo (Tempo I)</dt><dd>volver al tempo del principio</dd></dl><p>Tras una variación, «<b>a tempo</b>» manda volver a la velocidad anterior.</p>
+<h2>3. Dinámica: la intensidad</h2>
+<p>Los signos de dinámica indican el <b>volumen</b>. Vienen de las palabras italianas <i>piano</i> (suave) y <i>forte</i> (fuerte).</p>
+<p style="font-size:1.6rem;text-align:center;margin:6px 0"><span class="din" aria-label="pp"></span> <span class="suave">·</span> <span class="din" aria-label="p"></span> <span class="suave">·</span> <span class="din" aria-label="mp"></span> <span class="suave">·</span> <span class="din" aria-label="mf"></span> <span class="suave">·</span> <span class="din" aria-label="f"></span> <span class="suave">·</span> <span class="din" aria-label="ff"></span></p>
+<table class="tabla-mus"><thead><tr><th>Signo</th><th>Nombre</th><th>Significado</th></tr></thead><tbody><tr><td>pp</td><td>pianissimo</td><td>muy suave</td></tr><tr><td>p</td><td>piano</td><td>suave</td></tr><tr><td>mp</td><td>mezzopiano</td><td>medio suave</td></tr><tr><td>mf</td><td>mezzoforte</td><td>medio fuerte</td></tr><tr><td>f</td><td>forte</td><td>fuerte</td></tr><tr><td>ff</td><td>fortissimo</td><td>muy fuerte</td></tr></tbody></table>
+<ul><li><b>Reguladores</b> (&lt; &gt;): dos líneas que se abren o cierran. Abiertas = <b>crescendo</b> (aumentando). Cerradas = <b>diminuendo</b>.</li><li><b>sf</b> (sforzando) o <b>&gt;</b> (acento): una nota con un empuje fuerte.</li></ul>
+<dl class="glosario"><dt>pp · pianissimo</dt><dd>muy suave</dd><dt>p · piano</dt><dd>suave</dd><dt>mp · mezzopiano</dt><dd>medio suave</dd><dt>mf · mezzoforte</dt><dd>medio fuerte</dd><dt>f · forte</dt><dd>fuerte</dd><dt>ff · fortissimo</dt><dd>muy fuerte</dd><dt>Crescendo (cresc.)</dt><dd>aumentar el volumen poco a poco</dd><dt>Diminuendo (dim.)</dt><dd>disminuir el volumen poco a poco</dd><dt>sf · sforzando</dt><dd>acento fuerte y súbito en una nota</dd><dt>fp · forte-piano</dt><dd>fuerte y enseguida suave</dd></dl>
+<h2>4. Articulación</h2>
+<p>La articulación es la manera de unir o separar las notas.</p><dl class="glosario"><dt>Staccato</dt><dd>separado, picado: la nota dura menos de su valor</dd><dt>Legato</dt><dd>ligado: sin cortes entre notas</dd><dt>Tenuto</dt><dd>mantener la nota todo su valor</dd><dt>Marcato</dt><dd>marcado, con acento</dd><dt>Portato</dt><dd>entre legato y staccato</dd></dl>
+<ul><li>El <b>punto</b> sobre o bajo la cabeza = staccato; la <b>raya</b> = tenuto; el signo <b>&gt;</b> = acento; el <b>arco</b> sobre notas distintas = legato.</li></ul>
+<h2>5. Carácter y otros términos</h2>
+<p>Palabras que describen el carácter o precisan una indicación:</p><dl class="glosario"><dt>Dolce</dt><dd>dulce, suave</dd><dt>Cantabile</dt><dd>cantando, como una voz</dd><dt>Espressivo</dt><dd>expresivo</dd><dt>Maestoso</dt><dd>majestuoso</dd><dt>Giocoso</dt><dd>alegre, jovial</dd><dt>Grazioso</dt><dd>con gracia</dd><dt>Con brio</dt><dd>con brío, con vigor</dd><dt>Agitato</dt><dd>agitado, inquieto</dd><dt>Leggiero</dt><dd>ligero</dd><dt>Morendo</dt><dd>muriéndose: apagándose</dd><dt>Sostenuto</dt><dd>sostenido, alargando las notas</dd><dt>Tranquillo</dt><dd>tranquilo</dd><dt>Molto</dt><dd>mucho</dd><dt>Poco a poco</dt><dd>poco a poco</dd><dt>Non troppo</dt><dd>no demasiado</dd><dt>Sempre</dt><dd>siempre</dd><dt>Tutti</dt><dd>todos juntos</dd><dt>Simile</dt><dd>seguir igual (de la misma manera)</dd></dl>
+</article>
+</main>
+<script src="../comun/tema.js?v=17"></script>
+<script src="notacion.js?v=1"></script>
+<script src="audio.js?v=1"></script>
+<script src="../comun/favoritos.js?v=17"></script>
+<script src="../comun/guia.js?v=17"></script>
+<script src="../comun/registro-sw.js?v=17" data-sw="../sw.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b1e2b">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
+  try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<script src="../comun/marca.js?v=19"></script>
+<meta name="description" content="Repeticiones, saltos (da capo, segno, coda), ornamentos y método para leer una partitura.">
+<title>12 · Signos de repetición y cómo leer una partitura · Academia</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fuentes/bravura-musica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun/estilo.css?v=23">
+<link rel="stylesheet" href="musica.css?v=1">
+</head>
+<body>
+<header class="top"><a class="volver-a" href="./"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Música</b></span></a><div class="top-in">
+  <img class="logo" src="../icono-192.png" alt="" width="44" height="44">
+  <div class="marca"><h1>12 · Signos de repetición y cómo leer una partitura</h1><p>Música · Teoría</p></div>
+  <div class="acciones-top">
+  <button type="button" class="btn-top" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  </div>
+</div></header>
+<main>
+<article class="teoria esquema panel" data-tema="m12">
+<p><b>Lección 12.</b> Los signos de repetición ahorran papel; el método de lectura reúne todo lo anterior. Cada apartado se despliega; con la estrella guardas los que quieras repasar. Pon a prueba lo aprendido en los <a href="./#practica">ejercicios</a> y en el <a href="test.html">test</a>.</p>
+<h2>1. Barras</h2>
+<table class="tabla-mus"><thead><tr><th>Barra</th><th>Significado</th></tr></thead><tbody><tr><td>Simple</td><td>separa compases</td></tr><tr><td>Doble</td><td>cambio de sección, tonalidad o compás</td></tr><tr><td>Final</td><td>fin de la pieza (una fina y una gruesa)</td></tr><tr><td>De repetición</td><td>dos puntos junto a una barra: repetir el pasaje</td></tr></tbody></table>
+<figure class="pauta-caja"><svg class="pauta" xmlns="http://www.w3.org/2000/svg" viewBox="0 28 456 80" style="max-width:456px" role="img" aria-label="Repetición: se toca lo que hay entre las barras con puntos dos veces"><line x1="0" x2="456.3" y1="82.8" y2="82.8" stroke="currentColor" stroke-width="1.17"/><line x1="0" x2="456.3" y1="73.8" y2="73.8" stroke="currentColor" stroke-width="1.17"/><line x1="0" x2="456.3" y1="64.8" y2="64.8" stroke="currentColor" stroke-width="1.17"/><line x1="0" x2="456.3" y1="55.8" y2="55.8" stroke="currentColor" stroke-width="1.17"/><line x1="0" x2="456.3" y1="46.8" y2="46.8" stroke="currentColor" stroke-width="1.17"/><line x1="0" x2="0" y1="46.800000000000004" y2="82.80000000000001" stroke="currentColor" stroke-width="1.64"/><text x="5.4" y="73.8" font-size="36" fill="currentColor" class="g"></text><text x="31.5" y="55.8" font-size="36" fill="currentColor" class="g"></text><text x="31.5" y="73.8" font-size="36" fill="currentColor" class="g"></text><circle cx="79.6" cy="69.3" r="1.8" fill="currentColor"/><circle cx="79.6" cy="60.3" r="1.8" fill="currentColor"/><line x1="69.7" x2="69.7" y1="46.800000000000004" y2="82.80000000000001" stroke="currentColor" stroke-width="3.74"/><line x1="74.7" x2="74.7" y1="46.800000000000004" y2="82.80000000000001" stroke="currentColor" stroke-width="1.17"/><text x="84.1" y="60.3" font-size="36" fill="currentColor" class="g"></text><text x="124.6" y="55.8" font-size="36" fill="currentColor" class="g"></text><text x="165.1" y="51.3" font-size="36" fill="currentColor" class="g"></text><text x="205.6" y="46.8" font-size="36" fill="currentColor" class="g"></text><line x1="249.7" x2="249.7" y1="46.800000000000004" y2="82.80000000000001" stroke="currentColor" stroke-width="1.17"/><text x="251.5" y="42.3" font-size="36" fill="currentColor" class="g"></text><text x="301.7" y="51.3" font-size="36" fill="currentColor" class="g"></text><circle cx="349.2" cy="69.3" r="1.8" fill="currentColor"/><circle cx="349.2" cy="60.3" r="1.8" fill="currentColor"/><line x1="355.5" x2="355.5" y1="46.800000000000004" y2="82.80000000000001" stroke="currentColor" stroke-width="1.17"/><line x1="360.0" x2="360.0" y1="46.800000000000004" y2="82.80000000000001" stroke="currentColor" stroke-width="3.74"/><text x="369.9" y="60.3" font-size="36" fill="currentColor" class="g"></text><line x1="437.4" x2="437.4" y1="46.800000000000004" y2="82.80000000000001" stroke="currentColor" stroke-width="1.17"/><line x1="441.9" x2="441.9" y1="46.800000000000004" y2="82.80000000000001" stroke="currentColor" stroke-width="3.74"/><line x1="84.7" x2="84.7" y1="60.3" y2="91.8" stroke="currentColor" stroke-width="1.08"/><line x1="125.2" x2="125.2" y1="55.8" y2="87.3" stroke="currentColor" stroke-width="1.08"/><line x1="165.7" x2="165.7" y1="51.3" y2="82.8" stroke="currentColor" stroke-width="1.08"/><line x1="206.2" x2="206.2" y1="46.8" y2="78.3" stroke="currentColor" stroke-width="1.08"/><line x1="252.1" x2="252.1" y1="42.3" y2="73.8" stroke="currentColor" stroke-width="1.08"/><line x1="302.3" x2="302.3" y1="51.3" y2="82.8" stroke="currentColor" stroke-width="1.08"/></svg><figcaption>Repetición: se toca lo que hay entre las barras con puntos dos veces</figcaption><button type="button" class="sonar" data-sonar="c5q d5q e5q f5q g5h e5h c5q d5q e5q f5q g5h e5h c5w" data-armadura="0" data-tempo="100">Escuchar</button></figure>
+<p>Si el final de las dos pasadas es distinto se usan <b>casillas</b>: <b>1.ª</b> la primera vez, <b>2.ª</b> la segunda (se salta la 1.ª).</p>
+<h2>2. Da capo, dal segno, coda y fine</h2>
+<table class="tabla-mus"><thead><tr><th>Signo</th><th>Se lee</th><th>Qué hay que hacer</th></tr></thead><tbody><tr><td>D.C. (Da capo)</td><td>«desde la cabeza»</td><td>volver al principio</td></tr><tr><td>D.S. (Dal segno)</td><td>«desde el signo»</td><td>volver al signo 𝄋</td></tr><tr><td>Fine</td><td>«fin»</td><td>aquí termina (en la repetición)</td></tr><tr><td>Coda (𝄌)</td><td>«cola»</td><td>saltar a la coda al llegar a «To Coda»</td></tr><tr><td>Al fine</td><td>«hasta el final»</td><td>…hasta Fine</td></tr></tbody></table>
+<p>Ejemplos: «D.C. al Fine» = vuelve al principio y toca hasta donde pone Fine. «D.S. al Coda» = vuelve al signo y, al llegar a «To Coda», salta a la coda.</p>
+<h2>3. Ornamentos</h2>
+<ul><li><b>Trino (tr):</b> alternar rápidamente la nota con la superior.</li><li><b>Mordente:</b> la nota, la de encima (o debajo) y otra vez la nota, muy rápido.</li><li><b>Apoyatura:</b> nota pequeña antes de la principal.</li><li><b>Grupeto:</b> cuatro notas que rodean la principal.</li></ul>
+<p>Los ornamentos se estudian más a fondo en cada instrumento; basta con saber reconocerlos.</p>
+<h2>4. Cómo leer una partitura: lista de comprobación</h2>
+<ol><li><b>Clave</b> (y cambios de clave).</li><li><b>Armadura</b> (¿qué tonalidad?).</li><li><b>Compás</b> (¿simple o compuesto? ¿hay anacrusa?).</li><li><b>Tempo</b> y carácter (palabra y metrónomo).</li><li><b>Ritmo:</b> cuenta antes de cantar.</li><li><b>Dinámica y articulación.</b></li><li><b>Estructura:</b> repeticiones, casillas, D.C., D.S., coda.</li><li>Después, a tocar o cantar: despacio primero.</li></ol>
+<p class="clave"><b>Clave:</b> antes de tocar nada, mira la armadura, el compás y el tempo: con eso ya sabes en qué «mundo» estás.</p>
+<h2>5. Qué debes saber al acabar el curso</h2>
+<ul><li>Leer notas en clave de sol y de fa sin contar.</li><li>Reconocer figuras y silencios y su duración; completar compases.</li><li>Distinguir compases simples y compuestos.</li><li>Construir escalas mayores y menores y decir su armadura.</li><li>Nombrar intervalos (número y cualidad) y tríadas.</li><li>Entender los términos de tempo, dinámica y repeticiones.</li><li>Reconocer de oído intervalos, acordes, escalas y ritmos sencillos.</li></ul>
+<p>Cuando lo domines, repasa con el <a href="test.html">test</a> y el repaso de fallos de cada ejercicio.</p>
+</article>
+</main>
+<script src="../comun/tema.js?v=17"></script>
+<script src="notacion.js?v=1"></script>
+<script src="audio.js?v=1"></script>
+<script src="../comun/favoritos.js?v=17"></script>
+<script src="../comun/guia.js?v=17"></script>
+<script src="../comun/registro-sw.js?v=17" data-sw="../sw.js"></script>
+</body>
+</html>

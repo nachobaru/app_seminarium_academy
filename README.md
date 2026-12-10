@@ -45,6 +45,12 @@ https://nachobaru.github.io/app_seminarium_academy/iset/
   racha, y los fallos, que vuelven en «Repasar fallos» hasta acertarlos sin pista.
 - **Qué practicar**: filtros por declinación, casos, conjugación, tiempos, voz o una palabra concreta.
 - Modo claro/oscuro común a Seminarium (`seminarium.tema`) y funciona sin conexión (`sw.js`).
+- **Música** (`musica/`), curso de solfeo básico-medio:
+  - *Teoría*: 12 lecciones (`teoria-NN-*.html`, generadas con un script fuera del repo; las pautas van ya dibujadas en SVG y los botones «Escuchar» llevan el texto de notas en `data-sonar`): pentagrama, claves, figuras, compases, ritmo, alteraciones, escala mayor y armaduras, menores y modos, intervalos, acordes, tempo y dinámica, signos.
+  - *Herramientas*: teclado (`teclado.html`) y metrónomo (`metronomo.html`).
+  - *Práctica* (13 ejercicios + test): leer notas, alteraciones, figuras, compases, armaduras, tonalidades, intervalos, acordes, oído (intervalos, acordes, escalas, ritmo) y términos. Preguntas generadas al momento (`ejercicios.js`, motor `quiz.js`), progreso `musica-*`, repaso de fallos. Test de 100 preguntas (`preguntas.js`, `test.js`, progreso `musica-test`).
+  - Motor propio sin librerías: `notacion.js` dibuja la pauta en SVG con la fuente Bravura (subconjunto en `fuentes/bravura-musica.woff2`, licencia OFL en `fuentes/OFL-Bravura.txt`; formato del texto de notas en la cabecera del fichero), `teoria.js` calcula intervalos, escalas, tonalidades y acordes, `audio.js` suena con Web Audio (sin ficheros).
+  - `node pruebas/musica.test.js` genera miles de preguntas y comprueba que cada una tiene una sola respuesta correcta, el banco del test y que todo está en `sw.js` y `asignaturas.js`.
 
 ## Estructura
 

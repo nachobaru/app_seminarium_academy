@@ -1,0 +1,47 @@
+/* Música: pautas SVG, botones de audio y teclados de respuesta. Usa las variables de comun/estilo.css (claro/oscuro, paleta). */
+@font-face { font-family: "Bravura Musica"; font-style: normal; font-weight: 400; font-display: block; src: url(../fuentes/bravura-musica.woff2) format("woff2"); }
+svg.pauta { display: block; width: 100%; height: auto; margin: 6px auto; color: var(--tinta); overflow: visible; }
+svg.pauta .g { font-family: "Bravura Musica"; }
+svg.pauta .nm { font-family: var(--serif); font-weight: 600; }
+.pauta-caja { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px; padding: 6px 12px; margin: 8px 0; text-align: center; }
+.pauta-caja figcaption, .pie-pauta { font-size: .82rem; color: var(--suave); margin: 0 0 4px; }
+.pauta-caja .fila { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 4px 0; }
+.sonar { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 4px 14px; border-radius: 99px; border: 1px solid var(--oro);
+  background: var(--oro-claro); color: var(--oro-tinta); font-weight: 600; cursor: pointer; touch-action: manipulation; }
+.sonar::before { content: "▶"; font-size: .8em; }
+.sonar.suena { background: var(--granate); color: #fff; border-color: var(--granate); }
+.sonar.grande { min-height: 54px; font-size: 1.1rem; padding: 6px 22px; }
+.mus-ficha { text-align: center; }
+.mus-ficha .enun { font: 600 1.15rem/1.25 var(--serif); margin: 4px 0 2px; }
+.mus-opciones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0 4px; }
+.mus-opciones.siete { grid-template-columns: repeat(4, 1fr); }
+.mus-opciones.visual { grid-template-columns: 1fr; }
+.mus-opc { min-height: 54px; border-radius: 12px; border: 2px solid var(--borde); background: var(--tarjeta); color: var(--tinta);
+  font: 600 1.1rem var(--serif); cursor: pointer; padding: 6px 8px; touch-action: manipulation; overflow-wrap: anywhere; }
+.mus-opc:hover:not(:disabled) { border-color: var(--oro); }
+.mus-opc.ok { border-color: var(--bien); background: color-mix(in srgb, var(--bien) 16%, var(--tarjeta)); }
+.mus-opc.ko { border-color: var(--mal); background: color-mix(in srgb, var(--mal) 14%, var(--tarjeta)); }
+.mus-opc:disabled { cursor: default; }
+.mus-opc svg.pauta { margin: 0 auto; pointer-events: none; }
+.mus-opc .letra { color: var(--suave); font: 600 .8rem system-ui, sans-serif; display: block; }
+.fig-grande { font: 600 3rem/1 "Bravura Musica"; }
+.glosario { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 6px 0; }
+.glosario dt { font: 600 1.05rem var(--serif); color: var(--granate); }
+.glosario dd { margin: 0 0 4px; }
+.teclado { position: relative; display: flex; gap: 0; margin: 8px 0 4px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.teclado button { flex: 1; min-width: 0; height: 130px; border: 1px solid #2a2420; border-radius: 0 0 7px 7px; background: #fffdf9; color: #2a2420;
+  font: 600 .72rem system-ui, sans-serif; padding: 0 0 6px; display: flex; align-items: flex-end; justify-content: center; cursor: pointer; }
+.teclado button.negra { position: absolute; top: 0; width: 4.4%; flex: none; padding-bottom: 4px; height: 80px; z-index: 1; background: #2a2420; color: #fffdf9; border-radius: 0 0 5px 5px; align-items: flex-end; font-size: .5rem; }
+.teclado button.suena { background: var(--oro); color: #2a1a05; }
+.teclado button.negra.suena { background: var(--granate); color: #fff; }
+.din { font: 1em "Bravura Musica"; letter-spacing: .04em; }
+.metro-bpm { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 8px; }
+.metro-bpm b { font: 600 3rem/1 var(--serif); }
+.metro-bpm .ch { min-width: 52px; min-height: 52px; font-size: 1.5rem; }
+.metro-pulsos { display: flex; gap: 12px; justify-content: center; margin: 8px 0; }
+.metro-pulsos i { width: 24px; height: 24px; border-radius: 50%; background: var(--borde); transition: background .05s; }
+.metro-pulsos i.on { background: var(--granate); }
+.tabla-mus { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 6px 0; }
+.tabla-mus th, .tabla-mus td { border: 1px solid var(--borde); padding: 4px 8px; text-align: center; }
+.tabla-mus th { background: var(--oro-claro); color: var(--oro-tinta); font-weight: 600; }
+@media (min-width: 700px) { .mus-opciones.visual { grid-template-columns: 1fr 1fr; } .mus-opciones.siete { grid-template-columns: repeat(7, 1fr); } }
