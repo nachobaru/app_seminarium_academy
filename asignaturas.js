@@ -39,6 +39,7 @@ const ASIGNATURAS = [
       { nombre: "Aristóteles I", inicial: "A1", desc: "Vida y obra, causas, categorías, sustancia, acto y potencia, y Dios.", url: "teoria-aristoteles-1.html" },
       { nombre: "Aristóteles II", inicial: "A2", desc: "El alma, la ética, la política, la lógica, la retórica y la poética.", url: "teoria-aristoteles-2.html" },
       { nombre: "Estoicos y Epicuro", inicial: "E", desc: "Contexto helenístico, el estoicismo y Epicuro de Samos.", url: "teoria-helenismo.html" },
+      { nombre: "Escepticismo", inicial: "Es", desc: "Pirrón, la Academia escéptica, Sexto Empírico y el balance de las escuelas helenísticas.", url: "teoria-escepticismo.html" },
       { nombre: "Roma y neoplatonismo", inicial: "R", desc: "Lucrecio, Séneca, la filosofía alejandrina y Plotino.", url: "teoria-roma.html" },
     ],
     practica: [

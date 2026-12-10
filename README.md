@@ -28,11 +28,11 @@ https://nachobaru.github.io/app_seminarium_academy/iset/
   - *Práctica*: deducción natural (banco propio) y «Ejercicios Examen» (`examen.html`, los 61 de las hojas de clase,
     en `EJERCICIOS_EXAMEN`). Mismo motor: se escriben los pasos con su regla y líneas, p. ej. `SD(1,4)`; corrección al
     final o cada paso, pista graduada y cualquier deducción válida. «Reglas dadas» elige con qué reglas se practica.
-- **Historia de la Filosofía Antigua** (`filosofia-antigua/`), de «Test y esquemas - Filosofía Antigua» (Aristóteles I y II, estoicos y Epicuro, Roma y Plotino, según los PowerPoints de clase):
-  - *Teoría*: cuatro esquemas de repaso (`teoria-*.html`, con índice y favoritos como las demás guías) y botón para descargarlos en PDF
-    (uno o los cuatro). `pdf.js` monta una copia clara de las páginas, la pasa a imagen (`comun/lib/`: html2canvas y jsPDF, solo se
+- **Historia de la Filosofía Antigua** (`filosofia-antigua/`), de «Test y esquemas - Filosofía Antigua» (Aristóteles I y II, estoicos y Epicuro, escepticismo, Roma y Plotino, según los PowerPoints de clase):
+  - *Teoría*: cinco esquemas de repaso (`teoria-*.html`, con índice y favoritos como las demás guías) y botón para descargarlos en PDF
+    (uno o los cinco). `pdf.js` monta una copia clara de las páginas, la pasa a imagen (`comun/lib/`: html2canvas y jsPDF, solo se
     cargan al pulsar) y descarga con un `<a download>`: en la app Android se guarda en Descargas/Seminarium.
-  - *Práctica*: Test (`test.html`, 273 preguntas en `preguntas.js`) por temas y cantidad, «corrige al momento» o simulacro, repaso de falladas
+  - *Práctica*: Test (`test.html`, 315 preguntas en `preguntas.js`) por temas y cantidad, «corrige al momento» o simulacro, repaso de falladas
     y progreso por tema (`filosofia-test`). Preguntas nuevas, siempre al final de su tema. `node pruebas/filosofia.test.js` valida el banco.
 - **El Mundo de la Biblia** (`mundo-biblia/`), de «El Mundo de la Biblia — Esquemas de las 30 preguntas» (PDF de Nacho, a partir de las respuestas del profesor):
   - *Teoría*: 13 esquemas (uno por tema de las 30 preguntas más «Método y fechas»), con índice, apartados plegables, favoritos y botón de PDF

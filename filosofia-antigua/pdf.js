@@ -1,5 +1,5 @@
 "use strict";
-/* Descarga de los esquemas de Filosofía Antigua en PDF (A4 vertical), uno por tema o los cuatro juntos.
+/* Descarga de los esquemas de Filosofía Antigua en PDF (A4 vertical), uno por tema o los cinco juntos.
    Se monta una copia limpia (fondo blanco, todo desplegado) a partir de las propias páginas de teoría, se pasa a imagen
    por bloques (html2canvas) y se coloca en las páginas sin partir un apartado por la mitad (jsPDF).
    Las dos librerías (comun/lib/) se cargan solo al pulsar el botón. La descarga es un <a download> con un Blob:
@@ -9,6 +9,7 @@ const FA_PDF = (function () {
     { id: "ar1", nombre: "Aristóteles I", sub: "Vida, obra y metafísica", url: "teoria-aristoteles-1.html" },
     { id: "ar2", nombre: "Aristóteles II", sub: "Alma, ética, política y lógica", url: "teoria-aristoteles-2.html" },
     { id: "hel", nombre: "Estoicos y Epicuro", sub: "Escuelas atenienses helenísticas", url: "teoria-helenismo.html" },
+    { id: "esc", nombre: "Escepticismo", sub: "Pirrón, Academia escéptica, Sexto Empírico y balance", url: "teoria-escepticismo.html" },
     { id: "rom", nombre: "Roma y neoplatonismo", sub: "Lucrecio, Séneca, filosofía alejandrina y Plotino", url: "teoria-roma.html" },
   ];
   const LIB = new URL("../comun/lib/", document.currentScript.src).href;
