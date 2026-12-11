@@ -1,0 +1,27 @@
+/* Técnica de canto: herramientas guiadas (calentamiento, respiración, afinador). Variables de comun/estilo.css. */
+.cal-voz, .cal-rutinas { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+.cal-rutina { display: block; width: 100%; text-align: left; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px; padding: 10px 14px; cursor: pointer; font: inherit; color: inherit; }
+.cal-rutina b { display: block; font: 600 1.1rem var(--serif); color: var(--granate); }
+.cal-rutina span { font-size: .9rem; color: var(--suave); }
+.cal-paso { text-align: center; }
+.cal-paso h2 { font: 600 1.35rem/1.2 var(--serif); margin: 4px 0; }
+.cal-num { font-size: .85rem; color: var(--suave); }
+.cal-tiempo { font: 600 3rem/1 var(--serif); margin: 8px 0; font-variant-numeric: tabular-nums; }
+.cal-nota { font: 600 1.6rem var(--serif); color: var(--granate); min-height: 2rem; margin: 4px 0; }
+.cal-vocales { display: flex; justify-content: center; gap: 10px; margin: 8px 0; }
+.cal-vocales i { font: 600 1.5rem var(--serif); font-style: normal; width: 44px; height: 44px; line-height: 44px; border-radius: 50%; border: 1px solid var(--borde); }
+.cal-vocales i.on { background: var(--granate); color: #fff; border-color: var(--granate); }
+.cal-barra { height: 8px; border-radius: 99px; background: var(--borde); overflow: hidden; margin: 8px 0; }
+.cal-barra > i { display: block; height: 100%; background: var(--oro); transition: width .3s; }
+.cal-botones { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+.res-circulo { width: 180px; height: 180px; border-radius: 50%; margin: 14px auto; background: var(--oro-claro); border: 3px solid var(--oro); display: flex; align-items: center; justify-content: center;
+  font: 600 1.3rem var(--serif); color: var(--oro-tinta); transform: scale(.6); transition-property: transform; transition-timing-function: ease-in-out; }
+.res-fase { text-align: center; font: 600 1.2rem var(--serif); min-height: 1.6rem; }
+@media (prefers-reduced-motion: reduce) { .res-circulo { transition: none !important; } }
+.af-nota { font: 600 4.5rem/1 var(--serif); text-align: center; margin: 6px 0; min-height: 4.5rem; }
+.af-dato { text-align: center; color: var(--suave); min-height: 1.4rem; }
+.af-escala { position: relative; height: 34px; margin: 14px 8px; border-radius: 99px; background: var(--borde); }
+.af-escala::before { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 3px; background: var(--oro); transform: translateX(-50%); }
+.af-aguja { position: absolute; top: 3px; width: 10px; height: 28px; border-radius: 6px; background: var(--granate); transform: translateX(-50%); left: 50%; transition: left .12s; }
+.af-aguja.bien { background: var(--bien); }
+.af-ref { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0; }
