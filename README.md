@@ -23,6 +23,15 @@ https://nachobaru.github.io/app_seminarium_academy/iset/
   - *Teoría*: guías para principiantes (sustantivos y verbos) y tablas de declinaciones y conjugaciones por modelos.
   - *Práctica*: sustantivos y adjetivos (caso, número y género) y tiempos verbales (persona, tiempo, modo y voz;
     con imperativo, deponentes e irregulares: sum, possum, eo, volo).
+- **Griego** (`griego/`), introducción al griego antiguo para quien empieza de cero (ni siquiera el alfabeto):
+  - *Teoría*: siete guías (`teoria-01…07`, con índice y favoritos): alfabeto por bloques, pronunciación erasmiana, espíritus y acentos,
+    palabras que ya conoces (con derivados en español), artículo y nombres de la 1.ª y 2.ª declinación, presente de los verbos en -ω y de εἰμί,
+    y primeras frases (hasta Jn 1,1). Las páginas se generan con un script fuera del repo; los datos están en `datos.js`.
+  - *Práctica*: Reconoce las letras, Escribe en griego (teclado griego en pantalla; en el ordenador, letras latinas → griego en código «beta»),
+    Palabras que ya conoces, Gramática, Primeras frases y Test. Un solo motor (`juego.js`: rondas de 10, pistas, repaso de fallos, progreso
+    en `griego-*`); cada juego solo define sus preguntas. `translit()` saca la transcripción del propio griego.
+  - Fuente: EB Garamond con griego monotónico y politónico (`fuentes/eb-garamond-greek-*`, `-greek-ext-*`) y vocales con macrón
+    (`-latin-ext-*`); solo se descargan si la página los usa. `node pruebas/griego.test.js` valida datos, frases, test y caché.
 - **Lógica** (`logica/`), Introducción a la Filosofía (ISET):
   - *Teoría*: guía de reglas de inferencia (básicas, derivadas y con supuesto), sacada del catálogo de `reglas.js`.
   - *Práctica*: deducción natural (banco propio) y «Ejercicios Examen» (`examen.html`, los 61 de las hojas de clase,

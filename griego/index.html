@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b1e2b">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
+  try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<script src="../comun/marca.js?v=19"></script>
+<meta name="description" content="Curso de introducción al griego antiguo desde cero: alfabeto, sonidos, palabras, artículo, nombres, verbos y primeras frases.">
+<title>Griego · Academia</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun/estilo.css?v=24">
+<link rel="stylesheet" href="griego.css?v=1">
+</head>
+<body>
+<header class="top"><a class="volver-a" href="../"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Academia</b></span></a><div class="top-in">
+  <img class="logo" src="../icono-192.png" alt="" width="44" height="44">
+  <div class="marca"><h1>Griego</h1><p>Academia · Seminarium</p></div>
+  <div class="acciones-top">
+  <button type="button" class="btn-top" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  </div>
+</div></header>
+<main>
+<p class="suave" style="margin-top:0">Introducción al griego antiguo, desde cero: ni siquiera hace falta saber el alfabeto. Empieza por la teoría 1 y juega al <a href="letras.html">primer bloque de letras</a>; en una semana puedes leer griego.</p>
+<div class="panel curso-ruta"><b>Ruta recomendada</b>
+<ol><li><b>Alfabeto</b> (teoría 1, 2 y 3): <a href="letras.html">Reconoce las letras</a> y <a href="escribir.html">Escribe en griego</a>.</li>
+<li><b>Palabras que ya conoces</b> (teoría 4): <a href="palabras.html">Palabras</a>.</li>
+<li><b>Primeras nociones</b> (teoría 5 y 6): <a href="gramatica.html">Gramática</a>.</li>
+<li><b>Leer frases</b> (teoría 7): <a href="frases.html">Primeras frases</a> y el <a href="test.html">Test</a>.</li></ol></div>
+<h2 class="titulo-seccion" id="teoria">Teoría</h2>
+<section id="favoritos" hidden></section>
+<div class="tarjetas" id="guias"></div>
+<h2 class="titulo-seccion">Práctica</h2>
+<p class="suave" style="margin-top:0">Rondas de 10 preguntas, con pistas, corrección y repaso de fallos. Tu progreso se guarda en este móvil.</p>
+<div class="tarjetas" id="practica-lista"></div>
+</main>
+<script src="../comun/tema.js?v=17"></script>
+<script src="../comun/progreso.js?v=17"></script>
+<script src="../asignaturas.js?v=25"></script>
+<script src="../comun/favoritos.js?v=17"></script>
+<script>
+  pintarFavoritos(document.getElementById("favoritos"), "griego");
+  const gr = ASIGNATURAS.find((a) => a.id === "griego");
+  pintarTarjetas(document.getElementById("guias"), gr.guias, "");
+  pintarTarjetas(document.getElementById("practica-lista"), gr.practica, "");
+</script>
+<script src="../comun/registro-sw.js?v=17" data-sw="../sw.js"></script>
+</body>
+</html>

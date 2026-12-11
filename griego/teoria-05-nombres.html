@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b1e2b">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
+  try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<script src="../comun/marca.js?v=19"></script>
+<meta name="description" content="Casos, artículo, la 1.ª y 2.ª declinación y las preposiciones más frecuentes.">
+<title>5 · El artículo y los nombres · Griego · Academia</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun/estilo.css?v=24">
+<link rel="stylesheet" href="griego.css?v=1">
+</head>
+<body>
+<header class="top"><a class="volver-a" href="./"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Griego</b></span></a><div class="top-in">
+  <img class="logo" src="../icono-192.png" alt="" width="44" height="44">
+  <div class="marca"><h1>5 · El artículo y los nombres</h1><p>Griego · Teoría</p></div>
+  <div class="acciones-top">
+  <button type="button" class="btn-top" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  </div>
+</div></header>
+<main>
+<article class="teoria panel">
+
+<p>En español sabemos quién hace qué por el <b>orden</b> y las <b>preposiciones</b>: «el perro muerde al hombre». En griego lo dice la <b>terminación</b> de cada palabra. Esa terminación cambia según el <b>caso</b>, y el orden de las palabras es mucho más libre.</p>
+<h2>1. Los casos</h2>
+<div class="tablas"><div class="tabla ancha"><table class="texto"><caption>Qué hace cada caso</caption><tr><th>Caso</th><th>Para qué sirve</th></tr><tr><th><b>nominativo</b></th><td class="g">el sujeto (y lo que se dice del sujeto): ὁ ἄνθρωπος «el hombre»</td></tr><tr><th><b>genitivo</b></th><td class="g">«de»: pertenencia o procedencia: τοῦ ἀνθρώπου «del hombre»</td></tr><tr><th><b>dativo</b></th><td class="g">«a, para» (complemento indirecto) y lugar o medio: τῷ ἀνθρώπῳ «al hombre»</td></tr><tr><th><b>acusativo</b></th><td class="g">el complemento directo: τὸν ἄνθρωπον «al hombre» (lo que recibe la acción)</td></tr><tr><th><b>vocativo</b></th><td class="g">para llamar a alguien: ἄνθρωπε «¡hombre!» (casi siempre igual al nominativo)</td></tr></table></div></div>
+<p>No hay <b>ablativo</b> (como en latín): el genitivo y el dativo reparten sus funciones. Para llamar a alguien existe el <b>vocativo</b>, casi siempre igual al nominativo; lo oyes en <i>Κύριε, ἐλέησον</i> («¡Señor, ten piedad!»: Κύριε es el vocativo de κύριος).</p>
+<h2>2. El artículo</h2>
+<p>El artículo «el, la, los, las» se declina según <b>género</b> (masculino, femenino, neutro), <b>número</b> y <b>caso</b>. No existe «un, una»: un nombre sin artículo puede traducirse con «un» o sin él. Aprende esta tabla de memoria: es la clave de todo lo demás.</p>
+<div class="tablas"><div class="tabla ancha"><table class=""><caption>El artículo</caption><tr><th></th><th>sing. masc.</th><th>sing. fem.</th><th>sing. neutro</th><th>plur. masc.</th><th>plur. fem.</th><th>plur. neutro</th></tr><tr><th>nominativo</th><td><span class="gr-g">ὁ</span></td><td><span class="gr-g">ἡ</span></td><td><span class="gr-g">τό</span></td><td><span class="gr-g">οἱ</span></td><td><span class="gr-g">αἱ</span></td><td><span class="gr-g">τά</span></td></tr><tr><th>genitivo</th><td><span class="gr-g">τοῦ</span></td><td><span class="gr-g">τῆς</span></td><td><span class="gr-g">τοῦ</span></td><td><span class="gr-g">τῶν</span></td><td><span class="gr-g">τῶν</span></td><td><span class="gr-g">τῶν</span></td></tr><tr><th>dativo</th><td><span class="gr-g">τῷ</span></td><td><span class="gr-g">τῇ</span></td><td><span class="gr-g">τῷ</span></td><td><span class="gr-g">τοῖς</span></td><td><span class="gr-g">ταῖς</span></td><td><span class="gr-g">τοῖς</span></td></tr><tr><th>acusativo</th><td><span class="gr-g">τόν</span></td><td><span class="gr-g">τήν</span></td><td><span class="gr-g">τό</span></td><td><span class="gr-g">τούς</span></td><td><span class="gr-g">τάς</span></td><td><span class="gr-g">τά</span></td></tr></table></div></div>
+<p class="nota-decl">Truco: casi todo el artículo empieza por <b>τ-</b>. Las únicas excepciones son el nominativo (ὁ, ἡ, οἱ, αἱ). Fíjate también en que <b>τῶν</b> sirve para los tres géneros y que el neutro repite nominativo y acusativo.</p>
+<h2>3. Primera declinación (-α, -η, -ης)</h2>
+<p>Casi todos son femeninos (ἡ χώρα, ἡ τιμή, ἡ ἀγάπη) y unos pocos masculinos en -ης (ὁ προφήτης, ὁ μαθητής).</p>
+<div class="tablas"><div class="tabla ancha"><table class=""><caption>ἡ χώρα · «país, región»</caption><tr><th></th><th>singular</th><th>plural</th></tr><tr><th>nominativo</th><td><span class="gr-g">χώρα</span></td><td><span class="gr-g">χῶραι</span></td></tr><tr><th>genitivo</th><td><span class="gr-g">χώρας</span></td><td><span class="gr-g">χωρῶν</span></td></tr><tr><th>dativo</th><td><span class="gr-g">χώρᾳ</span></td><td><span class="gr-g">χώραις</span></td></tr><tr><th>acusativo</th><td><span class="gr-g">χώραν</span></td><td><span class="gr-g">χώρας</span></td></tr></table></div></div><div class="tablas"><div class="tabla ancha"><table class=""><caption>ἡ τιμή · «honor»</caption><tr><th></th><th>singular</th><th>plural</th></tr><tr><th>nominativo</th><td><span class="gr-g">τιμή</span></td><td><span class="gr-g">τιμαί</span></td></tr><tr><th>genitivo</th><td><span class="gr-g">τιμῆς</span></td><td><span class="gr-g">τιμῶν</span></td></tr><tr><th>dativo</th><td><span class="gr-g">τιμῇ</span></td><td><span class="gr-g">τιμαῖς</span></td></tr><tr><th>acusativo</th><td><span class="gr-g">τιμήν</span></td><td><span class="gr-g">τιμάς</span></td></tr></table></div></div><div class="tablas"><div class="tabla ancha"><table class=""><caption>ὁ προφήτης · «profeta»</caption><tr><th></th><th>singular</th><th>plural</th></tr><tr><th>nominativo</th><td><span class="gr-g">προφήτης</span></td><td><span class="gr-g">προφῆται</span></td></tr><tr><th>genitivo</th><td><span class="gr-g">προφήτου</span></td><td><span class="gr-g">προφητῶν</span></td></tr><tr><th>dativo</th><td><span class="gr-g">προφήτῃ</span></td><td><span class="gr-g">προφήταις</span></td></tr><tr><th>acusativo</th><td><span class="gr-g">προφήτην</span></td><td><span class="gr-g">προφήτας</span></td></tr></table></div></div>
+<p class="nota-decl">En el genitivo plural siempre aparece <b>-ῶν</b> (con circunflejo): χωρῶν, τιμῶν, προφητῶν.</p>
+<h2>4. Segunda declinación (-ος, -ον)</h2>
+<p>Los nombres en <b>-ος</b> son masculinos (ὁ λόγος, ὁ ἄνθρωπος, ὁ κύριος) y también algunos femeninos (ἡ ὁδός, ἡ ἔρημος). Los nombres en <b>-ον</b> son neutros (τὸ ἔργον, τὸ βιβλίον).</p>
+<div class="tablas"><div class="tabla ancha"><table class=""><caption>ὁ λόγος · «palabra»</caption><tr><th></th><th>singular</th><th>plural</th></tr><tr><th>nominativo</th><td><span class="gr-g">λόγος</span></td><td><span class="gr-g">λόγοι</span></td></tr><tr><th>genitivo</th><td><span class="gr-g">λόγου</span></td><td><span class="gr-g">λόγων</span></td></tr><tr><th>dativo</th><td><span class="gr-g">λόγῳ</span></td><td><span class="gr-g">λόγοις</span></td></tr><tr><th>acusativo</th><td><span class="gr-g">λόγον</span></td><td><span class="gr-g">λόγους</span></td></tr></table></div></div><div class="tablas"><div class="tabla ancha"><table class=""><caption>ὁ ἀδελφός · «hermano»</caption><tr><th></th><th>singular</th><th>plural</th></tr><tr><th>nominativo</th><td><span class="gr-g">ἀδελφός</span></td><td><span class="gr-g">ἀδελφοί</span></td></tr><tr><th>genitivo</th><td><span class="gr-g">ἀδελφοῦ</span></td><td><span class="gr-g">ἀδελφῶν</span></td></tr><tr><th>dativo</th><td><span class="gr-g">ἀδελφῷ</span></td><td><span class="gr-g">ἀδελφοῖς</span></td></tr><tr><th>acusativo</th><td><span class="gr-g">ἀδελφόν</span></td><td><span class="gr-g">ἀδελφούς</span></td></tr></table></div></div><div class="tablas"><div class="tabla ancha"><table class=""><caption>τὸ ἔργον · «obra»</caption><tr><th></th><th>singular</th><th>plural</th></tr><tr><th>nominativo</th><td><span class="gr-g">ἔργον</span></td><td><span class="gr-g">ἔργα</span></td></tr><tr><th>genitivo</th><td><span class="gr-g">ἔργου</span></td><td><span class="gr-g">ἔργων</span></td></tr><tr><th>dativo</th><td><span class="gr-g">ἔργῳ</span></td><td><span class="gr-g">ἔργοις</span></td></tr><tr><th>acusativo</th><td><span class="gr-g">ἔργον</span></td><td><span class="gr-g">ἔργα</span></td></tr></table></div></div>
+<p class="nota-decl">En el neutro, <b>nominativo y acusativo son siempre iguales</b>; el vocativo del masculino en -ος es -ε (ὦ ἄνθρωπε «¡hombre!»).</p>
+<h2>5. Cómo reconocer un caso</h2>
+<div class="tablas"><div class="tabla ancha"><table class="texto"><caption>Terminaciones que ayudan</caption><tr><th>Terminación</th><th>Caso y número</th><th>Ejemplo</th></tr><tr><th>-ος, -ον (2.ª)</th><td>nominativo sing. / acusativo sing. del neutro</td><td><span class="gr-g">λόγος</span>, <span class="gr-g">ἔργον</span></td></tr><tr><th>-ου</th><td>genitivo singular (2.ª)</td><td><span class="gr-g">λόγου</span></td></tr><tr><th>-ῳ</th><td>dativo singular (2.ª)</td><td><span class="gr-g">λόγῳ</span></td></tr><tr><th>-ον</th><td>acusativo singular</td><td><span class="gr-g">λόγον</span></td></tr><tr><th>-οι</th><td>nominativo plural (2.ª)</td><td><span class="gr-g">λόγοι</span></td></tr><tr><th>-ων</th><td>genitivo plural</td><td><span class="gr-g">λόγων</span></td></tr><tr><th>-οις, -αις</th><td>dativo plural</td><td><span class="gr-g">λόγοις</span></td></tr><tr><th>-ους, -ας</th><td>acusativo plural</td><td><span class="gr-g">λόγους</span></td></tr></table></div></div>
+<p>Y el <b>artículo</b> casi siempre lo confirma: τοῦ λόγου (genitivo), τῷ λόγῳ (dativo), τὸν λόγον (acusativo).</p>
+<h2>6. Preposiciones frecuentes</h2>
+<p>Una preposición manda un caso al nombre que le sigue:</p>
+<div class="tablas"><div class="tabla ancha"><table class="texto"><caption>Seis preposiciones</caption><tr><th>Preposición</th><th>Caso</th><th>Significado</th><th>Ejemplo</th></tr><tr><th><span class="gr-g">ἐν</span></th><td>dativo</td><td>en</td><td><span class="gr-g">ἐν τῷ οἴκῳ</span> «en la casa»</td></tr><tr><th><span class="gr-g">εἰς</span></th><td>acusativo</td><td>a, hacia, en (con movimiento)</td><td><span class="gr-g">εἰς τὴν πόλιν</span> «a la ciudad»</td></tr><tr><th><span class="gr-g">ἐκ</span></th><td>genitivo</td><td>de, desde dentro</td><td><span class="gr-g">ἐκ τοῦ οὐρανοῦ</span> «desde el cielo»</td></tr><tr><th><span class="gr-g">ἀπό</span></th><td>genitivo</td><td>de, desde (alejándose)</td><td><span class="gr-g">ἀπὸ τῆς πόλεως</span> «desde la ciudad»</td></tr><tr><th><span class="gr-g">σύν</span></th><td>dativo</td><td>con (en compañía de)</td><td><span class="gr-g">σὺν τῷ κυρίῳ</span> «con el Señor»</td></tr><tr><th><span class="gr-g">πρός</span></th><td>acusativo</td><td>hacia, junto a</td><td><span class="gr-g">πρὸς τὸν θεόν</span> «hacia Dios»</td></tr></table></div></div>
+<p>Practica en el juego <a href="gramatica.html">Gramática</a>.</p>
+</article>
+</main>
+<script src="../comun/tema.js?v=17"></script>
+<script src="../comun/favoritos.js?v=17"></script>
+<script src="../comun/guia.js?v=17"></script>
+<script src="../comun/registro-sw.js?v=17" data-sw="../sw.js"></script>
+</body>
+</html>
