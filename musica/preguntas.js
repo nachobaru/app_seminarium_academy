@@ -13,6 +13,9 @@ const MUS_TEMAS = [
     p("¿Entre qué notas naturales hay un semitono?", "Mi–Fa y Si–Do", ["Do–Re y Fa–Sol", "Re–Mi y La–Si", "Sol–La y Do–Re"], "Entre las demás notas naturales hay un tono; solo Mi–Fa y Si–Do están a semitono, porque no hay tecla negra entre ellas."),
     p("¿Cuántos semitonos tiene un tono?", "2", ["1", "3", "4"], "Un tono se compone de dos semitonos."),
     p("El Do central del piano se escribe en clave de sol…", "en la 1.ª línea adicional inferior", ["en la 2.ª línea", "en el 3.er espacio", "en la 1.ª línea adicional superior"], "El Do central (Do4) está justo bajo la pauta de sol, sobre una línea adicional.", { clave: "sol", notas: "c4w" }),
+    p("En el sistema franco-belga, ¿cómo se llama el Do central?", "Do3", ["Do4", "Do2", "Do5"], "El índice franco-belga es uno menos que el acústico científico, donde el Do central es Do4. Los números de octava dependen del sistema."),
+    p("En el sistema alemán, ¿qué nota es la «B»?", "Si bemol", ["Si natural", "Do", "La"], "En el cifrado alemán la B es Si♭ y el Si natural es H."),
+    p("¿De dónde sale el nombre de la nota «Si»?", "De las iniciales de «Sancte Ioannes», último verso del himno", ["De «Sol Invictus»", "De «Siempre»", "De «Signum»"], "Guido de Arezzo tomó las sílabas del himno Ut queant laxis; el «Si» se formó con las iniciales de Sancte Ioannes."),
   ] },
   { id: "m2", nombre: "2 · Las claves", preguntas: [
     p("¿Sobre qué línea se apoya la clave de sol?", "La 2.ª", ["La 1.ª", "La 3.ª", "La 4.ª"], "La espiral de la clave de sol rodea la 2.ª línea, que es Sol."),
