@@ -42,7 +42,7 @@ if (typeof module !== "undefined") module.exports = { detectarTono, notaDeFrecue
       <p class="suave" id="a-aviso" style="margin:4px 0"></p>
     </section>
     <h2 class="titulo-seccion">Notas de referencia</h2>
-    <p class="suave" style="margin-top:0">Pulsa una nota para oírla en el piano guía y cántala después. Elige la octava (Do4 es el Do central).</p>
+    <p class="suave" style="margin-top:0">Pulsa una nota para oírla en el piano guía y cántala después. Elige la octava (Do4 es el Do central en el índice científico; en el sistema franco-belga sería Do3).</p>
     <div class="fila" style="justify-content:center" id="a-oct">${[2, 3, 4].map((o) => `<button type="button" class="ch mini" data-o="${o}" aria-pressed="${est.oct === o}">Octava ${o}</button>`).join("")}</div>
     <div class="af-ref" id="a-ref"></div>`;
   function ref() {
