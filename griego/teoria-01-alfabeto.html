@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b1e2b">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
+  try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<script src="../comun/marca.js?v=19"></script>
+<meta name="description" content="Las 24 letras del alfabeto griego, por bloques, con su nombre, su sonido y las letras que engañan.">
+<title>1 · El alfabeto · Griego · Academia</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun/estilo.css?v=24">
+<link rel="stylesheet" href="griego.css?v=1">
+</head>
+<body>
+<header class="top"><a class="volver-a" href="./"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Griego</b></span></a><div class="top-in">
+  <img class="logo" src="../icono-192.png" alt="" width="44" height="44">
+  <div class="marca"><h1>1 · El alfabeto</h1><p>Griego · Teoría</p></div>
+  <div class="acciones-top">
+  <button type="button" class="btn-top" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  </div>
+</div></header>
+<main>
+<article class="teoria panel">
+
+<p>Si nunca has visto una palabra en griego, no te preocupes: el alfabeto tiene <b>24 letras</b> y varias ya las conoces. Con un poco de juego se aprende en un par de días. Es el alfabeto del Nuevo Testamento, de los Padres de la Iglesia y de media liturgia (Κύριε, ἐλέησον).</p>
+<p><b>Truco:</b> no las aprendas de golpe. Aquí van en cuatro bloques, de las más fáciles a las más raras. Practica cada bloque con el juego <a href="letras.html">Reconoce las letras</a> antes de pasar al siguiente.</p>
+<h2>1. Las 24 letras, por bloques</h2>
+<h3>Bloque 1</h3><div class="alfabeto"><div class="letra-ficha"><div class="par">α<span>Α</span></div><b>alfa</b><small>a de «casa»</small><div class="tr">se transcribe «a»</div></div><div class="letra-ficha"><div class="par">ε<span>Ε</span></div><b>épsilon</b><small>e breve, como en «peso»</small><div class="tr">se transcribe «e»</div></div><div class="letra-ficha"><div class="par">ι<span>Ι</span></div><b>iota</b><small>i de «sí»</small><div class="tr">se transcribe «i»</div></div><div class="letra-ficha"><div class="par">ο<span>Ο</span></div><b>ómicron</b><small>o breve, como en «cosa»</small><div class="tr">se transcribe «o»</div></div><div class="letra-ficha"><div class="par">κ<span>Κ</span></div><b>kappa</b><small>k de «casa» o «kilo»</small><div class="tr">se transcribe «k»</div></div><div class="letra-ficha"><div class="par">τ<span>Τ</span></div><b>tau</b><small>t de «tela»</small><div class="tr">se transcribe «t»</div></div><div class="letra-ficha trampa"><div class="par">ν<span>Ν</span></div><b>ni</b><small>n de «nada»</small><div class="tr">se transcribe «n»</div><small>⚠ Parece una «v», pero es una N.</small></div><div class="letra-ficha"><div class="par">μ<span>Μ</span></div><b>mi</b><small>m de «mano»</small><div class="tr">se transcribe «m»</div></div></div>
+<h3>Bloque 2</h3><div class="alfabeto"><div class="letra-ficha trampa"><div class="par">β<span>Β</span></div><b>beta</b><small>b de «boca»</small><div class="tr">se transcribe «b»</div><small>⚠ La mayúscula Β es una B.</small></div><div class="letra-ficha trampa"><div class="par">δ<span>Δ</span></div><b>delta</b><small>d de «dedo»</small><div class="tr">se transcribe «d»</div><small>⚠ La mayúscula Δ es un triángulo (de ahí «delta» de un río).</small></div><div class="letra-ficha"><div class="par">λ<span>Λ</span></div><b>lambda</b><small>l de «luna»</small><div class="tr">se transcribe «l»</div></div><div class="letra-ficha trampa"><div class="par">π<span>Π</span></div><b>pi</b><small>p de «pan»</small><div class="tr">se transcribe «p»</div><small>⚠ Como una puerta: es la P, no una N ni una H.</small></div><div class="letra-ficha trampa"><div class="par">ρ<span>Ρ</span></div><b>ro</b><small>r de «pero»</small><div class="tr">se transcribe «r»</div><small>⚠ Parece una «p», pero es una R.</small></div><div class="letra-ficha trampa"><div class="par">σ<span>Σ</span></div><b>sigma</b><small>s de «sol»</small><div class="tr">se transcribe «s»</div><small>⚠ Al final de palabra se escribe ς.</small></div></div>
+<h3>Bloque 3</h3><div class="alfabeto"><div class="letra-ficha"><div class="par">γ<span>Γ</span></div><b>gamma</b><small>g de «gato»; ante γ, κ, ξ, χ suena n (ἄγγελος = «ángelos»)</small><div class="tr">se transcribe «g»</div></div><div class="letra-ficha"><div class="par">ζ<span>Ζ</span></div><b>dseta</b><small>dz: una «d» seguida de «s»</small><div class="tr">se transcribe «z»</div></div><div class="letra-ficha trampa"><div class="par">η<span>Η</span></div><b>eta</b><small>e larga (una «e» alargada)</small><div class="tr">se transcribe «ē»</div><small>⚠ Parece una «n», pero es una E larga. La mayúscula Η es una H.</small></div><div class="letra-ficha"><div class="par">θ<span>Θ</span></div><b>zeta</b><small>z de «zapato» (como la th inglesa de «think»)</small><div class="tr">se transcribe «th»</div></div><div class="letra-ficha trampa"><div class="par">υ<span>Υ</span></div><b>ípsilon</b><small>ü, como la u francesa de «lune»; si no te sale, una «i» o una «u» te sirven</small><div class="tr">se transcribe «y»</div><small>⚠ Parece una «v» pequeña, pero se parece más a nuestra «u». Se transcribe y (o u en diptongo).</small></div><div class="letra-ficha trampa"><div class="par">χ<span>Χ</span></div><b>ji</b><small>j suave, como en «jamón»</small><div class="tr">se transcribe «ch»</div><small>⚠ Parece una «x», pero es una J. La X de verdad es ξ.</small></div></div>
+<h3>Bloque 4</h3><div class="alfabeto"><div class="letra-ficha"><div class="par">ξ<span>Ξ</span></div><b>xi</b><small>ks, como la x de «examen»</small><div class="tr">se transcribe «x»</div></div><div class="letra-ficha"><div class="par">φ<span>Φ</span></div><b>fi</b><small>f de «fe»</small><div class="tr">se transcribe «ph»</div></div><div class="letra-ficha"><div class="par">ψ<span>Ψ</span></div><b>psi</b><small>ps, como en «psicología»</small><div class="tr">se transcribe «ps»</div></div><div class="letra-ficha trampa"><div class="par">ω<span>Ω</span></div><b>omega</b><small>o larga (una «o» alargada)</small><div class="tr">se transcribe «ō»</div><small>⚠ «Omega» significa «o grande»; ο es la «o pequeña» (ómicron).</small></div></div>
+<p class="nota-decl">Cada ficha muestra la minúscula y, a su lado, la mayúscula. Las fichas con borde dorado llevan una advertencia.</p>
+<h2>2. Letras trampa</h2>
+<p>Estas letras <b>se parecen a una letra latina pero suenan distinto</b>. Son las que más confunden al principio:</p>
+<div class="tablas"><div class="tabla ancha"><table class=""><caption>Falsos amigos</caption><tr><th>Parece…</th><th>Pero es…</th><th>Recuerda</th></tr><tr><th>ν</th><td>n</td><td>Parece una «v». La v latina no existe: la usamos con otras letras.</td></tr><tr><th>ρ</th><td>r</td><td class="g">Parece una «p». La P griega es π (pi).</td></tr><tr><th>η</th><td>e larga</td><td class="g">Parece una «n». ν (ni) es la n de verdad.</td></tr><tr><th>υ</th><td>ü (y)</td><td class="g">Parece una «v». Se transcribe «y»: ὕδωρ = hýdōr.</td></tr><tr><th>χ</th><td>j suave</td><td class="g">Parece una «x». La «ks» es ξ (xi).</td></tr><tr><th>ω</th><td>o larga</td><td class="g">Es una «o» ancha. ο (ómicron) es la o pequeña.</td></tr></table></div></div>
+<h2>3. La sigma final y las mayúsculas</h2>
+<ul><li>La sigma tiene dos minúsculas: <b>σ</b> en el principio y en medio de la palabra (σοφία, ἄνθρωπος) y <b>ς</b> a final de palabra (λόγος, θεός). La mayúscula es Σ.</li>
+<li>Las mayúsculas se usan en nombres propios (Χριστός, Ἰησοῦς) y, según la edición, al principio de frase. El resto va en minúscula.</li>
+<li>En las inscripciones antiguas todo va en mayúsculas, sin acentos ni espíritus; por eso verás ΙΧΘΥΣ o ΧΡ en las iglesias (sección 5).</li></ul>
+<h2>4. Cómo transcribimos al alfabeto latino</h2>
+<p>«Transcribir» es escribir una palabra griega con letras latinas para poder leerla. Es lo que hace el juego <a href="escribir.html">Escribe en griego</a>. Estas son las reglas de este curso:</p>
+<div class="tablas"><div class="tabla ancha"><table class=""><caption>Transcripción</caption><tr><th>Griego</th><th>Latino</th><th>Ejemplo</th></tr><tr><th>θ</th><td>th</td><td><span class="gr-g">θεός</span> → theós</td></tr><tr><th>φ</th><td>ph</td><td><span class="gr-g">φίλος</span> → phílos</td></tr><tr><th>χ</th><td>ch</td><td><span class="gr-g">χρόνος</span> → chrónos</td></tr><tr><th>ψ</th><td>ps</td><td><span class="gr-g">ψυχή</span> → psyché</td></tr><tr><th>ξ</th><td>x</td><td><span class="gr-g">ξένος</span> → xénos</td></tr><tr><th>η</th><td>ē</td><td><span class="gr-g">εἰρήνη</span> → eirḗnē</td></tr><tr><th>ω</th><td>ō</td><td><span class="gr-g">ζωή</span> → zōḗ</td></tr><tr><th>υ</th><td>y (u en diptongo)</td><td><span class="gr-g">κύριος</span> → kýrios</td></tr><tr><th>γγ, γκ…</th><td>ng, nk…</td><td><span class="gr-g">ἄγγελος</span> → ángelos</td></tr><tr><th>espíritu áspero</th><td>h</td><td><span class="gr-g">ἅγιος</span> → hágios</td></tr><tr><th>ῥ</th><td>rh</td><td><span class="gr-g">ῥῆμα</span> → rhḗma</td></tr></table></div></div>
+<p class="nota-decl">El acento (agudo, grave o circunflejo) se marca en la transcripción con una tilde en la vocal tónica; η y ω llevan macrón (ē, ō) para distinguirlas de ε y ο.</p>
+<h2>5. Ya has visto estas letras en la iglesia</h2>
+<p>El alfabeto griego está en los templos, aunque no lo notes:</p>
+<div class="tablas"><div class="tabla ancha"><table class="texto"><caption>Griego en el templo</caption><tr><th>Lo que ves</th><th>Qué es</th><th>Qué dice</th></tr><tr><th>ΑΩ</th><td>Alfa y Omega</td><td>La primera y la última letra: Cristo, principio y fin (Ap 22,13).</td></tr><tr><th>ΧΡ</th><td>Crismón</td><td class="g">Las dos primeras letras de ΧΡΙΣΤΟΣ: Χ (ji) y Ρ (ro) superpuestas.</td></tr><tr><th>ΙΧΘΥΣ</th><td>Ichthýs, «pez»</td><td class="g">Acróstico: Ἰησοῦς Χριστὸς Θεοῦ Υἱὸς Σωτήρ («Jesucristo, Hijo de Dios, Salvador»).</td></tr><tr><th>ΙΗΣ</th><td>Monograma IHS</td><td class="g">Las tres primeras letras de Ἰησοῦς en mayúscula: Ι (iota), Η (eta), Σ (sigma).</td></tr><tr><th>Κύριε, ἐλέησον</th><td>Kýrie, eléison</td><td>«Señor, ten piedad»: la única parte del ordinario que seguimos diciendo en griego.</td></tr><tr><th>Θεοτόκος</th><td>Theotókos</td><td>«La que dio a luz a Dios»: Madre de Dios (Concilio de Éfeso, 431).</td></tr></table></div></div>
+<p>Prueba: ¿sabrías leer ahora <span class="gr-g">ΙΧΘΥΣ</span> letra por letra? Es i-ch-th-y-s. Ya sabes más griego del que creías.</p>
+</article>
+</main>
+<script src="../comun/tema.js?v=17"></script>
+<script src="../comun/favoritos.js?v=17"></script>
+<script src="../comun/guia.js?v=17"></script>
+<script src="../comun/registro-sw.js?v=17" data-sw="../sw.js"></script>
+</body>
+</html>

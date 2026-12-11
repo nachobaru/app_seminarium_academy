@@ -13,3 +13,4 @@ jobs:
       - run: node pruebas/biblia.test.js
       - run: node pruebas/musica.test.js
       - run: node pruebas/canto.test.js
+      - run: node pruebas/griego.test.js

@@ -1,0 +1,52 @@
+/* Curso de griego: letras grandes, teclado en pantalla, fichas del alfabeto y frases. Usa la paleta de estilo.css. */
+.gr { font-family: var(--serif); font-feature-settings: "liga" 1; }
+.letra-grande { display: block; text-align: center; font: 600 5.2rem/1.1 var(--serif); color: var(--granate); margin: 6px 0 2px; }
+.palabra-grande { display: block; text-align: center; font: 600 2.6rem/1.2 var(--serif); color: var(--granate); margin: 6px 0 2px; overflow-wrap: anywhere; }
+.frase-griega { display: block; text-align: center; font: 600 1.75rem/1.35 var(--serif); color: var(--granate); margin: 8px 0 2px; }
+.forma-translit { text-align: center; font: 600 2rem/1.2 var(--serif); margin: 8px 0 0; color: var(--tinta); }
+.letra-op { font-size: 1.7rem; line-height: 1.1; }
+.fa-q .pedido { margin-top: 0; }
+.pistas p { margin: 4px 0; }
+.escribir input.gr { font-size: 1.7rem; }
+
+/* Teclado griego */
+.teclado-griego { display: grid; gap: 5px; margin: 12px 0 0; }
+.tg-fila { display: flex; gap: 5px; justify-content: center; }
+.tg { flex: 1 1 0; min-width: 0; max-width: 54px; min-height: 46px; padding: 0; border-radius: 10px; border: 1px solid var(--borde); background: var(--papel); color: var(--tinta);
+  font: 600 1.4rem var(--serif); cursor: pointer; touch-action: manipulation; }
+.tg:active { background: var(--oro-claro); border-color: var(--oro); }
+.tg.signo { color: var(--granate); background: var(--tarjeta); }
+.tg.ancha { max-width: none; flex: 1 1 0; font: 600 .95rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.tg[aria-pressed=true] { background: var(--granate); color: #fff; border-color: var(--granate); }
+
+/* Ordenar palabras */
+.orden-sel, .orden-banco { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.orden-sel { min-height: 56px; padding: 10px; border-radius: 12px; border: 2px dashed var(--borde); background: var(--papel); align-items: center; }
+.pieza { min-height: 42px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--borde); background: var(--tarjeta); color: var(--tinta); font: 600 1.05rem var(--serif); cursor: pointer; }
+.pieza.sel { background: var(--oro-claro); border-color: var(--oro); color: var(--oro-tinta); }
+.pieza:disabled { opacity: .4; cursor: default; }
+
+/* Guías: fichas del alfabeto */
+.alfabeto { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px; margin: 10px 0 14px; }
+.letra-ficha { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 8px 10px 10px; text-align: center; }
+.letra-ficha .par { font: 600 2.6rem/1.15 var(--serif); color: var(--granate); }
+.letra-ficha .par span { font-size: 1.9rem; color: var(--oro-tinta); margin-left: 8px; }
+.letra-ficha b { display: block; font: 600 1.1rem var(--serif); }
+.letra-ficha small { display: block; font-size: .8rem; color: var(--suave); line-height: 1.3; margin-top: 2px; }
+.letra-ficha .tr { font-size: .8rem; color: var(--oro-tinta); font-weight: 600; }
+.letra-ficha.trampa { border-color: var(--oro); }
+.teoria .gr-g { font: 600 1.15em var(--serif); color: var(--granate); }
+.teoria .tabla td.g, .teoria .tabla th.g { font: 600 1.15rem var(--serif); }
+.palabra-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 8px; margin: 10px 0; padding: 0; list-style: none; }
+.palabra-lista li { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px; padding: 8px 12px; margin: 0; }
+.palabra-lista .g { font: 600 1.35rem var(--serif); color: var(--granate); }
+.palabra-lista .t { font-size: .85rem; color: var(--suave); margin-left: 6px; }
+.palabra-lista .es { display: block; font-size: .92rem; }
+.palabra-lista .der { display: block; font-size: .82rem; color: var(--oro-tinta); }
+.lectura { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.lectura button { text-align: center; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--borde); background: var(--tarjeta); cursor: pointer; font: inherit; }
+.lectura button b { display: block; font: 600 1.5rem var(--serif); color: var(--granate); }
+.lectura button span { font-size: .82rem; color: var(--suave); }
+.analisis { border-left: 4px solid var(--oro); padding: 4px 12px; margin: 10px 0; background: var(--tarjeta); border-radius: 0 12px 12px 0; }
+.analisis .gr-g { font-size: 1.45rem; }
+.analisis ul { margin: 4px 0; padding-left: 18px; }
