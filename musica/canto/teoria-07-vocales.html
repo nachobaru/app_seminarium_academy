@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b1e2b">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
+  try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<script src="../../comun/marca.js?v=19"></script>
+<meta name="description" content="Vocales puras, consonantes claras y pronunciación del latín eclesiástico.">
+<title>7 · Vocales y dicción · Academia</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../icono-32.png">
+<link rel="apple-touch-icon" href="../../icono-180.png">
+<link rel="preload" href="../../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../comun/estilo.css?v=23">
+<link rel="stylesheet" href="../musica.css?v=1">
+<link rel="stylesheet" href="canto.css?v=1">
+</head>
+<body>
+<header class="top"><a class="volver-a" href="./"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Técnica de canto</b></span></a><div class="top-in">
+  <img class="logo" src="../../icono-192.png" alt="" width="44" height="44">
+  <div class="marca"><h1>7 · Vocales y dicción</h1><p>Técnica de canto · Teoría</p></div>
+  <div class="acciones-top">
+  <button type="button" class="btn-top" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro">
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  </div>
+</div></header>
+<main>
+<article class="teoria esquema panel" data-tema="c7">
+<p><b>Lección 7.</b> En el canto, las vocales llevan la melodía y las consonantes llevan el sentido. Un texto litúrgico mal pronunciado pierde la oración; mal cantado en una vocal, pierde la belleza. Cada apartado se despliega; con la estrella guardas los que quieras repasar. Practica en las <a href="./#herramientas">herramientas</a> y en el <a href="test.html">test</a>.</p>
+<h2>1. Las cinco vocales españolas</h2>
+<p>El español tiene una gran ventaja: cinco vocales puras (A, E, I, O, U) que no cambian. Para cantar, cada vocal necesita una forma estable de boca y lengua:</p><table class="tabla-mus"><thead><tr><th>Vocal</th><th>Boca</th><th>Lengua</th></tr></thead><tbody><tr><td>A</td><td>Abierta, mandíbula caída</td><td>Plana, punta en los dientes bajos</td></tr><tr><td>E</td><td>Algo menos abierta, comisuras ligeramente hacia los lados</td><td>Se eleva un poco el centro</td></tr><tr><td>I</td><td>Casi cerrada, sin sonreír forzado</td><td>Se eleva el medio, punta abajo</td></tr><tr><td>O</td><td>Labios redondeados y algo salidos</td><td>Se retrae un poco</td></tr><tr><td>U</td><td>Labios redondeados y más cerrados</td><td>Se retrae más, plana</td></tr></tbody></table><p class="clave"><b>Clave:</b> conserva el espacio interno de una vocal a otra: la voz suena igual de «redonda» en todas, aunque cambie la forma de los labios.</p>
+<h2>2. Vocales en los agudos</h2>
+<p>Al subir, cantar la «i» o la «e» muy cerradas aprieta la garganta. Los cantores <b>modifican</b> ligeramente la vocal: abren un poco la «i» hacia «e», la «e» hacia «a», la «u» hacia «o». El oyente casi no lo nota, pero la voz respira. No cambia el texto, solo suaviza el fondo.
+<h2>3. Las consonantes</h2>
+<p>Las consonantes son rápidas y no llevan la melodía. Principios:</p><ul><li><b>Anticípalas:</b> se colocan antes del tiempo para que la vocal caiga justo en la pulsación.</li><li><b>Sonoras (b, d, g, m, n, l, r, v, z…)</b> llevan voz; las <b>sordas (p, t, k, s, f…)</b> son aire. Las sordas dan claridad al texto, sobre todo en una iglesia con eco.</li><li>No las «escupas»: una consonante demasiado fuerte rompe el legato.</li><li>Termina las palabras con claridad: la <b>«s»</b> y la <b>«t»</b> finales se oyen más si se articulan un instante antes del silencio.</li><li>Al cantar con eco, haz las consonantes más marcadas y el tempo algo más lento.</li></ul>
+<h2>4. Latín eclesiástico: la pronunciación</h2>
+<p>El latín litúrgico se canta con pronunciación «romana» o italianizada (la que se usa en la Iglesia desde el siglo XX). Es casi la lectura española con estas diferencias:</p><table class="tabla-mus"><thead><tr><th>Letras</th><th>Se dice</th><th>Ejemplos</th></tr></thead><tbody><tr><td><b>c</b> ante e, i, ae, oe</td><td>«ch» (como en <i>chico</i>)</td><td>caeli → <i>ché-li</i>; pacem → <i>pá-chem</i></td></tr><tr><td><b>c</b> en los demás casos</td><td>«k»</td><td>Dominus, cor → <i>kor</i>; ecclesia → <i>ek-klé-sia</i></td></tr><tr><td><b>g</b> ante e, i</td><td>«dy» (como la <i>g</i> inglesa de <i>gem</i>)</td><td>angelus → <i>án-dye-lus</i></td></tr><tr><td><b>gn</b></td><td>«ñ»</td><td>Agnus → <i>á-ñus</i>; Magnificat → <i>ma-ñí-fi-kat</i></td></tr><tr><td><b>sc</b> ante e, i</td><td>«sh» (como en inglés <i>she</i>)</td><td>descendit → <i>de-shén-dit</i></td></tr><tr><td><b>j</b> o <b>i</b> consonántica</td><td>«y»</td><td>Jesu → <i>Yé-su</i>; justitia → <i>yus-tí-tsia</i></td></tr><tr><td><b>ti</b> + vocal</td><td>«tsi»</td><td>gratia → <i>grá-tsia</i></td></tr><tr><td><b>ae, oe</b></td><td>«e»</td><td>Sanctae → <i>sánk-te</i></td></tr><tr><td><b>h</b></td><td>no suena (salvo mihi, nihil: «k»)</td><td>mihi → <i>mí-ki</i></td></tr><tr><td><b>ch, ph, th</b></td><td>«k», «f», «t»</td><td>Christus → <i>Krís-tus</i></td></tr><tr><td><b>qu</b></td><td>«ku»</td><td>quoniam → <i>kuó-ni-am</i></td></tr><tr><td><b>x</b></td><td>«ks»</td><td>pax → <i>paks</i>; excelsis → <i>ek-chél-sis</i></td></tr><tr><td><b>z</b></td><td>«dz»</td><td>Zacharias → <i>Dza-ká-rias</i></td></tr></tbody></table><p>La <b>v</b> suena como una v suave (no como una «b» fuerte); la <b>s</b> entre vocales suena a «s», no a «z».</p><p>Practica la pronunciación en el ejercicio <a href="latin.html">Pronunciación del latín</a>.</p>
+<h2>5. El acento del latín</h2>
+<p>En latín cada palabra tiene un acento tónico (en los libros litúrgicos aparece con tilde). Regla básica: las palabras de dos sílabas llevan el acento en la primera; las demás, en la penúltima sílaba si esta es larga y en la antepenúltima si es breve. En la práctica, <b>sigue el acento marcado en tu libro</b>. En el canto, el acento da al texto un pequeño relieve natural, sin golpear.</p><ul><li><i>Glória in excélsis Deo</i> → GLÓ-ria in ek-CHÉL-sis DÉ-o.</li><li><i>Dóminus vobíscum</i> → DÓ-mi-nus vo-BÍS-kum.</li><li><i>Sanctus, Sanctus, Sanctus</i> → SÁNK-tus.</li><li><i>Agnus Dei, qui tollis peccáta mundi</i> → Á-ñus DÉ-i, kui TÓ-lis pek-KÁ-ta MÚN-di.</li></ul>
+</article>
+</main>
+<script src="../../comun/tema.js?v=17"></script>
+<script src="../notacion.js?v=1"></script>
+<script src="../audio.js?v=1"></script>
+<script src="../../comun/favoritos.js?v=17"></script>
+<script src="../../comun/guia.js?v=17"></script>
+<script src="../../comun/registro-sw.js?v=17" data-sw="../../sw.js"></script>
+</body>
+</html>

@@ -65,40 +65,73 @@ const ASIGNATURAS = [
       { id: "biblia-estudio", nombre: "Aprender las 30 preguntas", inicial: "30", desc: "Cada pregunta, una a una: léela, recuérdala y compárala, huecos, ordenar ideas y repaso espaciado diario.", url: "estudio.html" },
       { id: "biblia-test", nombre: "Test", inicial: "T", desc: "Preguntas tipo examen por temas, con corrección al momento o simulacro, y repaso de falladas.", url: "test.html" },
     ] },
-  { id: "musica", nombre: "Música", inicial: "Mu", desc: "Curso de solfeo básico-medio: 12 lecciones, ejercicios de lectura y ritmo, oído con sonido y test.", url: "musica/",
-    guias: [
-      { nombre: "1 · El sonido y el pentagrama", inicial: "1", desc: "Cualidades del sonido, nombres de las notas, pentagrama, octavas y teclado.", url: "teoria-01-pentagrama.html" },
-      { nombre: "2 · Las claves", inicial: "2", desc: "Clave de sol, de fa y de do: cómo se lee cada una.", url: "teoria-02-claves.html" },
-      { nombre: "3 · Figuras y silencios", inicial: "3", desc: "Valores, equivalencias, plicas, barras y silencios.", url: "teoria-03-figuras.html" },
-      { nombre: "4 · Compases", inicial: "4", desc: "Pulso, fracción, simples y compuestos, anacrusa.", url: "teoria-04-compases.html" },
-      { nombre: "5 · Puntillo, ligadura y ritmo", inicial: "5", desc: "Puntillo, ligaduras, calderón, síncopa, contratiempo y tresillo.", url: "teoria-05-ritmo.html" },
-      { nombre: "6 · Alteraciones", inicial: "6", desc: "Tono y semitono, ♯ ♭ ♮, enarmonía y escala cromática.", url: "teoria-06-alteraciones.html" },
-      { nombre: "7 · Escala mayor y armaduras", inicial: "7", desc: "Patrón, grados, armaduras y círculo de quintas.", url: "teoria-07-escala-mayor.html" },
-      { nombre: "8 · Escalas menores y modos", inicial: "8", desc: "Natural, armónica, melódica, relativas y modos gregorianos.", url: "teoria-08-escala-menor.html" },
-      { nombre: "9 · Intervalos", inicial: "9", desc: "Número, cualidad, inversión, consonancia y trucos para el oído.", url: "teoria-09-intervalos.html" },
-      { nombre: "10 · Acordes y armonía básica", inicial: "10", desc: "Tríadas, inversiones, cifrado, séptima de dominante y cadencias.", url: "teoria-10-acordes.html" },
-      { nombre: "11 · Tempo, dinámica y carácter", inicial: "11", desc: "Términos de velocidad, intensidad, articulación y carácter.", url: "teoria-11-tempo-dinamica.html" },
-      { nombre: "12 · Signos y cómo leer una partitura", inicial: "12", desc: "Repeticiones, da capo, coda, ornamentos y método de lectura.", url: "teoria-12-signos.html" },
-    ],
-    tablas: [
-      { nombre: "Teclado", inicial: "Tc", desc: "Toca las notas, óyelas y míralas escritas en la pauta.", url: "teclado.html" },
-      { nombre: "Metrónomo", inicial: "Mt", desc: "Tempo, acento del primer tiempo y marcar tempo con el dedo.", url: "metronomo.html" },
-    ],
-    practica: [
-      { id: "musica-notas", nombre: "Leer notas", inicial: "N", desc: "¿Qué nota es? En clave de sol, fa y do, con o sin líneas adicionales.", url: "notas.html", grupo: "Leer y escribir" },
-      { id: "musica-alteraciones", nombre: "Alteraciones", inicial: "♯", desc: "Sostenidos, bemoles y becuadros; notas enarmónicas.", url: "alteraciones.html", grupo: "Leer y escribir" },
-      { id: "musica-figuras", nombre: "Figuras y silencios", inicial: "F", desc: "Nombre, duración y equivalencias.", url: "figuras.html", grupo: "Leer y escribir" },
-      { id: "musica-compases", nombre: "Compases", inicial: "C", desc: "¿Está completo? ¿Qué figura falta? Clasifica el compás.", url: "compases.html", grupo: "Leer y escribir" },
-      { id: "musica-armaduras", nombre: "Armaduras", inicial: "A", desc: "De la armadura a la tonalidad y al revés.", url: "armaduras.html", grupo: "Leer y escribir" },
-      { id: "musica-tonalidades", nombre: "Tonalidades y grados", inicial: "T", desc: "Relativas, nota de cada grado y nombre de los grados.", url: "tonalidades.html", grupo: "Leer y escribir" },
-      { id: "musica-intervalos", nombre: "Intervalos", inicial: "I", desc: "Número y cualidad de intervalos escritos.", url: "intervalos.html", grupo: "Leer y escribir" },
-      { id: "musica-acordes", nombre: "Acordes", inicial: "Ac", desc: "Calidad, nombre e inversión de tríadas.", url: "acordes.html", grupo: "Leer y escribir" },
-      { id: "musica-oido-intervalos", nombre: "Oído · Intervalos", inicial: "Oi", desc: "Escucha dos notas y di qué intervalo forman.", url: "oido-intervalos.html", grupo: "Oído" },
-      { id: "musica-oido-acordes", nombre: "Oído · Acordes", inicial: "Oa", desc: "Mayor, menor, disminuido, aumentado y 7.ª de dominante.", url: "oido-acordes.html", grupo: "Oído" },
-      { id: "musica-oido-escalas", nombre: "Oído · Escalas", inicial: "Oe", desc: "Mayor, menor natural, armónica y melódica.", url: "oido-escalas.html", grupo: "Oído" },
-      { id: "musica-oido-ritmo", nombre: "Oído · Ritmo", inicial: "Or", desc: "Escucha un compás y elige cómo está escrito.", url: "oido-ritmo.html", grupo: "Oído" },
-      { id: "musica-terminos", nombre: "Términos y signos", inicial: "Tm", desc: "Tempo, dinámica, carácter, articulación y repeticiones.", url: "terminos.html", grupo: "Vocabulario" },
-      { id: "musica-test", nombre: "Test", inicial: "Ts", desc: "Preguntas tipo examen de las 12 lecciones, con corrección al momento o simulacro, y repaso de falladas.", url: "test.html", grupo: "Examen" },
+  { id: "musica", nombre: "Música", inicial: "Mu", desc: "Dos cursos: solfeo básico-medio y técnica de canto (voz masculina, canto coral y litúrgico).", url: "musica/",
+    cursos: [
+      { id: "solfeo", nombre: "Solfeo", inicial: "So", desc: "12 lecciones, ejercicios de lectura, ritmo y oído con sonido, teclado, metrónomo y test.", url: "solfeo.html",
+        guias: [
+        { nombre: "1 · El sonido y el pentagrama", inicial: "1", desc: "Cualidades del sonido, nombres de las notas, pentagrama, octavas y teclado.", url: "teoria-01-pentagrama.html" },
+        { nombre: "2 · Las claves", inicial: "2", desc: "Clave de sol, de fa y de do: cómo se lee cada una.", url: "teoria-02-claves.html" },
+        { nombre: "3 · Figuras y silencios", inicial: "3", desc: "Valores, equivalencias, plicas, barras y silencios.", url: "teoria-03-figuras.html" },
+        { nombre: "4 · Compases", inicial: "4", desc: "Pulso, fracción, simples y compuestos, anacrusa.", url: "teoria-04-compases.html" },
+        { nombre: "5 · Puntillo, ligadura y ritmo", inicial: "5", desc: "Puntillo, ligaduras, calderón, síncopa, contratiempo y tresillo.", url: "teoria-05-ritmo.html" },
+        { nombre: "6 · Alteraciones", inicial: "6", desc: "Tono y semitono, ♯ ♭ ♮, enarmonía y escala cromática.", url: "teoria-06-alteraciones.html" },
+        { nombre: "7 · Escala mayor y armaduras", inicial: "7", desc: "Patrón, grados, armaduras y círculo de quintas.", url: "teoria-07-escala-mayor.html" },
+        { nombre: "8 · Escalas menores y modos", inicial: "8", desc: "Natural, armónica, melódica, relativas y modos gregorianos.", url: "teoria-08-escala-menor.html" },
+        { nombre: "9 · Intervalos", inicial: "9", desc: "Número, cualidad, inversión, consonancia y trucos para el oído.", url: "teoria-09-intervalos.html" },
+        { nombre: "10 · Acordes y armonía básica", inicial: "10", desc: "Tríadas, inversiones, cifrado, séptima de dominante y cadencias.", url: "teoria-10-acordes.html" },
+        { nombre: "11 · Tempo, dinámica y carácter", inicial: "11", desc: "Términos de velocidad, intensidad, articulación y carácter.", url: "teoria-11-tempo-dinamica.html" },
+        { nombre: "12 · Signos y cómo leer una partitura", inicial: "12", desc: "Repeticiones, da capo, coda, ornamentos y método de lectura.", url: "teoria-12-signos.html" },
+      ],
+      tablas: [
+        { nombre: "Teclado", inicial: "Tc", desc: "Toca las notas, óyelas y míralas escritas en la pauta.", url: "teclado.html" },
+        { nombre: "Metrónomo", inicial: "Mt", desc: "Tempo, acento del primer tiempo y marcar tempo con el dedo.", url: "metronomo.html" },
+      ],
+      practica: [
+        { id: "musica-notas", nombre: "Leer notas", inicial: "N", desc: "¿Qué nota es? En clave de sol, fa y do, con o sin líneas adicionales.", url: "notas.html", grupo: "Leer y escribir" },
+        { id: "musica-alteraciones", nombre: "Alteraciones", inicial: "♯", desc: "Sostenidos, bemoles y becuadros; notas enarmónicas.", url: "alteraciones.html", grupo: "Leer y escribir" },
+        { id: "musica-figuras", nombre: "Figuras y silencios", inicial: "F", desc: "Nombre, duración y equivalencias.", url: "figuras.html", grupo: "Leer y escribir" },
+        { id: "musica-compases", nombre: "Compases", inicial: "C", desc: "¿Está completo? ¿Qué figura falta? Clasifica el compás.", url: "compases.html", grupo: "Leer y escribir" },
+        { id: "musica-armaduras", nombre: "Armaduras", inicial: "A", desc: "De la armadura a la tonalidad y al revés.", url: "armaduras.html", grupo: "Leer y escribir" },
+        { id: "musica-tonalidades", nombre: "Tonalidades y grados", inicial: "T", desc: "Relativas, nota de cada grado y nombre de los grados.", url: "tonalidades.html", grupo: "Leer y escribir" },
+        { id: "musica-intervalos", nombre: "Intervalos", inicial: "I", desc: "Número y cualidad de intervalos escritos.", url: "intervalos.html", grupo: "Leer y escribir" },
+        { id: "musica-acordes", nombre: "Acordes", inicial: "Ac", desc: "Calidad, nombre e inversión de tríadas.", url: "acordes.html", grupo: "Leer y escribir" },
+        { id: "musica-oido-intervalos", nombre: "Oído · Intervalos", inicial: "Oi", desc: "Escucha dos notas y di qué intervalo forman.", url: "oido-intervalos.html", grupo: "Oído" },
+        { id: "musica-oido-acordes", nombre: "Oído · Acordes", inicial: "Oa", desc: "Mayor, menor, disminuido, aumentado y 7.ª de dominante.", url: "oido-acordes.html", grupo: "Oído" },
+        { id: "musica-oido-escalas", nombre: "Oído · Escalas", inicial: "Oe", desc: "Mayor, menor natural, armónica y melódica.", url: "oido-escalas.html", grupo: "Oído" },
+        { id: "musica-oido-ritmo", nombre: "Oído · Ritmo", inicial: "Or", desc: "Escucha un compás y elige cómo está escrito.", url: "oido-ritmo.html", grupo: "Oído" },
+        { id: "musica-terminos", nombre: "Términos y signos", inicial: "Tm", desc: "Tempo, dinámica, carácter, articulación y repeticiones.", url: "terminos.html", grupo: "Vocabulario" },
+        { id: "musica-test", nombre: "Test", inicial: "Ts", desc: "Preguntas tipo examen de las 12 lecciones, con corrección al momento o simulacro, y repaso de falladas.", url: "test.html", grupo: "Examen" },
+      ]
+      },
+      { id: "canto", nombre: "Técnica de canto", inicial: "Tc", desc: "Respiración, apoyo, emisión, resonancia, registros y afinación para la voz masculina, con calentamientos guiados y canto litúrgico.", url: "canto/",
+        guias: [
+          { nombre: "1 · Cómo se produce la voz", inicial: "1", desc: "Los tres sistemas del instrumento: aire, pliegues vocales y resonadores.", url: "teoria-01-voz.html" },
+          { nombre: "2 · Postura", inicial: "2", desc: "Pies, columna, cuello y mandíbula: la base de una voz libre.", url: "teoria-02-postura.html" },
+          { nombre: "3 · La respiración", inicial: "3", desc: "Respiración costodiafragmática, ciclo de inspiración, pausa y espiración.", url: "teoria-03-respiracion.html" },
+          { nombre: "4 · El apoyo", inicial: "4", desc: "Controlar la salida del aire sin empujar ni apretar la garganta.", url: "teoria-04-apoyo.html" },
+          { nombre: "5 · Emisión y ataque", inicial: "5", desc: "Cómo empezar el sonido: ataque suave, legato y dinámica sin forzar.", url: "teoria-05-emision.html" },
+          { nombre: "6 · Resonancia y colocación", inicial: "6", desc: "Faringe, boca y máscara: brillo y redondez de la voz.", url: "teoria-06-resonancia.html" },
+          { nombre: "7 · Vocales y dicción", inicial: "7", desc: "Vocales puras, consonantes claras y pronunciación del latín eclesiástico.", url: "teoria-07-vocales.html" },
+          { nombre: "8 · Registros y tipo de voz", inicial: "8", desc: "Voz de pecho, mixta y falsete; bajo, barítono y tenor; el pasaje.", url: "teoria-08-registros.html" },
+          { nombre: "9 · Afinación y escucha", inicial: "9", desc: "Por qué se desafina, cómo corregirlo y cómo afinar en coro.", url: "teoria-09-afinacion.html" },
+          { nombre: "10 · El calentamiento", inicial: "10", desc: "Por qué, cuánto y en qué orden; rutinas de 5 y 10 minutos.", url: "teoria-10-calentamiento.html" },
+          { nombre: "11 · Higiene vocal", inicial: "11", desc: "Hidratación, descanso, hábitos que dañan y cuándo ir al médico.", url: "teoria-11-higiene.html" },
+          { nombre: "12 · Canto coral y litúrgico", inicial: "12", desc: "Coro, schola, gregoriano, salmodia, micrófono y acústica de la iglesia.", url: "teoria-12-liturgico.html" },
+          { nombre: "13 · Problemas frecuentes y plan de práctica", inicial: "13", desc: "Síntoma, causa y remedio; un plan de cuatro semanas.", url: "teoria-13-problemas.html" },
+        ],
+        tablas: [
+          { id: "canto-calentamiento", nombre: "Calentamiento guiado", inicial: "Ca", desc: "Rutinas de 5 y 10 minutos con la nota de partida, el piano guía y el cronómetro.", url: "calentamiento.html" },
+          { id: "canto-respiracion", nombre: "Respiración guiada", inicial: "Rg", desc: "Inspira, sostén y espira con un círculo que marca el ritmo; mide cuánto aguantas una «sss».", url: "respiracion.html" },
+          { nombre: "Afinador de voz", inicial: "Af", desc: "Con el micrófono: qué nota cantas y cuántos cents te desvías; y tonos de referencia.", url: "afinador.html" },
+        ],
+        practica: [
+          { id: "canto-latin", nombre: "Pronunciación del latín", inicial: "L", desc: "Cómo se dice cada palabra del canto litúrgico: c, g, sc, gn, ti, j, ae…", url: "latin.html", grupo: "Dicción" },
+          { id: "canto-voces", nombre: "Tipos de voz y tesitura", inicial: "V", desc: "Bajo, barítono y tenor: rangos, registros y cómo se escriben.", url: "voces.html", grupo: "Conocer la voz" },
+          { id: "canto-diagnostico", nombre: "Diagnóstico de problemas", inicial: "D", desc: "Voz cansada, agudos apretados, aire corto…: causa más probable y remedio.", url: "diagnostico.html", grupo: "Conocer la voz" },
+          { id: "canto-oido-altura", nombre: "Oído · Agudo o grave", inicial: "Aa", desc: "Compara dos sonidos: ¿cuál es más agudo?", url: "oido-altura.html", grupo: "Oído y afinación" },
+          { id: "canto-oido-afinacion", nombre: "Oído · ¿Afinado?", inicial: "Af", desc: "Dos notas: ¿la segunda está afinada, baja o alta?", url: "oido-afinacion.html", grupo: "Oído y afinación" },
+          { id: "canto-test", nombre: "Test", inicial: "Ts", desc: "Preguntas tipo examen de las 13 lecciones, con corrección al momento o simulacro, y repaso de falladas.", url: "test.html", grupo: "Examen" },
+        ] },
     ] },
 ];
 
@@ -106,7 +139,7 @@ const ASIGNATURAS = [
 function pintarTarjetas(caja, lista, base) {
   if (!caja || !Array.isArray(lista)) return;
   caja.innerHTML = lista.map((x) => {
-    const ids = x.practica ? x.practica.map((e) => e.id) : x.id && x.id.includes("-") ? [x.id] : [];
+    const ids = x.cursos ? x.cursos.flatMap((c) => c.practica.map((e) => e.id)) : x.practica ? x.practica.map((e) => e.id) : x.id && x.id.includes("-") ? [x.id] : [];
     let n = 0, fallos = 0;
     for (const id of ids) { const p = PROGRESO.de(id); n += p.n; fallos += Object.keys(p.fallos).length; }
     // Solo «hechas» y «por repasar»: el porcentaje de aciertos queda en «Mi progreso»

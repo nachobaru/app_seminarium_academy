@@ -26,11 +26,11 @@
     const f = frec(midi), fin = t0 + Math.max(dur, 0.12);
     const g = c.createGain();
     g.connect(maestro);
-    const parciales = tipo === "piano" ? [[1, 1], [2, 0.42], [3, 0.2], [4, 0.1], [5, 0.05]] : [[1, 1]];
+    const parciales = tipo === "piano" ? [[1, 1], [2, 0.42], [3, 0.2], [4, 0.1], [5, 0.05]] : tipo === "guia" ? [[1, 1], [2, 0.5], [3, 0.25], [4, 0.1]] : [[1, 1]];
     const decaimiento = tipo === "piano" ? Math.min(dur + 0.25, 2.2 - (midi - 48) * 0.012) : dur;
     g.gain.setValueAtTime(0.0001, t0);
     g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
-    g.gain.exponentialRampToValueAtTime(vol * 0.35, t0 + Math.min(0.25, decaimiento * 0.3));
+    g.gain.exponentialRampToValueAtTime(vol * (tipo === "guia" ? 0.8 : 0.35), t0 + Math.min(0.25, decaimiento * 0.3));
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + Math.max(decaimiento, 0.2) + 0.12);
     const fuentes = [];
     for (const [k, a] of parciales) {
