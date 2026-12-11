@@ -1,14 +1,14 @@
 "use strict";
 /* Las 30 preguntas de El Mundo de la Biblia, una por una, para estudiarlas de memoria (estudio.js). Salen de los esquemas
    de este mismo directorio (teoria-t*.html), que a su vez salen de «El Mundo de la Biblia — Esquemas de las 30 preguntas»:
-   no hay contenido fuera de ese documento. Campos: n, tema/tn (tema), titulo, tipo (B breve · D desarrollo), ideas (etq = título
+   no hay contenido fuera de ese documento. Campos: n, tema/tn (tema), titulo (la pregunta tal cual el PDF ISET), tipo (B breve · D desarrollo), ideas (etq = título
    de la idea, t = texto, sub = puntos), clave (frase clave) y tabla (solo P28). Si cambian los esquemas, regenerar. */
 const BIB_PREGUNTAS = [
  {
   "n": 1,
   "tema": "t1",
   "tn": "Tema 1 · Fuentes y métodos",
-  "titulo": "Fuentes del mundo bíblico y cómo contrastarlas",
+  "titulo": "¿Qué fuentes permiten estudiar el mundo bíblico y cómo deben contrastarse para reconstruir su historia?",
   "tipo": "D",
   "ideas": [
    {
@@ -38,7 +38,7 @@ const BIB_PREGUNTAS = [
   "n": 2,
   "tema": "t1",
   "tn": "Tema 1 · Fuentes y métodos",
-  "titulo": "Evidencia, hipótesis e interpretación teológica; estratigrafía",
+  "titulo": "Distinga evidencia arqueológica, hipótesis histórica e interpretación teológica, y explique la utilidad de la estratigrafía.",
   "tipo": "B",
   "ideas": [
    {
@@ -60,7 +60,7 @@ const BIB_PREGUNTAS = [
   "n": 3,
   "tema": "t2",
   "tn": "Tema 2 · Contexto histórico y cultural",
-  "titulo": "Acontecimiento, memoria y relato, con un ejemplo",
+  "titulo": "¿Por qué es necesario distinguir acontecimiento, memoria y relato al estudiar la historia bíblica? Ilústrelo con un ejemplo.",
   "tipo": "D",
   "ideas": [
    {
@@ -86,7 +86,7 @@ const BIB_PREGUNTAS = [
   "n": 4,
   "tema": "t2",
   "tn": "Tema 2 · Contexto histórico y cultural",
-  "titulo": "Etapas del mundo bíblico y dos anacronismos",
+  "titulo": "Ordene las grandes etapas del mundo bíblico e indique dos anacronismos que deben evitarse.",
   "tipo": "B",
   "ideas": [
    {
@@ -120,7 +120,7 @@ const BIB_PREGUNTAS = [
   "n": 5,
   "tema": "t3",
   "tn": "Tema 3 · Geografía del mundo bíblico",
-  "titulo": "Relieve, agua y rutas en la historia de la tierra de Israel",
+  "titulo": "Explique cómo el relieve, el agua y las rutas condicionaron el poblamiento y la historia de la tierra de Israel.",
   "tipo": "D",
   "ideas": [
    {
@@ -146,7 +146,7 @@ const BIB_PREGUNTAS = [
   "n": 6,
   "tema": "t3",
   "tn": "Tema 3 · Geografía del mundo bíblico",
-  "titulo": "Creciente Fértil y corredor siro-palestino",
+  "titulo": "¿Qué designa el Creciente Fértil y por qué fue importante el corredor siro-palestino?",
   "tipo": "B",
   "ideas": [
    {
@@ -168,7 +168,7 @@ const BIB_PREGUNTAS = [
   "n": 7,
   "tema": "t4",
   "tn": "Tema 4 · Egipto y la Biblia",
-  "titulo": "Egipto y el Levante; alcance histórico del éxodo",
+  "titulo": "Describa las relaciones entre Egipto y el Levante y valore críticamente el alcance histórico de las tradiciones del éxodo.",
   "tipo": "D",
   "ideas": [
    {
@@ -198,7 +198,7 @@ const BIB_PREGUNTAS = [
   "n": 8,
   "tema": "t4",
   "tn": "Tema 4 · Egipto y la Biblia",
-  "titulo": "Estela de Merneptah: qué aporta y qué no",
+  "titulo": "¿Qué aporta la estela de Merneptah al conocimiento de los orígenes de Israel y qué no permite afirmar?",
   "tipo": "B",
   "ideas": [
    {
@@ -220,7 +220,7 @@ const BIB_PREGUNTAS = [
   "n": 9,
   "tema": "t5",
   "tn": "Tema 5 · Mesopotamia y los grandes imperios",
-  "titulo": "Asiria, Babilonia y Persia: políticas y consecuencias",
+  "titulo": "Compare las políticas de Asiria, Babilonia y Persia y explique sus consecuencias para Israel y Judá.",
   "tipo": "D",
   "ideas": [
    {
@@ -246,7 +246,7 @@ const BIB_PREGUNTAS = [
   "n": 10,
   "tema": "t5",
   "tn": "Tema 5 · Mesopotamia y los grandes imperios",
-  "titulo": "Creación y diluvio frente a las tradiciones mesopotámicas",
+  "titulo": "¿Cómo deben compararse los relatos bíblicos de creación y diluvio con las tradiciones mesopotámicas?",
   "tipo": "B",
   "ideas": [
    {
@@ -264,7 +264,7 @@ const BIB_PREGUNTAS = [
   "n": 11,
   "tema": "t6",
   "tn": "Tema 6 · Canaán y el mundo siro-palestino",
-  "titulo": "Mosaico cultural de Canaán; continuidad e identidad israelita",
+  "titulo": "Presente el mosaico cultural de Canaán y del mundo siro-palestino y explique la relación entre continuidad cultural e identidad israelita.",
   "tipo": "D",
   "ideas": [
    {
@@ -290,7 +290,7 @@ const BIB_PREGUNTAS = [
   "n": 12,
   "tema": "t6",
   "tn": "Tema 6 · Canaán y el mundo siro-palestino",
-  "titulo": "Textos de Ugarit: aportación y límites",
+  "titulo": "¿Qué aportan los textos de Ugarit al estudio de la Biblia y cuáles son sus límites?",
   "tipo": "B",
   "ideas": [
    {
@@ -312,7 +312,7 @@ const BIB_PREGUNTAS = [
   "n": 13,
   "tema": "t7",
   "tn": "Tema 7 · Orígenes y formación de Israel",
-  "titulo": "Modelos sobre la formación de Israel; poblamiento de las tierras altas",
+  "titulo": "Exponga los principales modelos históricos sobre la formación de Israel y valore la contribución del poblamiento de las tierras altas.",
   "tipo": "D",
   "ideas": [
    {
@@ -338,7 +338,7 @@ const BIB_PREGUNTAS = [
   "n": 14,
   "tema": "t7",
   "tn": "Tema 7 · Orígenes y formación de Israel",
-  "titulo": "Precauciones al estudiar a Saúl, David y Salomón",
+  "titulo": "¿Qué precauciones exige el estudio histórico de Saúl, David y Salomón?",
   "tipo": "B",
   "ideas": [
    {
@@ -360,7 +360,7 @@ const BIB_PREGUNTAS = [
   "n": 15,
   "tema": "t8",
   "tn": "Tema 8 · Monarquía, crisis y exilio",
-  "titulo": "Israel y Judá: diferencias y crisis finales",
+  "titulo": "Explique la diferencia entre Israel y Judá y las principales crisis que condujeron a la desaparición de ambos reinos.",
   "tipo": "D",
   "ideas": [
    {
@@ -386,7 +386,7 @@ const BIB_PREGUNTAS = [
   "n": 16,
   "tema": "t8",
   "tn": "Tema 8 · Monarquía, crisis y exilio",
-  "titulo": "Profetismo, culto y justicia social",
+  "titulo": "¿Qué relación existe entre profetismo, culto y justicia social en el Israel monárquico?",
   "tipo": "B",
   "ideas": [
    {
@@ -407,7 +407,7 @@ const BIB_PREGUNTAS = [
   "n": 17,
   "tema": "t8",
   "tn": "Tema 8 · Monarquía, crisis y exilio",
-  "titulo": "Consecuencias del exilio; deportados y quienes se quedaron",
+  "titulo": "Analice las consecuencias sociales, políticas y religiosas del exilio babilónico y distinga las experiencias de deportados y de quienes permanecieron en Judá.",
   "tipo": "D",
   "ideas": [
    {
@@ -434,7 +434,7 @@ const BIB_PREGUNTAS = [
   "n": 18,
   "tema": "t9",
   "tn": "Tema 9 · Judaísmo postexílico y Segundo Templo",
-  "titulo": "La provincia persa de Yehud y la reconstrucción del templo",
+  "titulo": "¿Qué caracterizó a la provincia persa de Yehud y qué significó la reconstrucción del templo?",
   "tipo": "B",
   "ideas": [
    {
@@ -451,7 +451,7 @@ const BIB_PREGUNTAS = [
   "n": 19,
   "tema": "t9",
   "tn": "Tema 9 · Judaísmo postexílico y Segundo Templo",
-  "titulo": "El judaísmo en el helenismo: de Alejandro a los asmoneos",
+  "titulo": "Explique las transformaciones del judaísmo durante el helenismo, desde Alejandro hasta los asmoneos.",
   "tipo": "D",
   "ideas": [
    {
@@ -473,7 +473,7 @@ const BIB_PREGUNTAS = [
   "n": 20,
   "tema": "t9",
   "tn": "Tema 9 · Judaísmo postexílico y Segundo Templo",
-  "titulo": "Qumrán y la diversidad judía del Segundo Templo",
+  "titulo": "¿Qué enseñan Qumrán y la diversidad de grupos judíos sobre el judaísmo del Segundo Templo?",
   "tipo": "B",
   "ideas": [
    {
@@ -495,7 +495,7 @@ const BIB_PREGUNTAS = [
   "n": 21,
   "tema": "t10",
   "tn": "Tema 10 · Instituciones del mundo bíblico",
-  "titulo": "Casa y parentesco; mujeres, niños y dependientes",
+  "titulo": "Describa la casa y el parentesco en el mundo bíblico y explique la posición de mujeres, niños y personas dependientes.",
   "tipo": "D",
   "ideas": [
    {
@@ -525,7 +525,7 @@ const BIB_PREGUNTAS = [
   "n": 22,
   "tema": "t10",
   "tn": "Tema 10 · Instituciones del mundo bíblico",
-  "titulo": "Agricultura, tributo, deuda y esclavitud",
+  "titulo": "¿Cómo se relacionaban agricultura, tributo, deuda y esclavitud en las sociedades bíblicas?",
   "tipo": "B",
   "ideas": [
    {
@@ -547,7 +547,7 @@ const BIB_PREGUNTAS = [
   "n": 23,
   "tema": "t10",
   "tn": "Tema 10 · Instituciones del mundo bíblico",
-  "titulo": "Templo y sinagoga; sábado, fiestas y peregrinación",
+  "titulo": "Compare templo y sinagoga y explique la función del sábado, las fiestas y la peregrinación.",
   "tipo": "D",
   "ideas": [
    {
@@ -573,7 +573,7 @@ const BIB_PREGUNTAS = [
   "n": 24,
   "tema": "t11",
   "tn": "Tema 11 · El contexto grecorromano",
-  "titulo": "Judea, Galilea y Samaría en tiempos de Jesús; Herodes y Roma",
+  "titulo": "Sitúe políticamente Judea, Galilea y Samaría en tiempos de Jesús y explique el papel de Herodes, sus sucesores y la autoridad romana.",
   "tipo": "D",
   "ideas": [
    {
@@ -599,7 +599,7 @@ const BIB_PREGUNTAS = [
   "n": 25,
   "tema": "t11",
   "tn": "Tema 11 · El contexto grecorromano",
-  "titulo": "Honor y patronazgo: aportación y riesgos",
+  "titulo": "¿Qué aportan los conceptos de honor y patronazgo a la lectura del Nuevo Testamento y qué riesgos presenta su uso?",
   "tipo": "B",
   "ideas": [
    {
@@ -617,7 +617,7 @@ const BIB_PREGUNTAS = [
   "n": 26,
   "tema": "t11",
   "tn": "Tema 11 · El contexto grecorromano",
-  "titulo": "Contexto judío, ciudades y redes: Jesús y las primeras comunidades",
+  "titulo": "Explique cómo el contexto judío, las ciudades del Imperio y las redes de comunicación ayudan a comprender a Jesús y a las primeras comunidades cristianas.",
   "tipo": "D",
   "ideas": [
    {
@@ -639,7 +639,7 @@ const BIB_PREGUNTAS = [
   "n": 27,
   "tema": "t11",
   "tn": "Tema 11 · El contexto grecorromano",
-  "titulo": "La guerra del 66–70 d. C.; por qué el judaísmo no desapareció",
+  "titulo": "¿Qué consecuencias tuvo la guerra del 66-70 d. C. y por qué es incorrecto hablar de la desaparición del judaísmo?",
   "tipo": "B",
   "ideas": [
    {
@@ -660,7 +660,7 @@ const BIB_PREGUNTAS = [
   "n": 28,
   "tema": "t12",
   "tn": "Tema 12 · Arqueología bíblica y fuentes extrabíblicas",
-  "titulo": "Estelas de Merneptah, Mesá y Tel Dan",
+  "titulo": "Compare las estelas de Merneptah, Mesá y Tel Dan: contexto, información histórica y límites de su utilización.",
   "tipo": "D",
   "ideas": [
    {
@@ -683,7 +683,7 @@ const BIB_PREGUNTAS = [
   "n": 29,
   "tema": "t12",
   "tn": "Tema 12 · Arqueología bíblica y fuentes extrabíblicas",
-  "titulo": "La campaña de Senaquerib de 701 a. C.: cómo contrastar las fuentes",
+  "titulo": "¿Cómo debe contrastarse la campaña de Senaquerib de 701 a. C. mediante las fuentes asirias, los textos bíblicos y la arqueología de Judá?",
   "tipo": "D",
   "ideas": [
    {
@@ -714,7 +714,7 @@ const BIB_PREGUNTAS = [
   "n": 30,
   "tema": "t12",
   "tn": "Tema 12 · Arqueología bíblica y fuentes extrabíblicas",
-  "titulo": "Comentario histórico de la inscripción de Pilato",
+  "titulo": "Proponga un comentario histórico de la inscripción de Pilato y explique qué puede aportar al estudio de los relatos de la pasión.",
   "tipo": "D",
   "ideas": [
    {
