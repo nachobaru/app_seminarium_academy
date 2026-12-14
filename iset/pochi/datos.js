@@ -194,7 +194,7 @@ const CONCEPTOS = [
 ];
 
 /* Esquemas por tema: lista de bloques {t, i:[texto o {t, i:[…]}]} */
-const ESQUEMAS = {
+const RESUMENES = {
   1: [
     { t: "Hacia el planteamiento del problema", i: [
       "Es central y creciente en la filosofía moderna y actual (de Descartes a hoy).",
@@ -329,3 +329,97 @@ const DESARROLLO = [
   { t: 3, q: "¿Por qué la relación sujeto-objeto es la característica fundamental? Distingue objeto/cosa y objeto conocido.", g: ["Subyace a todos los demás caracteres.", "Correlación entre realidades distintas; asimetría (el sujeto se inmuta).", "Función subjetual; intersubjetividad.", "Objeto/cosa vs objeto conocido (en la inmanencia del sujeto).", "Subjetualidad y objetividad: dimensiones indisociables."] },
   { t: 3, q: "Explica y valora las nociones provisionales de conocimiento.", g: ["Qué se excluye: realismo ingenuo, idealismo extremo, representación sin precisar.", "Mínimos de toda noción.", "a. objetivación; b. constitución objetiva; c. asunción consciente.", "d. representación simbólica; e. donación de sentido.", "Carácter provisional: se contrastará con las teorías gnoseológicas."] },
 ];
+
+/* Etiquetas para filtrar los conceptos: autores y asuntos (el tema se filtra aparte) */
+const GRUPOS_ETIQUETAS = {
+  "Autores": ["Aristóteles", "Bacon", "Descartes", "Locke", "Hume", "Kant", "Husserl"],
+  "Asuntos": ["Disciplina", "Historia moderna", "Actitud crítica", "Caracteres del conocimiento", "Sujeto y objeto", "Conciencia e intencionalidad", "Nociones de conocimiento", "Corrientes"],
+};
+const ETIQUETAS = {
+  gnoseologia: ["Disciplina"], epistemologia: ["Disciplina"], problema: ["Disciplina", "Historia moderna"],
+  asimilacion: ["Aristóteles", "Nociones de conocimiento"], racionalismo: ["Corrientes", "Kant"],
+  "metodo-ciencia": ["Historia moderna"], perspectivas: ["Corrientes", "Husserl"],
+  "conocer-conocer": ["Actitud crítica"], natural: ["Actitud crítica", "Husserl"], critica: ["Actitud crítica"],
+  funciones: ["Actitud crítica"], purificacion: ["Actitud crítica"], bacon: ["Bacon", "Actitud crítica"],
+  fundamentacion: ["Actitud crítica"], delimitacion: ["Actitud crítica"],
+  "certeza-objetividad": ["Descartes", "Kant", "Actitud crítica"], descartes: ["Descartes", "Actitud crítica"],
+  locke: ["Locke", "Actitud crítica"], innatismo: ["Locke"], hume: ["Hume", "Actitud crítica"], kant: ["Kant", "Actitud crítica"],
+  husserl: ["Husserl", "Actitud crítica", "Corrientes"], retraccion: ["Historia moderna", "Conciencia e intencionalidad"],
+  causalidad: ["Hume", "Historia moderna"], genesis: ["Historia moderna"], representacion: ["Nociones de conocimiento", "Historia moderna"],
+  "punto-cero": ["Actitud crítica"],
+  "actividad-humana": ["Caracteres del conocimiento"], desdoblamiento: ["Caracteres del conocimiento"],
+  "objeto-cosa": ["Sujeto y objeto"], alteridad: ["Caracteres del conocimiento", "Sujeto y objeto"],
+  procesualidad: ["Caracteres del conocimiento"], intencionalidad: ["Caracteres del conocimiento", "Conciencia e intencionalidad", "Husserl"],
+  "conciencia-de": ["Caracteres del conocimiento", "Conciencia e intencionalidad"], noetico: ["Conciencia e intencionalidad", "Husserl"],
+  trascendente: ["Caracteres del conocimiento", "Sujeto y objeto"], constriccion: ["Caracteres del conocimiento", "Sujeto y objeto"],
+  unitario: ["Caracteres del conocimiento", "Aristóteles"], "relacion-so": ["Sujeto y objeto"], subjetual: ["Sujeto y objeto"],
+  "realismo-ingenuo": ["Nociones de conocimiento", "Corrientes"], idealismo: ["Nociones de conocimiento", "Corrientes"],
+  minimos: ["Nociones de conocimiento"], "nocion-a": ["Nociones de conocimiento"], "nocion-simbolica": ["Nociones de conocimiento", "Husserl"],
+};
+
+/* Mapas conceptuales: t texto del nodo, l frase que lo une con su padre, c concepto relacionado (se abre al tocarlo), h hijos */
+const MAPAS = {
+  1: { t: "El problema del conocimiento", c: "problema", h: [
+    { l: "antes de la modernidad es", t: "Un problema subsidiario", h: [
+      { l: "porque se pensaba desde", t: "El ser (pensar ontológico)" },
+      { l: "y conocer era", t: "Asimilar formas", c: "asimilacion" } ] },
+    { l: "con la modernidad es", t: "El punto de partida de la filosofía", h: [
+      { l: "con tres enfoques", t: "Racionalismo, empirismo y síntesis de Kant", c: "racionalismo" },
+      { l: "toma de la ciencia", t: "Su modelo de método", c: "metodo-ciencia", h: [
+        { l: "y se reserva", t: "El «conocer del conocer»", c: "conocer-conocer" } ] } ] },
+    { l: "hoy lo enriquecen", t: "Perspectivas actuales", c: "perspectivas", h: [
+      { l: "", t: "Fenomenología (intencionalidad)", c: "intencionalidad" },
+      { l: "", t: "Filosofías del lenguaje" },
+      { l: "", t: "Sociología del conocimiento" },
+      { l: "", t: "Psicología cognitiva" } ] },
+    { l: "sigue siendo necesaria", t: "La teoría general del conocimiento", c: "gnoseologia", h: [
+      { l: "porque las", t: "Epistemologías particulares", c: "epistemologia", h: [
+        { l: "dan por supuesto", t: "Qué es conocer y qué es objetividad" } ] } ] },
+  ] },
+  2: { t: "La actitud crítica", c: "critica", h: [
+    { l: "es", t: "Conocer del conocer (reflexiva)", c: "conocer-conocer" },
+    { l: "se opone a", t: "La actitud natural", c: "natural", h: [
+      { l: "que", t: "Confía espontáneamente en el conocer" } ] },
+    { l: "tiene tres funciones", t: "Funciones", c: "funciones", h: [
+      { l: "primera", t: "Purificar", c: "purificacion", h: [
+        { l: "lo propio:", t: "Cuarentena, sin suprimir" },
+        { l: "lo ajeno:", t: "Cultura y tradiciones (Bacon: idola)", c: "bacon" } ] },
+      { l: "segunda", t: "Fundamentar", c: "fundamentacion" },
+      { l: "tercera", t: "Delimitar", c: "delimitacion" } ] },
+    { l: "perfiles históricos", t: "Autores", h: [
+      { l: "certeza:", t: "Descartes", c: "descartes", h: [{ l: "mediante", t: "Duda metódica → certeza del yo" }] },
+      { l: "", t: "Locke", c: "locke", h: [{ l: "contra", t: "El innatismo; experiencia", c: "innatismo" }] },
+      { l: "", t: "Hume", c: "hume", h: [{ l: "se queda en", t: "El estadio escéptico" }] },
+      { l: "objetividad:", t: "Kant", c: "kant", h: [{ l: "critica", t: "La razón misma (juez y reo)" }] },
+      { l: "", t: "Husserl", c: "husserl", h: [{ l: "exige", t: "Empezar sin presupuestos" }] } ] },
+    { l: "en la modernidad", t: "Rasgos de fondo", h: [
+      { l: "", t: "Retracción a la conciencia", c: "retraccion" },
+      { l: "", t: "Pérdida de la causalidad ontológica", c: "causalidad" },
+      { l: "", t: "Principio genético", c: "genesis" },
+      { l: "", t: "De la representación al símbolo", c: "representacion" } ] },
+    { l: "como propósito", t: "Punto cero", c: "punto-cero", h: [
+      { l: "pero quedan", t: "Prejuicios → actitud de vigilia" } ] },
+  ] },
+  3: { t: "El conocimiento", c: "gnoseologia", h: [
+    { l: "es una", t: "Actividad humana", c: "actividad-humana", h: [
+      { l: "de un ser", t: "Abierto e inacabado" },
+      { l: "estudiable por", t: "Desdoblamiento reflexivo", c: "desdoblamiento" } ] },
+    { l: "se describe con", t: "Caracteres", h: [
+      { l: "", t: "Alteridad", c: "alteridad" },
+      { l: "", t: "Procesualidad", c: "procesualidad" },
+      { l: "", t: "Intencionalidad", c: "intencionalidad", h: [{ l: "que es", t: "Conciencia de algo", c: "conciencia-de" }] },
+      { l: "", t: "Noético / noemático", c: "noetico" },
+      { l: "", t: "Actividad trascendente", c: "trascendente" },
+      { l: "", t: "Legalidad", c: "constriccion" },
+      { l: "", t: "Carácter unitario", c: "unitario" } ] },
+    { l: "su relación fundamental es", t: "Sujeto–objeto", c: "relacion-so", h: [
+      { l: "se distingue", t: "Objeto/cosa ≠ objeto conocido", c: "objeto-cosa" },
+      { l: "el sujeto ejerce", t: "La función subjetual", c: "subjetual" } ] },
+    { l: "noción provisional", t: "Qué es conocer", h: [
+      { l: "excluye", t: "Realismo ingenuo", c: "realismo-ingenuo" },
+      { l: "excluye", t: "Idealismo extremo", c: "idealismo" },
+      { l: "exige", t: "Cuatro mínimos", c: "minimos" },
+      { l: "ofrece", t: "Nociones a, b, c", c: "nocion-a" },
+      { l: "ofrece", t: "Nociones d, e", c: "nocion-simbolica" } ] },
+  ] },
+};
