@@ -14,3 +14,4 @@ jobs:
       - run: node pruebas/musica.test.js
       - run: node pruebas/canto.test.js
       - run: node pruebas/griego.test.js
+      - run: node pruebas/pochi.test.js

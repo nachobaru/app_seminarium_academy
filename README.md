@@ -17,6 +17,14 @@ https://nachobaru.github.io/app_seminarium_academy/iset/
 - Contenido nuevo: se escribe una sola vez y sale en las dos. En textos que se pintan desde JS, para decir dónde se
   guarda el progreso, usar `${MARCA.aqui}` («en este móvil» / «en este dispositivo»).
 
+## Demo oculta: Teoría del Conocimiento (`iset/pochi/`)
+
+Demostración para el profesor en https://nachobaru.github.io/app_seminarium_academy/iset/pochi/ . No hay ningún enlace desde
+Seminarium ni desde ISET Academy, no está en `sw.js` ni lleva `marca.js` (no cambia la entrada guardada) y tiene `noindex`.
+Temas I-III de Rábade, redactados con palabras propias en `datos.js` (conceptos con posible pregunta y mapa, esquemas,
+cuadros comparativos, test, tarjetas y preguntas de desarrollo). `node pruebas/pochi.test.js` valida los datos y que siga oculta.
+Para publicarla de verdad habría que moverla a su asignatura como las demás.
+
 ## Qué hay
 
 - **Latín** (`latin/`), basado en los ejercicios de un compañero del Seminario. Dos partes:
