@@ -21,8 +21,9 @@ https://nachobaru.github.io/app_seminarium_academy/iset/
 
 Demostración para el profesor en https://nachobaru.github.io/app_seminarium_academy/iset/pochi/ . No hay ningún enlace desde
 Seminarium ni desde ISET Academy, no está en `sw.js` ni lleva `marca.js` (no cambia la entrada guardada) y tiene `noindex`.
-Temas I-III de Rábade, redactados con palabras propias en `datos.js` (conceptos con posible pregunta y mapa, esquemas,
-cuadros comparativos, test, tarjetas y preguntas de desarrollo). `node pruebas/pochi.test.js` valida los datos y que siga oculta.
+Temas I-III de Rábade, redactados con palabras propias en `datos.js`. Menú de inicio con siete secciones: Conceptos (búsqueda y
+etiquetas de tema, autor y asunto), Resúmenes, Mapas conceptuales (árboles con frases de unión, dibujados en SVG desde `MAPAS`),
+Tablas de comparación, Test, Tarjetas y Preguntas de desarrollo. `node pruebas/pochi.test.js` valida los datos y que siga oculta.
 Para publicarla de verdad habría que moverla a su asignatura como las demás.
 
 ## Qué hay
