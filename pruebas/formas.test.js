@@ -136,6 +136,21 @@ prueba("frases de clase: bien formadas", () => {
   assert.deepStrictEqual([...todos].sort(), FRASES_CLASE.map((F) => F.id).sort(), "todas las frases deben estar en un texto");
 });
 
+prueba("frases de clase: árbol de oraciones bien formado", () => {
+  const { analizarFrase } = require("../latin/frases.js");
+  const { FRASES_CLASE, ORACIONES, ORACION_TIPOS, leerOraciones } = require("../latin/frases-clase.js");
+  for (const F of FRASES_CLASE) {
+    assert(ORACIONES[F.id], F.id + ": falta su estructura de oraciones");
+    const n = analizarFrase(F).palabras.length, O = leerOraciones(ORACIONES[F.id]), vistas = new Set();
+    O.forEach((o, k) => {
+      assert(ORACION_TIPOS[o.t], `${F.id}: tipo desconocido ${o.t}`);
+      assert(o.padre === null ? k === 0 : o.padre < k, `${F.id}: la oración ${k} depende de una posterior`);
+      for (const i of o.idx) { assert(i >= 0 && i < n, `${F.id}: palabra ${i} fuera de la frase`); assert(!vistas.has(i), `${F.id}: palabra ${i} en dos oraciones`); vistas.add(i); }
+    });
+    assert.strictEqual(vistas.size, n, `${F.id}: hay palabras sin oración`);
+  }
+});
+
 prueba("traducción guiada: las frases están bien formadas", () => {
   const { FRASES, analizarFrase, leerMorfo } = require("../latin/frases.js");
   const NIVEL = { CD: 1, CI: 1, CN: 1, AT: 1, CC: 1, VOC: 1, AG: 2, AA: 3, INF: 3, V: 1, S: 1 };

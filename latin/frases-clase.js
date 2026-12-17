@@ -212,4 +212,87 @@ const OBRAS_CLASE = [
 ];
 for (const [titulo, , ids] of OBRAS_CLASE) for (const id of ids) FRASES_CLASE.find((F) => F.id === id).obra = titulo;
 
-if (typeof module !== "undefined") module.exports = { FRASES_CLASE, OBRAS_CLASE };
+/* Estructura de cada frase: sus oraciones y de cuál depende cada una (para el árbol de oraciones de analisis.html).
+   Cada oración: «Tipo>padre rangos», separadas por « ; ». Los rangos son posiciones de palabra (desde 0): «0-3,7».
+   El padre es el número de orden de otra oración de la lista (desde 0). En las coordinadas y yuxtapuestas, el padre es
+   la oración con la que se coordinan, y se dibujan a su mismo nivel. Tipos en ORACION_TIPOS. */
+const ORACION_TIPOS = {
+  P: ["Principal", "pri"], Cop: ["Coordinada copulativa", "coo"], Adv: ["Coordinada adversativa", "coo"], Disy: ["Coordinada disyuntiva", "coo"],
+  Yux: ["Yuxtapuesta", "coo"], CausC: ["Coordinada causal (enim)", "coo"], Expl: ["Explicativa (id est)", "coo"],
+  Rel: ["Subordinada de relativo", "adj"], RelS: ["Relativa sustantivada (sin antecedente)", "sus"],
+  Inf: ["Completiva de infinitivo", "sus"], Comp: ["Completiva (ut + subjuntivo)", "sus"], IntInd: ["Interrogativa indirecta", "sus"], ED: ["Estilo directo", "sus"],
+  Fin: ["Subordinada final", "adv"], FinInf: ["Infinitivo final", "adv"], Cond: ["Subordinada condicional", "adv"], Temp: ["Subordinada temporal", "adv"],
+  Caus: ["Subordinada causal", "adv"], Cons: ["Subordinada consecutiva", "adv"], Compar: ["Subordinada comparativa", "adv"],
+  Part: ["Participio concertado", "np"], AA: ["Ablativo absoluto", "np"], Ger: ["Gerundio", "np"],
+};
+const COORDINADAS = new Set(["Cop", "Adv", "Disy", "Yux", "CausC", "Expl"]);
+const ORACIONES = {
+  "clase-puellae-rosis": "P 0-4",
+  "clase-aeterne-conditor": "P 0-2 ; Rel>0 3-6 ; Cop>1 7-10 ; Fin>2 11-13",
+  "clase-praeco-diei": "P 0-9 ; Part>0 10-13",
+  "clase-hoc-excitatus": "P 2-5 ; Part>0 0-1",
+  "clase-hoc-omnis-chorus": "P 0-6",
+  "clase-surgamus-ergo": "P 0-2 ; Yux>0 3-5 ; Cop>1 6-8 ; Yux>2 9-11",
+  "clase-gallo-canente": "P 2-3 ; AA>0 0-1 ; Yux>0 4-6 ; Yux>2 7-9 ; Yux>3 10-12",
+  "clase-iesu-labantes": "P 0-2 ; Cop>0 3-6",
+  "clase-si-respicis": "P 2-3 ; Cond>0 0-1 ; Cop>0 4-6",
+  "clase-tu-lux": "P 0-3 ; Cop>0 4-6",
+  "clase-te-nostra-vox": "P 0-4 ; Cop>0 5-8",
+  "clase-de-genu-ponendo": "P 0-10 ; Rel>0 11-14",
+  "clase-quae-dissensio": "P 0-7",
+  "clase-dominus-dabit": "P 0-3 ; Fin>0 4-6 ; Disy>1 7-13",
+  "clase-nos-vero": "P 0-1,4-19 ; Compar>0 2-3",
+  "clase-differentes-negotia": "Part 0-2 ; Fin>0 3-7",
+  "clase-ceterum-omni-die": "P 0-11 ; Rel>0 12-14",
+  "clase-ieiuniis-stationibus": "P 0-13",
+  "clase-non-enim-oramus": "P 0-3 ; Adv>0 4-6 ; Cop>1 7-11",
+  "clase-deus-creator": "P 0-4 ; Part>0 5-11",
+  "clase-mentesque-fessas": "P 0-2 ; Cop>0 3-5",
+  "clase-grates-peracto": "P 0,4-7,14 ; AA>0 1-3 ; Fin>0 8-11 ; Part>0 12-13",
+  "clase-te-cordis-ima": "P 0-3 ; Yux>0 4-7",
+  "clase-te-diligat": "P 0-3 ; Yux>0 4-7",
+  "clase-ut-cum-profunda": "Fin 0,7-9 ; Temp>0 1-6 ; Cop>0 10-13",
+  "clase-tunc-dixit": "P 0-4 ; ED>0 5-10 ; Cop>1 11-12 ; Cons>2 13-15 ; Cop>3 16-18 ; IntInd>4 19-23",
+  "clase-et-ego-quae": "P 0-1,13-15 ; Rel>0 2,4 ; Inf>1 3,5-7 ; Rel>2 8-12 ; Part>0 16",
+  "clase-crastina-die": "P 0-3",
+  "clase-postulavi-scalam": "P 0-1 ; Cop>0 2-6 ; Yux>1 7-11 ; Part>2 12-15",
+  "clase-angustam-per-quam": "P 0-1 ; Rel>0 2-8",
+  "clase-in-lateribus": "P 0-7",
+  "clase-erant-ibi-gladii": "P 0-6 ; Fin>0 7,16 ; Cond>1 8-10,15 ; Part>2 11-14 ; Cop>1 17-21",
+  "clase-draco-cubans": "P 0-5,7-8 ; Part>0 6 ; Rel>0 9-12 ; Cop>2 13-14 ; Fin>3 15-16",
+  "clase-rorate-caeli": "P 0-2 ; Cop>0 3-6",
+  "clase-ne-irascaris": "P 0-2 ; Yux>0 3-6",
+  "clase-ecce-civitas": "P 0-5",
+  "clase-sion-deserta": "P 0-3 ; Yux>0 4-12 ; Rel>1 13-17",
+  "clase-peccavimus": "P 0 ; Cop>0 1-3,6 ; Compar>1 4-5",
+  "clase-cecidimus-folium": "P 0-1,4 ; Compar>0 2-3 ; Cop>0 5-7,10-11 ; Compar>2 8-9",
+  "clase-abscondisti-faciem": "P 0-4",
+  "clase-allisisti-nos": "P 0-6",
+  "clase-vide-domine": "P 0-4 ; Cop>0 5-6 ; Rel>1 7-9",
+  "clase-emitte-agnum": "P 0-10 ; Fin>0 11-16",
+  "clase-consolamini": "P 0-3 ; Yux>0 4-7",
+  "clase-quare-maerore": "P 0-2 ; Caus>0 3-6",
+  "clase-salvabo-te": "P 0-1 ; Yux>0 2-3 ; CausC>1 4-13",
+  "clase-iesu-rex-admirabilis": "P 0-9",
+  "clase-rex-virtutum": "P 0-12",
+  "clase-cantantibus-organis": "P 2-4 ; AA>0 0-1 ; Part>0 5",
+  "clase-hora-septima": "P 0-8,13-14 ; Expl>0 9-12",
+  "clase-sedet-episcopus": "P 0-1 ; Yux>0 2-10 ; Yux>1 11-13",
+  "clase-et-cum-coeperit": "P 0,7-11 ; Temp>0 1-6 ; Expl>0 12-16 ; Rel>2 17-22 ; Cop>0 23-25",
+  "clase-pange-lingua": "P 0-4 ; Cop>0 5-11 ; IntInd>1 12-14,16 ; Part>2 15",
+  "clase-de-parentis": "P 12-15 ; Part>0 0-5 ; Temp>0 6-11 ; Fin>0 16-19",
+  "clase-hoc-opus": "P 0-5 ; Comp>0 6-11 ; Cop>1 12-15 ; Rel>2 16-18",
+  "clase-quando-venit": "P 6-13 ; Temp>0 0-5 ; Cop>0 14-16,19 ; Part>2 17-18",
+  "clase-adventus-primus": "P 0-3 ; Rel>0 5,8 ; FinInf>1 4,6-7 ; Adv>2 9-11 ; Ger>1 12 ; RelS>4 13-14",
+  "clase-at-nos-secundus": "P 0-3 ; Inf>0 4-6 ; FinInf>0 7-9 ; Cop>2 10-12",
+};
+/* «P 0-3 ; Rel>0 5,8» → [{ t: "P", padre: null, idx: [0,1,2,3] }, { t: "Rel", padre: 0, idx: [5,8] }] */
+function leerOraciones(s) {
+  return s.split(" ; ").map((o) => {
+    const [cab, rangos] = o.split(" "), [t, padre] = cab.split(">");
+    const idx = rangos.split(",").flatMap((r) => { const [a, b = a] = r.split("-").map(Number); return Array.from({ length: b - a + 1 }, (_, k) => a + k); });
+    return { t, padre: padre === undefined ? null : Number(padre), idx };
+  });
+}
+
+if (typeof module !== "undefined") module.exports = { FRASES_CLASE, OBRAS_CLASE, ORACIONES, ORACION_TIPOS, COORDINADAS, leerOraciones };
