@@ -102,7 +102,8 @@
       const nom = FN[g.f] + (g.sub ? " de " + g.sub : "");
       return `<tr><th>${ok ? "✓" : "✗"} <span class="lat">${esc(g.texto)}</span></th><td>${esc(nom)}${ok ? "" : `<span class="t-mal">Tú: ${tuyas.map((x) => (x ? FN[x] : "sin marcar")).join(" / ")}</span>`}</td></tr>`;
     }).join("");
-    return `<div class="tabla ancha"><table class="usos"><caption>Sintaxis</caption>${filas}</table></div>`;
+    const esquema = typeof ESQUEMA !== "undefined" ? `<div class="lab" style="margin-top:12px">Esquema</div>${ESQUEMA.sintaxis(S.F)}` : "";
+    return `<div class="tabla ancha"><table class="usos"><caption>Sintaxis</caption>${filas}</table></div>${esquema}`;
   }
   function corrTrad(S, conAuto) {
     return `<div class="caja"><p><b>Traducción:</b> «${esc(S.F.es)}»</p>${S.F.propuesta ? `<p class="suave">Esta traducción es una propuesta: no es literalmente la de tus apuntes de clase.</p>` : ""}${S.t ? `<p>Tú: «${esc(S.t)}»</p>` : `<p class="t-mal">No escribiste traducción.</p>`}${S.F.nota ? `<p class="suave">${esc(S.F.nota)}</p>` : ""}${
@@ -194,7 +195,7 @@
       <section class="panel" id="progreso" hidden><h3>Mi progreso</h3><div id="progreso-in"></div></section>`;
     barra.innerHTML = `<div class="in"><button type="button" id="b-pista">Pista</button><button type="button" id="b-saltar">Otra frase</button><button type="button" class="principal" id="b-principal">Comprobar</button></div>`;
     const repaso = () => est.seccion === "repaso";
-    if (new URLSearchParams(location.search).get("f")) { const e = document.querySelector(".enlace-teoria"); if (e) e.insertAdjacentHTML("afterbegin", `<a href="frases-clase.html">← Elegir otra frase de clase</a> · `); }
+    if (new URLSearchParams(location.search).get("f")) { const e = document.querySelector(".enlace-teoria"); if (e) e.insertAdjacentHTML("afterbegin", `<a href="frases-clase.html">← Elegir otra frase de clase</a> · <a href="analisis.html?f=${encodeURIComponent(new URLSearchParams(location.search).get("f"))}">Ver el análisis en esquema</a> · `); }
     function bolsa() {
       if (repaso()) { const fa = PROGRESO.de(ID).fallos; return TODAS.filter((F) => fa[F.id]); }
       return TODAS.filter((F) => !est.niveles.length || est.niveles.includes(String(F.n)));

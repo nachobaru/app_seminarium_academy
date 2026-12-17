@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
 <link rel="apple-touch-icon" href="../icono-180.png">
 <link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../comun/estilo.css?v=23">
+<link rel="stylesheet" href="../comun/estilo.css?v=25">
 </head>
 <body>
 <header class="top"><a class="volver-a" href="./"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver a <b>Latín</b></span></a><div class="top-in">
@@ -29,19 +29,19 @@
   </div>
 </div></header>
 <main>
-<p class="suave" style="margin-top:0">Toca una frase para analizarla (morfología, sintaxis y traducción). Las marcadas con ✗ son las que tienes por repasar.</p>
+<p class="suave" style="margin-top:0">Toca una frase para ver su análisis en esquema (sintaxis por colores, morfología y traducción); desde ahí puedes practicarla. Las marcadas con ✗ son las que tienes por repasar.</p>
 <div id="lista-obras"></div>
 </main>
 <script src="../comun/tema.js?v=17"></script>
 <script src="../comun/progreso.js?v=17"></script>
 <script src="frases.js?v=18"></script>
-<script src="frases-clase.js?v=19"></script>
+<script src="frases-clase.js?v=20"></script>
 <script>
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fallos = PROGRESO.de("latin-completo").fallos || {};
   document.getElementById("lista-obras").innerHTML = OBRAS_CLASE.map(([titulo, desc, ids]) => `<h2 class="titulo-seccion">${esc(titulo)}</h2><p class="suave" style="margin-top:0">${esc(desc)}</p><div class="tarjetas">${ids.map((id) => {
     const F = FRASES_CLASE.find((x) => x.id === id), texto = F.la.split(" ").map((t) => t.replace(/\/[A-Z]+(\.[^,.;?!]*)?/, "")).join(" ");
-    return `<a class="tarjeta" href="completo.html?f=${id}"><div><h2 class="lat">${esc(texto)}</h2>${fallos[id] ? '<span class="avance">✗ por repasar</span>' : ""}</div><span class="flecha" aria-hidden="true">›</span></a>`;
+    return `<a class="tarjeta" href="analisis.html?f=${id}"><div><h2 class="lat">${esc(texto)}</h2>${fallos[id] ? '<span class="avance">✗ por repasar</span>' : ""}</div><span class="flecha" aria-hidden="true">›</span></a>`;
   }).join("")}</div>`).join("");
 </script>
 <script src="../comun/registro-sw.js?v=17" data-sw="../sw.js"></script>
