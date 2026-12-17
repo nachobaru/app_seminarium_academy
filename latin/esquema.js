@@ -45,11 +45,33 @@ const ESQUEMA = (function () {
     }).join("")}</div>`;
   }
 
+  /* Árbol de oraciones: principal arriba, subordinadas colgando de la oración de la que dependen,
+     coordinadas y yuxtapuestas al mismo nivel que aquella con la que se coordinan. */
+  function arbol(F, A) {
+    if (typeof ORACIONES === "undefined" || !ORACIONES[F.id]) return "";
+    const O = leerOraciones(ORACIONES[F.id]);
+    const efectivo = (k) => { const o = O[k]; if (o.padre === null) return null; return COORDINADAS.has(o.t) ? efectivo(o.padre) : o.padre; };
+    const hijos = (p) => O.map((o, k) => k).filter((k) => efectivo(k) === p);
+    const verbo = (o) => { const i = o.idx.find((i) => A.palabras[i].f === "V"); return i === undefined ? null : A.palabras[i].w; };
+    const texto = (o) => o.idx.map((i, j) => `${j && i !== o.idx[j - 1] + 1 ? "<span class=\"or-salto\">…</span> " : ""}${A.palabras[i].f === "V" ? `<b>${esc(A.palabras[i].w)}</b>` : esc(A.palabras[i].w)}`).join(" ");
+    const nodo = (k) => {
+      const o = O[k], [nom, tipo] = ORACION_TIPOS[o.t], h = hijos(k);
+      let rel = "";
+      if (o.padre !== null) { const v = verbo(O[o.padre]); if (v) rel = COORDINADAS.has(o.t) ? `coordinada con «${esc(v)}»` : `depende de «${esc(v)}»`; }
+      return `<li><div class="or-caja or-${tipo}"><span class="or-tipo">${esc(nom)}</span>${rel ? `<span class="or-rel">${rel}</span>` : ""}<p class="lat">${texto(o)}</p></div>${h.length ? `<ul>${h.map(nodo).join("")}</ul>` : ""}</li>`;
+    };
+    const tipos = [["pri", "Principal"], ["coo", "Coordinada o yuxtapuesta"], ["sus", "Sustantiva"], ["adj", "De relativo"], ["adv", "Adverbial"], ["np", "Participio, gerundio, abl. abs."]]
+      .filter(([t]) => O.some((o) => ORACION_TIPOS[o.t][1] === t));
+    return `<ul class="or-arbol">${hijos(null).map(nodo).join("")}</ul>${tipos.length > 1 ? `<p class="es-leyenda">${tipos.map(([t, n]) => `<span class="or-${t}"><i></i>${n}</span>`).join("")}</p>` : ""}`;
+  }
+
   /* Análisis completo para leer: sintaxis, morfología, traducción y notas */
   function completo(F) {
     const A = analizarFrase(F), M = F.mo.map(leerMorfo);
-    return `<section class="es"><h2 class="titulo-seccion">Sintaxis</h2>${sintaxis(F, A, M)}
-      <h2 class="titulo-seccion">Morfología</h2>${morfologia(A, M)}
+    const or = arbol(F, A);
+    return `<section class="es"><h2 class="titulo-seccion">Morfología</h2>${morfologia(A, M)}
+      <h2 class="titulo-seccion">Sintaxis</h2>${sintaxis(F, A, M)}
+      ${or ? `<h2 class="titulo-seccion">Oraciones</h2>${or}` : ""}
       <h2 class="titulo-seccion">Traducción</h2><div class="caja"><p>«${esc(F.es)}»</p>${F.propuesta ? `<p class="suave">Traducción propuesta: no es literalmente la de los apuntes de clase.</p>` : ""}</div>
       ${F.nota ? `<h2 class="titulo-seccion">Fíjate en</h2><div class="caja"><ul class="es-notas">${F.nota.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚ])/).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</section>`;
   }
