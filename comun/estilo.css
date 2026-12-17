@@ -545,3 +545,9 @@ a.ch[aria-current=true] .gen { color: rgba(255, 255, 255, .82); }
 .or-caja p { margin: 4px 0 0; font: 1.2rem/1.35 var(--serif); color: var(--tinta); }
 .or-caja p b { color: var(--c); }
 .or-salto { color: var(--suave); }
+
+/* Pestañas de cada asignatura (Teoría / Práctica): barra fija arriba, un solo grupo de tarjetas a la vez */
+.pestanas-materia { margin: 0 0 14px; }
+.pestanas-materia button { font: 600 1rem var(--serif); padding: 10px 0; }
+.pestanas-materia button:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+[data-pestana][hidden] { display: none; }

@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../icono-32.png">
 <link rel="apple-touch-icon" href="../../icono-180.png">
 <link rel="preload" href="../../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../comun/estilo.css?v=26">
+<link rel="stylesheet" href="../../comun/estilo.css?v=27">
 <link rel="stylesheet" href="../musica.css?v=1">
 <link rel="stylesheet" href="canto.css?v=1">
 </head>
@@ -41,14 +41,16 @@
 <li><b>Lecciones 10–11</b> (calentamiento e higiene vocal): hábitos para toda la semana.</li>
 <li><b>Lecciones 12–13</b> (canto litúrgico, problemas y plan) → «Diagnóstico de problemas» y el <b>Test</b>.</li>
 <li>Practica <b>diez minutos cada día</b>: mejor poco y siempre que mucho de golpe. Es una guía de estudio, no sustituye a un profesor ni a un médico.</li></ol></details>
-<h2 class="titulo-seccion" id="teoria" style="margin-top:14px">Teoría · Lecciones</h2>
+<section id="teoria" data-pestana="Teoría">
 <section id="favoritos" hidden></section>
 <div class="tarjetas" id="guias"></div>
-<h2 class="titulo-seccion" id="herramientas">Herramientas</h2>
+</section>
+<section id="practica" data-pestana="Práctica">
+<div class="lab">Herramientas</div>
 <div class="tarjetas" id="tablas-lista"></div>
-<h2 class="titulo-seccion" id="practica">Práctica</h2>
 <p class="suave" style="margin-top:0">Preguntas con corrección y explicación; lo que falles vuelve en «Repasar fallos». Tu progreso se guarda en este móvil.</p>
 <div id="practica-grupos"></div>
+</section>
 </main>
 <script src="../../comun/tema.js?v=17"></script>
 <script src="../../comun/progreso.js?v=17"></script>
@@ -63,6 +65,7 @@
   document.getElementById("practica-grupos").innerHTML = grupos.map((g, i) => '<div class="lab">' + g + '</div><div class="tarjetas" id="pr-' + i + '"></div>').join("");
   grupos.forEach((g, i) => pintarTarjetas(document.getElementById("pr-" + i), ca.practica.filter((e) => e.grupo === g), ""));
 </script>
+<script src="../../comun/pestanas.js?v=1"></script>
 <script src="../../comun/registro-sw.js?v=17" data-sw="../../sw.js"></script>
 </body>
 </html>
