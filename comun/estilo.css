@@ -726,3 +726,11 @@ dialog.buscador::backdrop { background: rgb(20 10 8 / .45); }
   .lista-simple .fl { flex: none; color: var(--oro); font-size: 1.3rem; }
 }
 @media (min-width: 1000px) and (max-width: 1299px) { .lista-simple { grid-template-columns: 1fr; } .lista-simple li:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid var(--borde); } }
+
+/* Guías de teoría en el ordenador: apartados abiertos, con el título pegado a su texto */
+@media (min-width: 1000px) {
+  .teoria .apartado > summary { padding: 4px 0; }
+  .teoria .apartado > summary h2 { margin: 6px 0 4px; }
+  .apartado > .cuerpo > :first-child { margin-top: 2px; }
+  .apartado > .cuerpo { padding-bottom: 14px; }
+}

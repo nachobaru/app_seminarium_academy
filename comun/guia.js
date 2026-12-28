@@ -105,10 +105,21 @@
     const ir = ev.target.closest("[data-ir]");
     if (ir) { const a = apartados.find((x) => x.id === ir.dataset.ir); a.d.open = true; movil.open = false; return; }
     const todo = ev.target.closest("[data-todo]");
-    if (todo) { for (const a of apartados) a.d.open = todo.dataset.todo === "abrir"; movil.open = false; alMoverse(); return; }
+    if (todo) {
+      for (const a of apartados) a.d.open = todo.dataset.todo === "abrir"; movil.open = false; alMoverse();
+      if (PC.matches) { try { localStorage.setItem(CLAVE_PC, todo.dataset.todo === "abrir" ? "abiertos" : "cerrados"); } catch (e) { /* nada */ } }
+      return;
+    }
     if (ev.target.closest(".arriba")) window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
   for (const a of apartados) a.d.addEventListener("toggle", () => { alMoverse(); pintarTodos(); });
+
+  // En el ordenador los apartados salen abiertos (se lee como un documento); «Plegar todos» lo recuerda en este dispositivo.
+  // En el móvil siguen cerrados de primeras, para buscar rápido.
+  const PC = matchMedia("(min-width: 1000px)"), CLAVE_PC = "academia.teoria.pc";
+  let pref = null;
+  try { pref = localStorage.getItem(CLAVE_PC); } catch (e) { /* nada */ }
+  if (PC.matches && pref !== "cerrados") for (const a of apartados) a.d.open = true;
 
   pintarFavs();
   pintarTodos();
