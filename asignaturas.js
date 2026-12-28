@@ -153,16 +153,36 @@ const ASIGNATURAS = [
     ] },
 ];
 
-/* Pinta tarjetas con el avance guardado en este móvil */
+/* Pinta tarjetas con el avance guardado en este móvil. En el ordenador (CSS, desde 1000 px) las tarjetas se sustituyen por una
+   tabla (ejercicios: hechas, aciertos y fallos por repasar) o un listado (teoría y cursos), que se pintan aquí mismo. */
 function pintarTarjetas(caja, lista, base) {
   if (!caja || !Array.isArray(lista)) return;
-  caja.innerHTML = lista.map((x) => {
-    const ids = x.cursos ? x.cursos.flatMap((c) => c.practica.map((e) => e.id)) : x.practica ? x.practica.map((e) => e.id) : x.id && x.id.includes("-") ? [x.id] : [];
-    let n = 0, fallos = 0;
-    for (const id of ids) { const p = PROGRESO.de(id); n += p.n; fallos += Object.keys(p.fallos).length; }
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const idsDe = (x) => x.cursos ? x.cursos.flatMap((c) => c.practica.map((e) => e.id)) : x.practica ? x.practica.map((e) => e.id) : x.id && x.id.includes("-") ? [x.id] : [];
+  const filas = lista.map((x) => {
+    let n = 0, ok = 0, fallos = 0;
+    const ids = idsDe(x);
+    for (const id of ids) { const p = PROGRESO.de(id); n += p.n; ok += p.ok; fallos += Object.keys(p.fallos).length; }
+    return { x, n, ok, fallos, ids };
+  });
+  caja.innerHTML = filas.map(({ x, n, fallos }) => {
     // Solo «hechas» y «por repasar»: el porcentaje de aciertos queda en «Mi progreso»
     const avance = n ? `${n} hecha${n > 1 ? "s" : ""}${fallos ? ` · ${fallos} por repasar` : ""}` : "";
     return `<a class="tarjeta" href="${base}${x.url}"><div><h2>${x.nombre}</h2><p>${x.desc}</p>${
       avance ? `<span class="avance">${avance}</span>` : ""}</div><span class="flecha" aria-hidden="true">›</span></a>`;
   }).join("");
+  // Versión de ordenador: solo en las listas de una asignatura (no en la portada, que tiene su propio panel)
+  const antes = caja.nextElementSibling;
+  if (antes && antes.classList.contains("lista-pc")) antes.remove();
+  if (!/^(guias|tablas-lista|practica-lista|cursos|pr-\d+)$/.test(caja.id)) return;
+  const tabla = /^(practica-lista|pr-\d+)$/.test(caja.id);
+  const cuerpo = tabla
+    ? `<table class="tabla-pc"><thead><tr><th scope="col">Ejercicio</th><th scope="col" class="num">Hechas</th><th scope="col">Aciertos</th><th scope="col" class="num">Por repasar</th></tr></thead><tbody>${
+      filas.map(({ x, n, ok, fallos }) => { const pc = n ? Math.round((100 * ok) / n) : 0;
+        return `<tr><td><a href="${base}${x.url}"><b>${esc(x.nombre)}</b></a><small>${esc(x.desc)}</small></td><td class="num">${n || "–"}</td>`
+          + `<td>${n ? `<span class="barra-pc"><i style="width:${pc}%"></i></span><span class="pc">${pc} %</span>` : "–"}</td><td class="num${fallos ? " pend" : ""}">${fallos || "–"}</td></tr>`; }).join("")}</tbody></table>`
+    : `<ul class="lista-simple">${filas.map(({ x, n, fallos }) => { const av = n ? `${n} hecha${n > 1 ? "s" : ""}${fallos ? ` · <span class="pend">${fallos} por repasar</span>` : ""}` : "";
+        return `<li><a href="${base}${x.url}"><span class="t"><b>${esc(x.nombre)}</b><small>${esc(x.desc)}</small></span>${av ? `<span class="av">${av}</span>` : ""}<span class="fl" aria-hidden="true">›</span></a></li>`; }).join("")}</ul>`;
+  caja.classList.add("con-lista");
+  caja.insertAdjacentHTML("afterend", `<div class="lista-pc">${cuerpo}</div>`);
 }

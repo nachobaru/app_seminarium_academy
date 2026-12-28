@@ -9,13 +9,13 @@
   // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
   try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
 </script>
-<script src="../comun/marca.js?v=22"></script>
+<script src="../comun/marca.js?v=23"></script>
 <meta name="description" content="Curso de introducción al griego antiguo desde cero: alfabeto, sonidos, palabras, artículo, nombres, verbos y primeras frases.">
 <title>Griego · Academia</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../icono-32.png">
 <link rel="apple-touch-icon" href="../icono-180.png">
 <link rel="preload" href="../fuentes/eb-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../comun/estilo.css?v=33">
+<link rel="stylesheet" href="../comun/estilo.css?v=34">
 <link rel="stylesheet" href="griego.css?v=1">
 </head>
 <body>
@@ -48,7 +48,7 @@
 <script src="../comun/tema.js?v=17"></script>
 <script src="../comun/progreso.js?v=18"></script>
 <script src="../comun/atajos.js?v=1"></script>
-<script src="../asignaturas.js?v=25"></script>
+<script src="../asignaturas.js?v=26"></script>
 <script src="../comun/favoritos.js?v=17"></script>
 <script>
   pintarFavoritos(document.getElementById("favoritos"), "griego");
@@ -56,7 +56,7 @@
   pintarTarjetas(document.getElementById("guias"), gr.guias, "");
   pintarTarjetas(document.getElementById("practica-lista"), gr.practica, "");
 </script>
-<script src="../comun/pestanas.js?v=1"></script>
+<script src="../comun/pestanas.js?v=2"></script>
 <script src="../comun/registro-sw.js?v=17" data-sw="../sw.js"></script>
 </body>
 </html>

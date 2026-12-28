@@ -60,7 +60,7 @@ const MARCA = (function () {
       if (mq.matches && !cargado && script) {
         cargado = true;
         const s = document.createElement("script");
-        s.src = base + "comun/shell.js?v=3";
+        s.src = base + "comun/shell.js?v=4";
         document.head.appendChild(s);
       }
     };

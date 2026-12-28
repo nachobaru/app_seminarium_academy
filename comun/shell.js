@@ -164,7 +164,7 @@
   function cuando() {
     if (typeof ASIGNATURAS !== "undefined") return arrancar();
     const s = document.createElement("script");
-    s.src = BASE + "asignaturas.js?v=25";
+    s.src = BASE + "asignaturas.js?v=26";
     s.onload = arrancar;
     document.head.appendChild(s);
   }
