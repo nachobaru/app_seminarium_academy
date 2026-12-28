@@ -14,8 +14,16 @@
     const b = document.createElement("button");
     b.type = "button";
     b.setAttribute("role", "tab");
-    b.textContent = p.dataset.pestana;
+    // Número de páginas o ejercicios de cada pestaña (se ve en el ordenador)
+    const total = p.querySelectorAll("a.tarjeta").length;
+    b.innerHTML = `${p.dataset.pestana}${total ? ` <span class="n-pestana">${total}</span>` : ""}`;
     b.addEventListener("click", () => { mostrar(i); const m = leer(); m[ruta] = i; try { localStorage.setItem(clave, JSON.stringify(m)); } catch (e) { /* nada */ } });
+    b.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      const j = (i + d + paneles.length) % paneles.length;
+      botones[j].click(); botones[j].focus(); e.preventDefault();
+    });
     barra.appendChild(b);
     return b;
   });
