@@ -121,9 +121,9 @@
     aside.setAttribute("aria-label", "Tu progreso en este ejercicio");
     document.body.appendChild(aside);
     document.documentElement.classList.add("con-panel");
-    // Consulta rápida: la teoría de la misma asignatura, en pestaña nueva para no perder el ejercicio
+    // Consulta rápida: la teoría de la misma asignatura, en el cajón lateral (construirCajon) para no perder el ejercicio
     const guias = todo.filter((x) => x.asig === actual.asig && x.curso === actual.curso && x.rot === "Teoría");
-    const consulta = guias.length ? `<h5>Consulta rápida</h5><ul class="sd-lista">${guias.slice(0, 14).map((x) => `<li><a href="${new URL(x.u, BASE).pathname}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`).join("")}</ul><p class="sd-suave">Se abre en otra pestaña.</p>` : "";
+    const consulta = guias.length ? `<h5>Consulta rápida</h5><ul class="sd-lista">${guias.slice(0, 14).map((x) => `<li><a href="${new URL(x.u, BASE).pathname}" data-guia="${esc(x.u)}">${esc(x.t)}</a></li>`).join("")}</ul><p class="sd-suave">Se abre aquí al lado (<kbd>T</kbd>). Con Ctrl+clic, en otra pestaña.</p>` : "";
     const pintar = () => {
       const p = PROGRESO.de(actual.id), pc = p.n ? Math.round((100 * p.ok) / p.n) : 0, nf = Object.keys(p.fallos).length;
       aside.innerHTML = `<h5>${esc(actual.t)}</h5>
@@ -135,6 +135,7 @@
         <div class="sd-fila"><span>Comprobar / siguiente</span><kbd>Intro</kbd></div>
         <div class="sd-fila"><span>Elegir opción</span><kbd>1</kbd><kbd>4</kbd></div>
         <div class="sd-fila"><span>Desde la traducción</span><kbd>Ctrl</kbd><kbd>Intro</kbd></div>
+        <div class="sd-fila"><span>Consultar teoría</span><kbd>T</kbd></div>
         <div class="sd-fila"><span>Buscar</span><kbd>Ctrl</kbd><kbd>K</kbd></div>
         ${consulta}`;
     };
@@ -143,6 +144,54 @@
     PROGRESO.anotar = function () { const r = orig.apply(this, arguments); pintar(); return r; };
     const origB = PROGRESO.borrar;
     PROGRESO.borrar = function () { const r = origB.apply(this, arguments); pintar(); return r; };
+  }
+
+  /* ---- Cajón de consulta: la guía de teoría al lado del ejercicio, sin salir de él ---- */
+  function construirCajon(actual, todo) {
+    if (!actual || actual.rot !== "Práctica" || !document.querySelector(".acciones")) return;
+    const guias = todo.filter((x) => x.asig === actual.asig && x.curso === actual.curso && x.rot === "Teoría");
+    if (!guias.length) return;
+    const cajon = document.createElement("aside");
+    cajon.className = "shell-cajon";
+    cajon.hidden = true;
+    cajon.setAttribute("aria-label", "Consulta de teoría");
+    cajon.innerHTML = `<header><select id="cj-sel" aria-label="Guía">${guias.map((x) => `<option value="${esc(x.u)}">${esc(x.t)}</option>`).join("")}</select>
+      <a id="cj-ext" target="_blank" rel="noopener">Abrir en pestaña</a><button type="button" id="cj-x" aria-label="Cerrar la consulta">✕</button></header><iframe title="Guía de teoría"></iframe>`;
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "btn-consulta";
+    boton.innerHTML = 'Consultar teoría <kbd>T</kbd>';
+    document.body.append(cajon, boton);
+    const sel = cajon.querySelector("#cj-sel"), marco = cajon.querySelector("iframe"), ext = cajon.querySelector("#cj-ext");
+    const clave = "academia.cajon." + actual.asig.id;
+    const poner = (u) => {
+      const url = new URL(u, BASE).href;
+      sel.value = u; ext.href = url;
+      if (marco.dataset.u !== u) { marco.src = url; marco.dataset.u = u; }
+      try { sessionStorage.setItem(clave, u); } catch (e) { /* nada */ }
+    };
+    const abrir = (u) => {
+      let ini = u;
+      try { ini = ini || sessionStorage.getItem(clave); } catch (e) { /* nada */ }
+      poner(guias.some((x) => x.u === ini) ? ini : guias[0].u);
+      cajon.hidden = false;
+      document.documentElement.classList.add("con-cajon");
+      boton.hidden = true;
+    };
+    const cerrar = () => { cajon.hidden = true; document.documentElement.classList.remove("con-cajon"); boton.hidden = false; boton.focus(); };
+    boton.addEventListener("click", () => abrir());
+    cajon.querySelector("#cj-x").addEventListener("click", cerrar);
+    sel.addEventListener("change", () => poner(sel.value));
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest("a[data-guia]");
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      e.preventDefault(); abrir(a.dataset.guia);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, textarea, select, [contenteditable]")) return;
+      if (e.key === "Escape" && !cajon.hidden) { cerrar(); return; }
+      if (e.key.toLowerCase() === "t") { e.preventDefault(); if (cajon.hidden) abrir(); else cerrar(); }
+    });
   }
 
   /* ---- Recordar la última página de estudio ---- */
@@ -159,6 +208,7 @@
     if (esInicio) document.body.classList.add("es-inicio");
     const actual = construirLateral(todo);
     construirPanel(actual, todo);
+    construirCajon(actual, todo);
     recordar(todo);
   }
   function cuando() {
