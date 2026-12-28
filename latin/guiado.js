@@ -327,5 +327,10 @@
   $("b-solucion").addEventListener("click", solucion);
   $("b-saltar").addEventListener("click", () => { siguiente(); window.scrollTo(0, 0); });
   $("b-principal").addEventListener("click", () => { if (est.hecho) { siguiente(); window.scrollTo(0, 0); } else if (est.pasos[est.k].t === "trad") comprobarTrad(); });
+  // En el ordenador: Intro pasa a la siguiente frase cuando ya está resuelta (Ctrl+Intro, desde comun/atajos.js, comprueba la traducción)
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Enter" || ev.ctrlKey || ev.metaKey || !est.hecho || est.seccion === "progreso" || ev.target.closest?.("textarea, input, select, summary, button")) return;
+    ev.preventDefault(); $("b-principal").click();
+  });
   siguiente();
 })();

@@ -50,6 +50,23 @@ const MARCA = (function () {
       document.title = document.title.replace(/ · Academia$/, " · ISET Academy");
     });
   }
+  /* Escritorio (1000 px o más): marco con barra lateral, buscador y panel (comun/shell.js). Se activa también si se ensancha la ventana.
+     La demo oculta de Teoría del Conocimiento (iset/pochi) tiene su propio diseño. */
+  if (!/\/iset\/pochi\//.test(location.pathname)) {
+    const mq = matchMedia("(min-width: 1000px)");
+    let cargado = false;
+    const pc = () => {
+      raiz.classList.toggle("pc", mq.matches);
+      if (mq.matches && !cargado && script) {
+        cargado = true;
+        const s = document.createElement("script");
+        s.src = base + "comun/shell.js?v=2";
+        document.head.appendChild(s);
+      }
+    };
+    pc();
+    mq.addEventListener("change", pc);
+  }
   return {
     iset,
     nombre: iset ? "ISET Academy" : "Academia",
