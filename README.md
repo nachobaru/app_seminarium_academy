@@ -33,7 +33,7 @@ respuesta, Redactar en tres niveles, vocabulario por contrastes y simulacro en p
 
 - El repositorio y la web son públicos, así que el contenido va cifrado (`contenido.cifrado.json`, AES-GCM). **No subir nunca el
   contenido sin cifrar ni la clave**, tampoco en commits, pruebas o descripciones de PR.
-- La clave se escribe una vez por dispositivo («Asignatura con clave», al pie de la portada) y queda en `academia.clave`. Sin ella
+- La clave se escribe una vez por dispositivo (se llega con cinco toques seguidos en el escudo de la portada, que no lo anuncia) y queda en `academia.clave`. Sin ella
   la asignatura no aparece en ninguna lista (`asignaturas.js`), y en ISET Academy no sale nunca.
 - Cambiar el contenido: editar el `contenido.json` privado y `CLAVE=… node herramientas/cifrar.js ruta/contenido.json`, que además
   comprueba que las palabras exigidas en cada ficha están en su respuesta modelo. Después, subir `VERSION` en `sw.js`.

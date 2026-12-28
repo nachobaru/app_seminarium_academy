@@ -32,7 +32,6 @@
 <p class="suave" style="margin-top:0">Ejercicios para practicar las asignaturas. Tu progreso se guarda en este móvil.</p>
 <div class="tarjetas" id="asignaturas"></div>
 <div class="inicio-pc" id="inicio-pc"></div>
-<p class="pie" id="con-clave" hidden><a href="intro-filosofia/">Asignatura con clave</a></p>
 </main>
 <script src="comun/tema.js?v=17"></script>
 <script src="comun/progreso.js?v=18"></script>
@@ -40,7 +39,15 @@
 <script src="comun/inicio.js?v=2"></script>
 <script src="comun/atajos.js?v=1"></script>
 <script src="asignaturas.js?v=27"></script>
-<script>try { document.getElementById("con-clave").hidden = !!localStorage.getItem("academia.clave"); } catch (e) { /* nada */ }
+<script>
+// Cinco toques seguidos en el escudo (menos de un segundo entre uno y otro) llevan a la asignatura con clave
+(function () {
+  let n = 0, antes = 0;
+  document.querySelector("header .logo").addEventListener("click", () => {
+    const t = Date.now(); n = t - antes < 1000 ? n + 1 : 1; antes = t;
+    if (n >= 5) location.href = "intro-filosofia/";
+  });
+})();
 pintarTarjetas(document.getElementById("asignaturas"), ASIGNATURAS, "");
 pintarInicio(document.getElementById("inicio-pc"), ASIGNATURAS, "");</script>
 <script src="comun/registro-sw.js?v=17" data-sw="sw.js"></script>
