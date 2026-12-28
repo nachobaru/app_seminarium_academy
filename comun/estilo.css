@@ -49,11 +49,11 @@ button { font: inherit; color: inherit; }
 header.top { background: linear-gradient(135deg, var(--cab-a), var(--cab-b)); color: #fff; border-bottom: 3px solid var(--oro); }
 .volver-a { display: block; background: rgb(0 0 0 / .22); color: #f3e7c8; text-decoration: none;
   padding: calc(8px + env(safe-area-inset-top)) 16px 8px; font-size: .9rem; font-weight: 600; letter-spacing: .02em; }
-.volver-a span { display: flex; align-items: center; gap: 8px; max-width: 720px; margin: 0 auto; }
+.volver-a span { display: flex; align-items: center; gap: 8px; max-width: var(--ancho); margin: 0 auto; }
 .volver-a b { font: 600 1.08rem/1 var(--serif); color: #e7c983; letter-spacing: .03em; }
 .volver-a svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .volver-a:hover, .volver-a:active { background: rgb(0 0 0 / .32); }
-.top-in { max-width: 720px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.top-in { max-width: var(--ancho); margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
 .logo { border-radius: 11px; flex: none; box-shadow: 0 0 0 1.5px rgb(231 201 131 / .6); }
 .marca h1 { margin: 0; font: 600 1.7rem/1.05 var(--serif); letter-spacing: .02em; }
 .marca p { margin: 2px 0 0; font-size: .64rem; opacity: .85; letter-spacing: .05em; text-transform: uppercase; }
@@ -65,7 +65,13 @@ header.top { background: linear-gradient(135deg, var(--cab-a), var(--cab-b)); co
 :root[data-tema-efectivo=oscuro] .btn-top .sol { display: none; }
 :root[data-tema-efectivo=oscuro] .btn-top .luna { display: block; }
 
-main { max-width: 720px; margin: 0 auto; padding: 16px 16px calc(40px + env(safe-area-inset-bottom)); }
+/* Ancho del contenido: 720 px en el móvil; en el ordenador se ensancha (la deducción de Lógica tiene el suyo) */
+:root { --ancho: 720px; }
+@media (min-width: 1000px) { :root { --ancho: 1040px; } body { font-size: 17px; } }
+@media (min-width: 1500px) { :root { --ancho: 1200px; } }
+/* Las páginas de ejercicio (aún en una columna) se quedan a ~820 px hasta que tengan su propia disposición ancha */
+@media (min-width: 1000px) { :root:not(:has(main .tarjetas, main .tablas, main article.teoria, main.main-ded, main [data-pestana])) { --ancho: 820px; } }
+main { max-width: var(--ancho); margin: 0 auto; padding: 16px 16px calc(40px + env(safe-area-inset-bottom)); }
 main.con-barra { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 .suave { color: var(--suave); font-size: .9rem; }
 .titulo-seccion { font: 600 1.5rem var(--serif); color: var(--tinta); margin: 18px 0 8px; }
@@ -150,7 +156,7 @@ select { font: inherit; color: var(--tinta); background: var(--tarjeta); border:
 .acciones { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; background: color-mix(in srgb, var(--tarjeta) 92%, transparent);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-top: 1px solid var(--borde);
   padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
-.acciones .in { max-width: 720px; margin: 0 auto; display: flex; gap: 8px; }
+.acciones .in { max-width: var(--ancho); margin: 0 auto; display: flex; gap: 8px; }
 .acciones button { min-height: 48px; border-radius: 12px; border: 1px solid var(--borde); background: var(--tarjeta); padding: 0 14px; font-weight: 600; cursor: pointer; touch-action: manipulation; }
 .acciones .principal { flex: 1; background: var(--granate); border-color: var(--granate); color: #fff; font-size: 1.05rem; }
 .acciones .principal.siguiente { background: var(--oro); border-color: var(--oro); color: #2a1a05; }
@@ -292,10 +298,19 @@ a.ch[aria-current=true] .gen { color: rgba(255, 255, 255, .82); }
 .indice-lateral { display: none; }
 @media (min-width: 1200px) {
   .indice-movil { display: none; }
-  .indice-lateral { display: block; position: fixed; top: 140px; left: calc(50% + 384px); width: 230px; max-height: calc(100vh - 170px); overflow: auto;
+  .indice-lateral { display: block; position: fixed; top: 140px; left: calc(50% + var(--ancho) / 2 - 246px); width: 230px; max-height: calc(100vh - 170px); overflow: auto;
     background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px; box-shadow: var(--sombra); padding: 4px 8px 10px; }
   .indice-lateral > .lab { margin: 8px 8px 4px; }
   .apartado { scroll-margin-top: 16px; }
+  /* El índice ocupa el margen derecho de la guía: el texto se queda a su izquierda */
+  article.teoria { margin-right: 262px; }
+}
+/* Ordenador: líneas de lectura cómodas (las tablas y esquemas usan todo el ancho) */
+@media (min-width: 1000px) {
+  .teoria .cuerpo > p, .teoria .cuerpo > ul > li, .teoria .cuerpo > ol > li, .esquema > p { max-width: 78ch; }
+  .tarjetas { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+  .tarjeta { padding: 16px 18px; }
+  .tarjeta:hover { border-color: var(--oro); }
 }
 .progreso-lectura { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 30; pointer-events: none; }
 .progreso-lectura i { display: block; height: 100%; width: 0; background: var(--oro); }
@@ -423,7 +438,6 @@ a.ch[aria-current=true] .gen { color: rgba(255, 255, 255, .82); }
 .portada-iset .marca h1 { font-size: 1.9rem; }
 .portada-iset .marca h1 span { color: #e7c983; }
 @media (min-width: 1000px) {
-  .portada-iset header.top .top-in, .portada-iset main { max-width: 980px; }
   .portada-iset .marca h1 { font-size: 2.3rem; }
   .portada-iset .logo { width: 56px; height: 56px; }
 }
