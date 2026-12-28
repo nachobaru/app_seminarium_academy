@@ -44,7 +44,7 @@ const ASIGNATURAS = [
       { id: "griego-frases", nombre: "Primeras frases", inicial: "Fr", desc: "Elige la traducción u ordena las palabras de frases sencillas del Nuevo Testamento y de clase.", url: "frases.html" },
       { id: "griego-test", nombre: "Test", inicial: "T", desc: "Preguntas tipo examen de todo el curso, con corrección al momento o simulacro y repaso de falladas.", url: "test.html" },
     ] },
-  { id: "logica", nombre: "Lógica", inicial: "Lg", desc: "Introducción a la Filosofía: deducción natural con las reglas de clase.", url: "logica/",
+  { id: "logica", nombre: "Lógica", inicial: "Lg", desc: "Deducción natural con las reglas de clase.", url: "logica/",
     guias: [
       { nombre: "Reglas de inferencia", inicial: "R", desc: "Básicas, derivadas y con supuesto, con sus siglas y cómo buscar la deducción.", url: "teoria-reglas.html" },
     ],
@@ -152,6 +152,22 @@ const ASIGNATURAS = [
         ] },
     ] },
 ];
+
+/* Asignatura privada: solo sale en los dispositivos donde se ha escrito su clave («academia.clave») y nunca en ISET Academy.
+   Su contenido está cifrado (intro-filosofia/contenido.cifrado.json). */
+if (typeof localStorage !== "undefined" && !(typeof MARCA !== "undefined" && MARCA.iset)) try {
+  if (localStorage.getItem("academia.clave")) ASIGNATURAS.push({ id: "intro-filosofia", nombre: "Introducción a la Filosofía", inicial: "IF", desc: "Aprender a redactar las respuestas del examen. Solo en tus dispositivos.", url: "intro-filosofia/",
+    guias: [
+      { nombre: "Las respuestas", inicial: "R", desc: "Las preguntas, el vocabulario y los textos, con guion, respuesta completa y avisos.", url: "fichas.html" },
+      { nombre: "El dibujo", inicial: "D", desc: "El hombre y sus cuatro direcciones, con lo que responde cada saber.", url: "dibujo.html" },
+      { nombre: "Moldes de respuesta", inicial: "M", desc: "Los pasos para contestar según el tipo de pregunta.", url: "moldes.html" },
+    ],
+    practica: [
+      { id: "intro-redactar", nombre: "Redactar", inicial: "✎", desc: "En tres niveles: con guion, con palabras clave y en blanco. Comparas con la respuesta modelo.", url: "redactar.html" },
+      { id: "intro-vocabulario", nombre: "Vocabulario por contrastes", inicial: "V", desc: "Define nociones que se confunden y di en qué se diferencian.", url: "vocabulario.html" },
+      { id: "intro-simulacro", nombre: "Simulacro", inicial: "S", desc: "Preguntas al azar con reloj, para contestar en papel y corregir por ideas.", url: "simulacro.html" },
+    ] });
+} catch (e) { /* sin almacenamiento */ }
 
 /* Pinta tarjetas con el avance guardado en este móvil. En el ordenador (CSS, desde 1000 px) las tarjetas se sustituyen por una
    tabla (ejercicios: hechas, aciertos y fallos por repasar) o un listado (teoría y cursos), que se pintan aquí mismo. */

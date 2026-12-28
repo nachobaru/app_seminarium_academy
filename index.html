@@ -9,7 +9,7 @@
   // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
   try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
 </script>
-<script src="comun/marca.js?v=24" data-entrada="seminarium"></script>
+<script src="comun/marca.js?v=25" data-entrada="seminarium"></script>
 <meta name="description" content="Sección académica de Seminarium: ejercicios de práctica por asignaturas.">
 <title>Academia · Seminarium</title>
 <link rel="icon" type="image/png" sizes="32x32" href="icono-32.png">
@@ -32,14 +32,16 @@
 <p class="suave" style="margin-top:0">Ejercicios para practicar las asignaturas. Tu progreso se guarda en este móvil.</p>
 <div class="tarjetas" id="asignaturas"></div>
 <div class="inicio-pc" id="inicio-pc"></div>
+<p class="pie" id="con-clave" hidden><a href="intro-filosofia/">Asignatura con clave</a></p>
 </main>
 <script src="comun/tema.js?v=17"></script>
 <script src="comun/progreso.js?v=18"></script>
 <script src="comun/favoritos.js?v=17"></script>
-<script src="comun/inicio.js?v=1"></script>
+<script src="comun/inicio.js?v=2"></script>
 <script src="comun/atajos.js?v=1"></script>
-<script src="asignaturas.js?v=26"></script>
-<script>pintarTarjetas(document.getElementById("asignaturas"), ASIGNATURAS, "");
+<script src="asignaturas.js?v=27"></script>
+<script>try { document.getElementById("con-clave").hidden = !!localStorage.getItem("academia.clave"); } catch (e) { /* nada */ }
+pintarTarjetas(document.getElementById("asignaturas"), ASIGNATURAS, "");
 pintarInicio(document.getElementById("inicio-pc"), ASIGNATURAS, "");</script>
 <script src="comun/registro-sw.js?v=17" data-sw="sw.js"></script>
 </body>
