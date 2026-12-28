@@ -29,7 +29,7 @@ Para publicarla de verdad habría que moverla a su asignatura como las demás.
 ## Asignatura privada: Introducción a la Filosofía (`intro-filosofia/`)
 
 Para aprender a redactar las respuestas del examen: respuestas con guion, el dibujo del hombre y sus direcciones, moldes de
-respuesta, Redactar en tres niveles, vocabulario por contrastes y simulacro en papel. Nacho no quiere compartirla de momento:
+respuesta, Redactar en tres niveles, vocabulario por contrastes y simulacro en papel. Solo se abre con clave:
 
 - El repositorio y la web son públicos, así que el contenido va cifrado (`contenido.cifrado.json`, AES-GCM). **No subir nunca el
   contenido sin cifrar ni la clave**, tampoco en commits, pruebas o descripciones de PR.
