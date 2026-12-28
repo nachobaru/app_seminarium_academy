@@ -52,7 +52,11 @@ const MARCA = (function () {
   }
   /* Escritorio (1000 px o más): marco con barra lateral, buscador y panel (comun/shell.js). Se activa también si se ensancha la ventana.
      La demo oculta de Teoría del Conocimiento (iset/pochi) tiene su propio diseño. */
-  if (!/\/iset\/pochi\//.test(location.pathname)) {
+  // Dentro del cajón de consulta (un iframe) la página va sin cabecera ni marco
+  let embebida = false;
+  try { embebida = window.self !== window.top; } catch (e) { embebida = true; }
+  if (embebida) raiz.classList.add("embebida");
+  if (!embebida && !/\/iset\/pochi\//.test(location.pathname)) {
     const mq = matchMedia("(min-width: 1000px)");
     let cargado = false;
     const pc = () => {
@@ -60,7 +64,7 @@ const MARCA = (function () {
       if (mq.matches && !cargado && script) {
         cargado = true;
         const s = document.createElement("script");
-        s.src = base + "comun/shell.js?v=4";
+        s.src = base + "comun/shell.js?v=5";
         document.head.appendChild(s);
       }
     };

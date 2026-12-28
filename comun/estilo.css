@@ -734,3 +734,22 @@ dialog.buscador::backdrop { background: rgb(20 10 8 / .45); }
   .apartado > .cuerpo > :first-child { margin-top: 2px; }
   .apartado > .cuerpo { padding-bottom: 14px; }
 }
+
+/* ---------- Cajón de consulta (teoría al lado del ejercicio) ---------- */
+html.embebida header.top, html.embebida .progreso-lectura, html.embebida .arriba { display: none; }
+html.embebida main { padding-top: 10px; }
+.shell-cajon, .btn-consulta { display: none; }
+html.pc .shell-cajon:not([hidden]) { display: flex; flex-direction: column; position: fixed; z-index: 60; top: 0; right: 0; bottom: 0; width: min(640px, 44vw);
+  background: var(--papel); border-left: 3px solid var(--oro); box-shadow: -10px 0 40px rgb(0 0 0 / .25); }
+.shell-cajon header { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--tarjeta); border-bottom: 1px solid var(--borde); }
+.shell-cajon select { flex: 1; min-width: 0; padding: 8px 10px; font: 600 1rem var(--serif); border: 1px solid var(--borde); border-radius: 10px; background: var(--papel); color: var(--tinta); }
+.shell-cajon header a { flex: none; font-size: .82rem; color: var(--granate); }
+.shell-cajon header button { flex: none; width: 36px; height: 36px; border: 1px solid var(--borde); border-radius: 50%; background: var(--papel); cursor: pointer; font-size: 1rem; }
+.shell-cajon iframe { flex: 1; width: 100%; border: 0; background: var(--papel); }
+html.pc .btn-consulta:not([hidden]) { display: block; position: fixed; z-index: 30; right: 18px; bottom: 90px; padding: 10px 16px; border: 1.5px solid var(--granate); border-radius: 12px; background: var(--tarjeta); color: var(--granate); font-weight: 700; cursor: pointer; box-shadow: var(--sombra); }
+html.pc .btn-consulta kbd { margin-left: 6px; font: 600 .72rem system-ui, sans-serif; padding: 1px 6px; border: 1px solid var(--borde); border-radius: 5px; color: var(--suave); }
+@media (min-width: 1560px) { html.pc.con-panel .btn-consulta:not([hidden]) { right: 318px; } }
+@media (min-width: 1800px) {
+  html.pc.con-cajon body { padding-right: min(640px, 44vw); }
+  html.pc.con-cajon .acciones { right: min(640px, 44vw); }
+}
