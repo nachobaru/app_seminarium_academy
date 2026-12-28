@@ -9,7 +9,7 @@
   // Tema común a las apps de Seminarium (claro/oscuro), antes de pintar para que no parpadee
   try { const t = localStorage.getItem("seminarium.tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
 </script>
-<script src="comun/marca.js?v=24" data-entrada="seminarium"></script>
+<script src="comun/marca.js?v=25" data-entrada="seminarium"></script>
 <meta name="description" content="Sección académica de Seminarium: ejercicios de práctica por asignaturas.">
 <title>Academia · Seminarium</title>
 <link rel="icon" type="image/png" sizes="32x32" href="icono-32.png">
@@ -36,10 +36,19 @@
 <script src="comun/tema.js?v=17"></script>
 <script src="comun/progreso.js?v=18"></script>
 <script src="comun/favoritos.js?v=17"></script>
-<script src="comun/inicio.js?v=1"></script>
+<script src="comun/inicio.js?v=2"></script>
 <script src="comun/atajos.js?v=1"></script>
-<script src="asignaturas.js?v=26"></script>
-<script>pintarTarjetas(document.getElementById("asignaturas"), ASIGNATURAS, "");
+<script src="asignaturas.js?v=27"></script>
+<script>
+// Cinco toques seguidos en el escudo (menos de un segundo entre uno y otro) llevan a la asignatura con clave
+(function () {
+  let n = 0, antes = 0;
+  document.querySelector("header .logo").addEventListener("click", () => {
+    const t = Date.now(); n = t - antes < 1000 ? n + 1 : 1; antes = t;
+    if (n >= 5) location.href = "intro-filosofia/";
+  });
+})();
+pintarTarjetas(document.getElementById("asignaturas"), ASIGNATURAS, "");
 pintarInicio(document.getElementById("inicio-pc"), ASIGNATURAS, "");</script>
 <script src="comun/registro-sw.js?v=17" data-sw="sw.js"></script>
 </body>

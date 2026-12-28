@@ -26,6 +26,20 @@ etiquetas de tema, autor y asunto), Resúmenes, Mapas conceptuales (árboles con
 Tablas de comparación, Test, Tarjetas y Preguntas de desarrollo. `node pruebas/pochi.test.js` valida los datos y que siga oculta.
 Para publicarla de verdad habría que moverla a su asignatura como las demás.
 
+## Asignatura privada: Introducción a la Filosofía (`intro-filosofia/`)
+
+Para aprender a redactar las respuestas del examen: respuestas con guion, el dibujo del hombre y sus direcciones, moldes de
+respuesta, Redactar en tres niveles, vocabulario por contrastes y simulacro en papel. Solo se abre con clave:
+
+- El repositorio y la web son públicos, así que el contenido va cifrado (`contenido.cifrado.json`, AES-GCM). **No subir nunca el
+  contenido sin cifrar ni la clave**, tampoco en commits, pruebas o descripciones de PR.
+- La clave se escribe una vez por dispositivo (se llega con cinco toques seguidos en el escudo de la portada, que no lo anuncia) y queda en `academia.clave`. Sin ella
+  la asignatura no aparece en ninguna lista (`asignaturas.js`), y en ISET Academy no sale nunca.
+- Cambiar el contenido: editar el `contenido.json` privado y `CLAVE=… node herramientas/cifrar.js ruta/contenido.json`, que además
+  comprueba que las palabras exigidas en cada ficha están en su respuesta modelo. Después, subir `VERSION` en `sw.js`.
+- `motor.js` busca las palabras clave en lo escrito (por raíces, sin tildes) y cifra; `app.js` son las vistas. Progreso:
+  `intro-redactar`, `intro-vocabulario`, `intro-simulacro`. `node pruebas/intro.test.js`.
+
 ## Qué hay
 
 - **Latín** (`latin/`), basado en los ejercicios de un compañero del Seminario. Dos partes:
@@ -41,7 +55,7 @@ Para publicarla de verdad habría que moverla a su asignatura como las demás.
     en `griego-*`); cada juego solo define sus preguntas. `translit()` saca la transcripción del propio griego.
   - Fuente: EB Garamond con griego monotónico y politónico (`fuentes/eb-garamond-greek-*`, `-greek-ext-*`) y vocales con macrón
     (`-latin-ext-*`); solo se descargan si la página los usa. `node pruebas/griego.test.js` valida datos, frases, test y caché.
-- **Lógica** (`logica/`), Introducción a la Filosofía (ISET):
+- **Lógica** (`logica/`):
   - *Teoría*: guía de reglas de inferencia (básicas, derivadas y con supuesto), sacada del catálogo de `reglas.js`.
   - *Práctica*: deducción natural (banco propio) y «Ejercicios Examen» (`examen.html`, los 61 de las hojas de clase,
     en `EJERCICIOS_EXAMEN`). Mismo motor: se escriben los pasos con su regla y líneas, p. ej. `SD(1,4)`; corrección al

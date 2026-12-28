@@ -23,7 +23,7 @@ function pintarInicio(caja, lista, base) {
   // Dónde lo dejó
   let ultimo = null;
   try { ultimo = JSON.parse(localStorage.getItem("academia.ultimo")); } catch (e) { /* nada */ }
-  const ult = ultimo && ultimo.u ? ultimo : null;
+  const ult = ultimo && ultimo.u && lista.some((a) => ultimo.u.startsWith(a.url)) ? ultimo : null;   // solo si su asignatura sale aquí
   const pUlt = ult && ult.id ? PROGRESO.de(ult.id) : null;
   // Mayor montón de fallos
   let peor = null, totalFallos = 0;
