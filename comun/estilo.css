@@ -70,7 +70,7 @@ header.top { background: linear-gradient(135deg, var(--cab-a), var(--cab-b)); co
 @media (min-width: 1000px) { :root { --ancho: 1040px; } body { font-size: 17px; } }
 @media (min-width: 1500px) { :root { --ancho: 1200px; } }
 /* Las páginas de ejercicio sin disposición ancha propia se quedan a ~820 px */
-@media (min-width: 1000px) { :root:not(:has(main .tarjetas, main .tablas, main #inicio-pc, main #zona-ejercicio > #grupos, main #zona-test, main #zona-juego, main article.teoria, main.main-ded, main [data-pestana])) { --ancho: 820px; } }
+@media (min-width: 1000px) { :root:not(:has(main .tarjetas, main .tablas, main #inicio-pc, main .mus-ficha, main #zona-ejercicio > .col-izq, main #zona-test, main #zona-juego, main article.teoria, main.main-ded, main [data-pestana])) { --ancho: 820px; } }
 main { max-width: var(--ancho); margin: 0 auto; padding: 16px 16px calc(40px + env(safe-area-inset-bottom)); }
 main.con-barra { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 .suave { color: var(--suave); font-size: .9rem; }
@@ -569,16 +569,16 @@ a.ch[aria-current=true] .gen { color: rgba(255, 255, 255, .82); }
 
 /* ---------- Ordenador: ejercicios a dos paneles (enunciado a la izquierda, respuestas y explicación a la derecha) ---------- */
 @media (min-width: 1180px) {
-  /* Práctica de formas (latín, etc.): la ficha queda fija a la izquierda mientras se responde a la derecha */
-  #zona-ejercicio:has(> #grupos) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 20px; align-items: start; }
-  #zona-ejercicio:has(> #grupos) > * { grid-column: 1 / -1; }
-  #zona-ejercicio:has(> #grupos) > #ficha, #zona-ejercicio:has(> #grupos) > #marcador { grid-column: 1; }
-  #zona-ejercicio:has(> #grupos) > #grupos, #zona-ejercicio:has(> #grupos) > #salida { grid-column: 2; }
-  #zona-ejercicio:has(> #grupos) > #ficha { grid-row: 1 / span 2; position: sticky; top: 12px; margin-bottom: 0; }
-  #zona-ejercicio:has(> #grupos) > #marcador { grid-row: 3; }
-  #zona-ejercicio:has(> #grupos) > #grupos { grid-row: 1; }
-  #zona-ejercicio:has(> #grupos) > #salida { grid-row: 2; }
-  #zona-ejercicio:has(> #grupos) > .pestanas, #zona-ejercicio:has(> #grupos) > #intro-repaso, #zona-ejercicio:has(> #grupos) > #ajustes { grid-row: auto; }
+  /* Práctica de formas y frases (latín): a la izquierda el enunciado, fijo al bajar; a la derecha las respuestas y la explicación */
+  #zona-ejercicio:has(> .col-izq) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 20px; align-items: start; }
+  #zona-ejercicio:has(> .col-izq) > * { grid-column: 1 / -1; }
+  #zona-ejercicio:has(> .col-izq) > .col-izq { grid-column: 1; grid-row: 20; position: sticky; top: 12px; }
+  #zona-ejercicio:has(> .col-izq) > .col-der { grid-column: 2; grid-row: 20; }
+  /* Ejercicios de oído y lectura de Música: enunciado y sonido a la izquierda, respuestas y explicación a la derecha */
+  .mus-ficha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-items: start; }
+  .mus-ficha > * { grid-column: 1; }
+  .mus-ficha > .mus-opciones { grid-column: 2; grid-row: 1 / span 10; }
+  .mus-ficha > .caja { grid-column: 2; grid-row: 11; }
   /* Tests y juegos de opciones: la pregunta a la izquierda y las opciones a la derecha */
   .fa-ficha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-items: start; }
   .fa-ficha > * { grid-column: 1 / -1; }
@@ -683,3 +683,4 @@ dialog.buscador::backdrop { background: rgb(20 10 8 / .45); }
 .sd-barra { height: 6px; border-radius: 99px; background: var(--borde); overflow: hidden; margin: 4px 0 8px; }
 .sd-barra i { display: block; height: 100%; background: var(--oro); }
 .sd-suave { color: var(--suave); font-size: .88rem; margin: 0; }
+.sd-lista { list-style: none; margin: 0 0 6px; padding: 0; } .sd-lista li { padding: 3px 0; font-size: .9rem; } .sd-lista a { color: var(--granate); text-decoration: none; } .sd-lista a:hover { text-decoration: underline; }

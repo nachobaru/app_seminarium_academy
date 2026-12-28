@@ -187,10 +187,10 @@
       <p class="suave" id="intro-repaso" hidden>Aquí vuelven las frases que te han salido por debajo de 7. Cada una desaparece cuando la sacas con 7 o más sin pistas.</p>
       <details class="panel" id="ajustes"><summary>Qué practicar <small id="resumen-filtros"></small></summary><div id="filtros"></div></details>
       <div id="fases"></div>
-      <section class="ficha" id="ficha" aria-live="polite"></section>
-      <section class="paso-trad" id="paso"></section>
+      <div class="col-izq"><section class="ficha" id="ficha" aria-live="polite"></section></div>
+      <div class="col-der"><section class="paso-trad" id="paso"></section>
       <div id="salida" aria-live="polite"></div>
-      <div id="hechos"></div>
+      <div id="hechos"></div></div>
       </div>
       <section class="panel" id="progreso" hidden><h3>Mi progreso</h3><div id="progreso-in"></div></section>`;
     barra.innerHTML = `<div class="in"><button type="button" id="b-pista">Pista</button><button type="button" id="b-saltar">Otra frase</button><button type="button" class="principal" id="b-principal">Comprobar</button></div>`;

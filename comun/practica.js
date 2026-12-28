@@ -34,10 +34,10 @@ function crearPractica(cfg) {
     </div>
     <p class="suave" id="intro-repaso" hidden>Aquí vuelven las formas que has fallado. Cada una desaparece cuando la aciertas sin pista.</p>
     <details class="panel" id="ajustes"><summary>Qué practicar <small id="resumen-filtros"></small></summary><div id="filtros"></div></details>
-    <section class="ficha" id="ficha" aria-live="polite"></section>
-    <p class="marcador" id="marcador"></p>
-    <div id="grupos"></div>
-    <div id="salida" aria-live="polite"></div>
+    <div class="col-izq"><section class="ficha" id="ficha" aria-live="polite"></section>
+    <p class="marcador" id="marcador"></p></div>
+    <div class="col-der"><div id="grupos"></div>
+    <div id="salida" aria-live="polite"></div></div>
     </div>
     <section class="panel" id="progreso" hidden><h3>Mi progreso</h3><div id="progreso-in"></div></section>`;
   const barra = document.createElement("div");
