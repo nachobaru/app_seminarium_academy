@@ -114,13 +114,16 @@
   });
 
   /* ---- Panel derecho en los ejercicios ---- */
-  function construirPanel(actual) {
+  function construirPanel(actual, todo) {
     if (!actual || !actual.id || typeof PROGRESO === "undefined" || !document.querySelector(".acciones")) return;
     const aside = document.createElement("aside");
     aside.className = "shell-der";
     aside.setAttribute("aria-label", "Tu progreso en este ejercicio");
     document.body.appendChild(aside);
     document.documentElement.classList.add("con-panel");
+    // Consulta rápida: la teoría de la misma asignatura, en pestaña nueva para no perder el ejercicio
+    const guias = todo.filter((x) => x.asig === actual.asig && x.curso === actual.curso && x.rot === "Teoría");
+    const consulta = guias.length ? `<h5>Consulta rápida</h5><ul class="sd-lista">${guias.slice(0, 14).map((x) => `<li><a href="${new URL(x.u, BASE).pathname}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`).join("")}</ul><p class="sd-suave">Se abre en otra pestaña.</p>` : "";
     const pintar = () => {
       const p = PROGRESO.de(actual.id), pc = p.n ? Math.round((100 * p.ok) / p.n) : 0, nf = Object.keys(p.fallos).length;
       aside.innerHTML = `<h5>${esc(actual.t)}</h5>
@@ -132,7 +135,8 @@
         <div class="sd-fila"><span>Comprobar / siguiente</span><kbd>Intro</kbd></div>
         <div class="sd-fila"><span>Elegir opción</span><kbd>1</kbd><kbd>4</kbd></div>
         <div class="sd-fila"><span>Desde la traducción</span><kbd>Ctrl</kbd><kbd>Intro</kbd></div>
-        <div class="sd-fila"><span>Buscar</span><kbd>Ctrl</kbd><kbd>K</kbd></div>`;
+        <div class="sd-fila"><span>Buscar</span><kbd>Ctrl</kbd><kbd>K</kbd></div>
+        ${consulta}`;
     };
     pintar();
     const orig = PROGRESO.anotar;
@@ -154,7 +158,7 @@
     document.body.classList.add("con-shell");
     if (esInicio) document.body.classList.add("es-inicio");
     const actual = construirLateral(todo);
-    construirPanel(actual);
+    construirPanel(actual, todo);
     recordar(todo);
   }
   function cuando() {

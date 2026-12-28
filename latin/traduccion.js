@@ -28,11 +28,11 @@
     <div id="zona-ejercicio">
     <p class="suave" id="intro-repaso" hidden>Aquí vuelven las frases que has fallado. Cada una desaparece cuando la haces entera bien y sin pistas.</p>
     <details class="panel" id="ajustes"><summary>Qué practicar <small id="resumen-filtros"></small></summary><div id="filtros"></div></details>
-    <section class="ficha" id="ficha" aria-live="polite"></section>
+    <div class="col-izq"><section class="ficha" id="ficha" aria-live="polite"></section>
     <p class="marcador" id="marcador"></p>
-    <div id="hechos"></div>
-    <section class="paso-trad" id="paso"></section>
-    <div id="salida" aria-live="polite"></div>
+    <div id="hechos"></div></div>
+    <div class="col-der"><section class="paso-trad" id="paso"></section>
+    <div id="salida" aria-live="polite"></div></div>
     </div>
     <section class="panel" id="progreso" hidden><h3>Mi progreso</h3><div id="progreso-in"></div></section>`;
   const barra = document.createElement("div");
