@@ -69,8 +69,8 @@ header.top { background: linear-gradient(135deg, var(--cab-a), var(--cab-b)); co
 :root { --ancho: 720px; }
 @media (min-width: 1000px) { :root { --ancho: 1040px; } body { font-size: 17px; } }
 @media (min-width: 1500px) { :root { --ancho: 1200px; } }
-/* Las páginas de ejercicio (aún en una columna) se quedan a ~820 px hasta que tengan su propia disposición ancha */
-@media (min-width: 1000px) { :root:not(:has(main .tarjetas, main .tablas, main article.teoria, main.main-ded, main [data-pestana])) { --ancho: 820px; } }
+/* Las páginas de ejercicio sin disposición ancha propia se quedan a ~820 px */
+@media (min-width: 1000px) { :root:not(:has(main .tarjetas, main .tablas, main #zona-ejercicio > #grupos, main #zona-test, main #zona-juego, main article.teoria, main.main-ded, main [data-pestana])) { --ancho: 820px; } }
 main { max-width: var(--ancho); margin: 0 auto; padding: 16px 16px calc(40px + env(safe-area-inset-bottom)); }
 main.con-barra { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 .suave { color: var(--suave); font-size: .9rem; }
@@ -565,3 +565,24 @@ a.ch[aria-current=true] .gen { color: rgba(255, 255, 255, .82); }
 .pestanas-materia button { font: 600 1rem var(--serif); padding: 10px 0; }
 .pestanas-materia button:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
 [data-pestana][hidden] { display: none; }
+
+/* ---------- Ordenador: ejercicios a dos paneles (enunciado a la izquierda, respuestas y explicación a la derecha) ---------- */
+@media (min-width: 1000px) {
+  /* Práctica de formas (latín, etc.): la ficha queda fija a la izquierda mientras se responde a la derecha */
+  #zona-ejercicio:has(> #grupos) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 20px; align-items: start; }
+  #zona-ejercicio:has(> #grupos) > * { grid-column: 1 / -1; }
+  #zona-ejercicio:has(> #grupos) > #ficha, #zona-ejercicio:has(> #grupos) > #marcador { grid-column: 1; }
+  #zona-ejercicio:has(> #grupos) > #grupos, #zona-ejercicio:has(> #grupos) > #salida { grid-column: 2; }
+  #zona-ejercicio:has(> #grupos) > #ficha { grid-row: 1 / span 2; position: sticky; top: 12px; margin-bottom: 0; }
+  #zona-ejercicio:has(> #grupos) > #marcador { grid-row: 3; }
+  #zona-ejercicio:has(> #grupos) > #grupos { grid-row: 1; }
+  #zona-ejercicio:has(> #grupos) > #salida { grid-row: 2; }
+  #zona-ejercicio:has(> #grupos) > .pestanas, #zona-ejercicio:has(> #grupos) > #intro-repaso, #zona-ejercicio:has(> #grupos) > #ajustes { grid-row: auto; }
+  /* Tests y juegos de opciones: la pregunta a la izquierda y las opciones a la derecha */
+  .fa-ficha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-items: start; }
+  .fa-ficha > * { grid-column: 1 / -1; }
+  .fa-ficha > .fa-q { grid-column: 1; grid-row: 3 / span 2; position: sticky; top: 12px; margin: 0; font-size: 1.6rem; }
+  .fa-ficha > .fa-opciones { grid-column: 2; grid-row: 3 / span 2; }
+}
+.atajos-ayuda { display: none; }
+@media (min-width: 1000px) and (hover: hover) { .atajos-ayuda { display: block; margin: 18px 0 0; text-align: center; font-size: .82rem; color: var(--suave); } .atajos-ayuda kbd { font: 600 .78rem system-ui, sans-serif; padding: 1px 6px; border: 1px solid var(--borde); border-bottom-width: 2px; border-radius: 5px; background: var(--tarjeta); } }
