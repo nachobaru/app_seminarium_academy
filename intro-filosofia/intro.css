@@ -64,3 +64,5 @@
 .if-cab > .if-volver { margin-right: auto; } .if-cab-pie { justify-content: flex-end; } .if-preg:focus { outline: none; }
 .if-sub { font: 600 1.25rem/1.25 var(--serif); margin: 14px 0 8px; } .if-sub + .if-lista > .lab:first-child { margin-top: 0; }
 .if-buscar + div > .if-lista:first-child { margin-top: 10px; } .if-n { margin-left: -6px; }
+.if-por-texto + .if-por-texto { border-top: 1px solid var(--borde); margin-top: 22px; padding-top: 6px; } .if-por-texto > .if-sub { margin-bottom: 0; } .if-por-texto > .suave { margin: 0 0 8px; }
+.if-original { font: 400 1.12rem/1.5 var(--serif); overflow-wrap: anywhere; } .if-original ul { padding-left: 18px; }
