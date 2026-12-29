@@ -74,11 +74,11 @@
     raiz.classList.toggle("sin-lado", guardado === "oculto");
     const ocultar = document.createElement("button");
     ocultar.type = "button"; ocultar.className = "sl-ocultar"; ocultar.title = "Ocultar la barra lateral ( [ )";
-    ocultar.setAttribute("aria-label", "Ocultar la barra lateral"); ocultar.textContent = "«";
+    ocultar.setAttribute("aria-label", "Ocultar la barra lateral"); ocultar.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><path d="M16 9l-3 3 3 3"/></svg>';
     aside.insertBefore(ocultar, aside.firstChild);
     const mostrar = document.createElement("button");
     mostrar.type = "button"; mostrar.className = "sl-mostrar"; mostrar.title = "Mostrar la barra lateral ( [ )";
-    mostrar.setAttribute("aria-label", "Mostrar la barra lateral"); mostrar.textContent = "»";
+    mostrar.setAttribute("aria-label", "Mostrar la barra lateral"); mostrar.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><path d="M13 9l3 3-3 3"/></svg><span>Menú</span>';
     document.body.appendChild(mostrar);
     ocultar.addEventListener("click", () => { poner(true); mostrar.focus(); });
     mostrar.addEventListener("click", () => { poner(false); ocultar.focus(); });

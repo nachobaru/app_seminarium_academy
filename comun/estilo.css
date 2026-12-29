@@ -765,3 +765,12 @@ html.pc.sin-lado .sl-mostrar { display: block; position: fixed; z-index: 45; lef
 @media (min-width: 1000px) { :root.sin-lado:has(main .tarjetas, main .tablas, main #inicio-pc, main .mus-ficha, main #zona-ejercicio > .col-izq, main #zona-test, main #zona-juego, main article.teoria, main.main-ded, main [data-pestana]) { --ancho: 1260px; } }
 @media (min-width: 1500px) { :root.sin-lado:has(main .tarjetas, main .tablas, main #inicio-pc, main .mus-ficha, main #zona-ejercicio > .col-izq, main #zona-test, main #zona-juego, main article.teoria, main.main-ded, main [data-pestana]) { --ancho: 1500px; } }
 html.pc.sin-lado .top-in, html.pc.sin-lado .volver-a span { padding-left: 52px; }
+
+/* Botones de la barra lateral, más cuidados */
+html.pc .sl-ocultar { display: grid; place-items: center; top: 16px; right: 12px; width: 34px; height: 34px; border: 1px solid rgb(231 201 131 / .45); border-radius: 10px; background: rgb(255 255 255 / .08); color: #f3e7c8; transition: background .15s, transform .15s, border-color .15s; }
+html.pc .sl-ocultar:hover { background: rgb(231 201 131 / .22); border-color: var(--oro); transform: translateX(-2px); }
+html.pc.sin-lado .sl-mostrar { display: flex; align-items: center; gap: 8px; width: auto; height: 40px; padding: 0 14px 0 11px; left: 12px; top: 10px; border: 1.5px solid var(--oro); border-radius: 999px; background: linear-gradient(135deg, var(--cab-a), var(--cab-b)); color: #f7ecd0; font: 700 .86rem system-ui, sans-serif; box-shadow: 0 6px 18px rgb(0 0 0 / .28); transition: transform .15s, box-shadow .15s; }
+html.pc.sin-lado .sl-mostrar:hover { transform: translateX(3px); box-shadow: 0 8px 22px rgb(0 0 0 / .36); }
+html.pc.sin-lado .top-in, html.pc.sin-lado .volver-a span { padding-left: 100px; }
+.sl-ocultar:focus-visible, .sl-mostrar:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+html.pc .sl-logo { padding-right: 46px; }
