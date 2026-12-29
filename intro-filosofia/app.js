@@ -41,48 +41,56 @@
   const lista = (f, m) => `<ul class="if-marcar">${f.guion.map((g, i) => `<li><label><input type="checkbox" data-f="${f.id}" data-i="${i}"${m[i] ? " checked" : ""}><span>${esc(g.t)}</span></label></li>`).join("")}</ul>`;
 
   /* ---------- Teoría: las respuestas ----------
-     En el móvil se despliegan en la misma lista. En el ordenador la lista solo lleva los títulos y cada respuesta se abre en su
-     pantalla (#id), con la anterior y la siguiente; si se está viendo el esquema, al pasar de una a otra se sigue en el esquema. */
+     Portada con las dos autoevaluaciones y los textos; cada una abre su lista (#autoevaluacion-1…). Al buscar se mira en todas.
+     En el móvil las respuestas se despliegan en la misma lista. En el ordenador cada una se abre en su pantalla (#id), con la
+     anterior y la siguiente; si se está viendo el esquema, al pasar de una a otra se sigue en el esquema. */
   function vFichas() {
     const pc = matchMedia("(min-width: 1000px)"), sinHacer = D.textos.filter((x) => x.tareas), tit = (f) => num(f) + esc(f.t);
     const L = [...BLOQUES.flatMap(([b]) => D.fichas.filter((f) => f.b === b)), ...sinHacer.map((x) => ({ id: "texto-" + x.id, b: "txt", t: x.t + " (sin responder)", enun: x }))];
-    let buscado = "", alto = 0, enEsquema = false, abierta = null;
+    const PARTES = [{ id: "autoevaluacion-1", t: "Autoevaluación 1", b: ["p1"] }, { id: "autoevaluacion-2", t: "Autoevaluación 2", b: ["voc", "p2"] }, { id: "textos", t: "Textos", b: ["txt"] }];
+    const parteDe = (f) => PARTES.find((p) => p.b.includes(f.b)), cuantas = (b, uno, varios) => { const k = L.filter((f) => f.b === b).length; return `${k} ${k === 1 ? uno : varios}`; };
+    PARTES[0].d = cuantas("p1", "pregunta", "preguntas"); PARTES[1].d = `Vocabulario (${cuantas("voc", "término", "términos")}) y ${cuantas("p2", "pregunta", "preguntas")}`; PARTES[2].d = [...new Set(L.filter((f) => f.b === "txt").map((f) => f.t.split(/[:(]/)[0].trim()))].join(", ");
+    let buscado = "", alto = 0, enEsquema = false, abierta = null, parte = null, buscando = false;
     const pinta = () => {
       const ps = MOTOR.norm(q.value).split(" ").filter(Boolean);
+      if (!parte && !ps.length) {
+        caja.innerHTML = `<nav class="if-partes" aria-label="Autoevaluaciones">${PARTES.map((p) => `<a href="#${p.id}"><span><b>${p.t}</b><small>${esc(p.d)}</small></span></a>`).join("")}</nav>`;
+        return;
+      }
       let n = 0, antes = "";
-      caja.innerHTML = BLOQUES.map(([b, nom]) => {
-        const l = D.fichas.filter((f) => f.b === b && ps.every((p) => f.busca.includes(p)));
+      caja.innerHTML = BLOQUES.filter(([b]) => ps.length || parte.b.includes(b)).map(([b, nom]) => {
+        const l = L.filter((f) => f.b === b && ps.every((p) => f.busca.includes(p)));
         n += l.length;
         if (!l.length) return "";
-        const [aut, sub] = nom.split(" · "), nueva = aut !== antes; antes = aut;
-        return (nueva ? `<h2 class="titulo-seccion">${aut}</h2>` : "") + (sub ? `<h3 class="if-sub">${sub}</h3>` : "") + (pc.matches ? `<div class="if-lista">` : "") + l.map((f, i) => (f.sec && (!i || l[i - 1].sec !== f.sec) ? `<h4 class="lab">${esc(apartado(f.sec))}</h4>` : "") + (pc.matches ? `<a href="#${f.id}"><span>${tit(f)}</span></a>` : una(f))).join("") + (pc.matches ? "</div>" : "");
-      }).join("") + (ps.length ? "" : pendientes()) + (n ? "" : `<p class="suave">No hay ninguna respuesta con esas palabras.</p>`);
+        const [aut, sub] = nom.split(" · "), nueva = ps.length && aut !== antes; antes = aut;
+        return (nueva ? `<h2 class="titulo-seccion">${aut}</h2>` : "") + (sub ? `<h3 class="if-sub">${sub}</h3>` : "") + `<div class="if-lista">` + l.map((f, i) => (f.sec && (!i || l[i - 1].sec !== f.sec) ? `<h4 class="lab">${esc(apartado(f.sec))}</h4>` : "") + (pc.matches ? `<a href="#${f.id}">${fila(f)}</a>` : una(f))).join("") + "</div>";
+      }).join("") + (n ? "" : `<p class="suave">No hay ninguna respuesta con esas palabras.</p>`);
     };
-    const una = (f) => `<details class="panel if-ficha" id="f-${f.id}"><summary><span>${tit(f)}</span></summary>${cuerpo(f)}</details>`;
+    const fila = (f) => `${num(f) ? `<i class="if-n">${num(f).trim()}</i>` : ""}<span>${esc(f.t)}</span>`;
+    const una = (f) => `<details class="if-ficha" id="f-${f.id}"><summary>${fila(f)}</summary>${f.enun ? enunciado(f.enun) : cuerpo(f)}</details>`;
     const cuerpo = (f) => `${esquemasDe(f.id).length ? `<div class="pestanas" role="group" aria-label="Cómo verla"><button type="button" data-ver="texto" aria-pressed="true">Respuesta</button><button type="button" data-ver="esquema" aria-pressed="false">Esquema</button></div><div data-esquema="${f.id}" hidden></div>` : ""}<div class="if-dos"><div>
       <p class="lab">Guion</p><ol class="if-guion">${f.guion.map((g) => `<li>${esc(g.t)}</li>`).join("")}</ol>${ojo(f)}
       <p class="lab">No pueden faltar</p>${chips(MOTOR.claves(f))}
       <p class="suave">Molde: <a href="moldes.html#${f.molde}">${esc(molde(f).t)}</a> · ${largo(f)} palabras</p>
       <a class="ch" href="redactar.html#${f.id}">Redactarla</a></div>
       <div class="if-resp"><p class="lab">Respuesta completa</p>${f.html}</div></div>`;
-    const pendientes = () => pc.matches ? `<div class="if-lista if-sin">${L.filter((f) => f.enun).map((f) => `<a href="#${f.id}"><span>${tit(f)}</span></a>`).join("")}</div>`
-      : sinHacer.map((x) => `<details class="panel if-ficha"><summary><span>${esc(x.t)} (sin responder)</span></summary>${enunciado(x)}</details>`).join("");
     const enunciado = (x) => `<div class="if-texto">${x.html}</div><p class="lab">Lo que pide el enunciado</p><ol>${x.tareas.map((t) => `<li>${esc(t)}</li>`).join("")}</ol><p class="if-duda"><b>Por aclarar:</b> ${esc(x.duda)}</p>`;
-    for (const f of D.fichas) f.busca = MOTOR.norm(f.t + " " + f.html.replace(/<[^>]+>/g, " "));
+    for (const f of L) f.busca = MOTOR.norm(f.t + " " + (f.html || f.enun.html).replace(/<[^>]+>/g, " "));
     let q, caja;
     function listar() {
       abierta = null;
-      zona.innerHTML = `<input type="search" class="if-buscar" placeholder="Buscar en las respuestas…" aria-label="Buscar en las respuestas"><div></div>`;
-      q = zona.firstChild; caja = zona.lastChild; q.value = buscado;
+      zona.innerHTML = (parte ? `<a class="if-volver" href="#">‹ Las autoevaluaciones</a><h2 class="if-preg" tabindex="-1">${parte.t}</h2>` : "") + `<input type="search" class="if-buscar" placeholder="Buscar en todas las respuestas…" aria-label="Buscar en todas las respuestas"><div></div>`;
+      q = zona.querySelector(".if-buscar"); caja = zona.lastChild; q.value = buscado;
       q.addEventListener("input", () => { buscado = q.value; pinta(); });
       pinta();
     }
     function una1(f) {
       const k = L.indexOf(f), otra = (d, t) => { const g = L[k + d]; return g ? `<a class="ch" href="#${g.id}" rel="${d < 0 ? "prev" : "next"}" title="${esc(num(g) + g.t)}">${t}</a>` : `<span class="ch" aria-disabled="true">${t}</span>`; };
       const pasos = `<span class="if-pasos">${otra(-1, "‹ Anterior")}${otra(1, "Siguiente ›")}</span>`;
-      if (!abierta) alto = scrollY;
+      if (!abierta) { alto = scrollY; buscando = !!buscado && !!q; }
+      const desde = buscando ? parte : parteDe(f), titDesde = buscando ? "Resultados de la búsqueda" : desde.t;
       abierta = f;
-      zona.innerHTML = `<div class="if-cab"><a class="if-volver" href="#">‹ Todas las respuestas</a><span class="suave">${k + 1} de ${L.length}</span>${pasos}</div>
+      zona.innerHTML = `<div class="if-cab"><a class="if-volver" href="#${desde ? desde.id : ""}">‹ ${titDesde}</a><span class="suave">${k + 1} de ${L.length}</span>${pasos}</div>
         <p class="suave if-donde">${esc(f.enun ? "Textos" : donde(f))}</p><h2 class="if-preg" tabindex="-1">${tit(f)}</h2>
         <div class="panel if-ficha">${f.enun ? enunciado(f.enun) : cuerpo(f)}</div><div class="if-cab if-cab-pie">${pasos}</div>`;
       if (enEsquema) verEsquema(zona.querySelector("[data-ver=esquema]"));
@@ -105,15 +113,17 @@
       if (a) { ev.preventDefault(); a.click(); }
     });
     const ir = () => {
-      const f = L.find((x) => x.id === location.hash.slice(1));
+      const h = location.hash.slice(1), f = L.find((x) => x.id === h);
       if (pc.matches && f) { una1(f); return arriba(); }
-      const volvia = abierta;
-      if (volvia || !caja) listar();
-      if (pc.matches) { if (volvia) window.scrollTo({ top: alto }); return; }
+      const volvia = abierta, antes = parte;
+      parte = f ? parteDe(f) : PARTES.find((p) => p.id === h) || null;
+      if (volvia ? !buscando : antes !== parte) buscado = "";      // la búsqueda solo se conserva al volver de una respuesta
+      listar();
+      if (volvia && (buscando || parteDe(volvia) === parte)) window.scrollTo({ top: alto }); else if (!f && antes !== parte) arriba();
       const d = f && document.getElementById("f-" + f.id); if (d) { d.open = true; d.scrollIntoView(); }
     };
     addEventListener("hashchange", ir); ir();
-    pc.addEventListener("change", () => { caja = null; ir(); });
+    pc.addEventListener("change", ir);
   }
 
   /* ---------- Teoría: moldes ---------- */
@@ -166,7 +176,7 @@
         <p class="suave">Cada una tiene tres niveles: con el guion delante, solo con palabras clave y en blanco. Se supera un nivel al tener el 80 % de las ideas.</p>
         <button type="button" class="boton-grande" data-azar>Una al azar de esta lista</button></div>
         <div class="fila if-filtros">${[...BLOQUES, ...(fallos ? [["fallos", `Por repasar (${fallos})`]] : [])].map(([b, t]) => `<button type="button" class="ch mini" data-filtro="${b}" aria-pressed="${filtro === b}">${t}</button>`).join("")}</div>
-        <div class="if-lista">${l.map((x) => `<a href="#${x.id}"><span>${num(x)}${esc(x.t)}<small>${esc(molde(x).t)}</small></span>${puntos(x.id)}</a>`).join("")}</div>`;
+        <div class="if-lista">${l.map((x) => `<a href="#${x.id}">${num(x) ? `<i class="if-n">${num(x).trim()}</i>` : ""}<span>${esc(x.t)}<small>${esc(molde(x).t)}</small></span>${puntos(x.id)}</a>`).join("")}</div>`;
     }
     const cab = () => `<a class="if-volver" href="#">‹ Todas las preguntas</a><p class="suave if-donde">${esc(donde(f))}</p><h2 class="if-preg">${esc(f.t)}</h2>`;
     function escribir() {
