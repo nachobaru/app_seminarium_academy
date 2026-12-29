@@ -37,7 +37,7 @@
   const puntos = (id) => { const n = niveles()[id] || 0; return `<span class="if-niv" role="img" aria-label="Nivel ${n} de 3">${[1, 2, 3].map((k) => `<i${k <= n ? ' class="si"' : ""}></i>`).join("")}</span>`; };
   const ojo = (f) => (f.ojo ? `<p class="if-ojo"><b>Ojo:</b> ${esc(f.ojo)}</p>` : "") + (f.duda ? `<p class="if-duda"><b>Por aclarar:</b> ${esc(f.duda)}</p>` : "");
   const chips = (l, c = "") => `<p class="if-chips">${l.map((x) => `<span class="${c}">${esc(x)}</span>`).join("")}</p>`;
-  const texto = (id) => { const x = D.textos.find((t) => t.id === id); return x ? `<details class="panel"><summary>Leer el texto <small>${esc(x.t)}</small></summary><div class="if-texto">${x.html}</div></details>` : ""; };
+  const texto = (id, abierto) => { const x = D.textos.find((t) => t.id === id); return x ? `<details class="panel"${abierto ? " open" : ""}><summary>Leer el texto <small>${esc(x.t)}</small></summary><div class="if-texto">${x.html}</div></details>` : ""; };
   const lista = (f, m) => `<ul class="if-marcar">${f.guion.map((g, i) => `<li><label><input type="checkbox" data-f="${f.id}" data-i="${i}"${m[i] ? " checked" : ""}><span>${esc(g.t)}</span></label></li>`).join("")}</ul>`;
 
   /* ---------- Teoría: las respuestas ----------
@@ -46,7 +46,7 @@
      anterior y la siguiente; si se está viendo el esquema, al pasar de una a otra se sigue en el esquema. */
   function vFichas() {
     const pc = matchMedia("(min-width: 1000px)"), sinHacer = D.textos.filter((x) => x.tareas), tit = (f) => num(f) + esc(f.t);
-    const L = [...BLOQUES.flatMap(([b]) => D.fichas.filter((f) => f.b === b)), ...sinHacer.map((x) => ({ id: "texto-" + x.id, b: "txt", t: x.t + " (sin responder)", enun: x }))];
+    const L = [...BLOQUES.flatMap(([b]) => D.fichas.filter((f) => f.b === b)), ...sinHacer.map((x) => ({ id: "texto-" + x.id, b: "txt", t: x.t + " (sin responder)", x: x.id, enun: x }))];
     const PARTES = [{ id: "autoevaluacion-1", t: "Autoevaluación 1", b: ["p1"] }, { id: "autoevaluacion-2", t: "Autoevaluación 2", b: ["voc", "p2"] }, { id: "textos", t: "Textos", b: ["txt"] }];
     const parteDe = (f) => PARTES.find((p) => p.b.includes(f.b)), cuantas = (b, uno, varios) => { const k = L.filter((f) => f.b === b).length; return `${k} ${k === 1 ? uno : varios}`; };
     PARTES[0].d = cuantas("p1", "pregunta", "preguntas"); PARTES[1].d = `Vocabulario (${cuantas("voc", "término", "términos")}) y ${cuantas("p2", "pregunta", "preguntas")}`; PARTES[2].d = [...new Set(L.filter((f) => f.b === "txt").map((f) => f.t.split(/[:(]/)[0].trim()))].join(", ");
@@ -57,24 +57,33 @@
         caja.innerHTML = `<nav class="if-partes" aria-label="Autoevaluaciones">${PARTES.map((p) => `<a href="#${p.id}"><span><b>${p.t}</b><small>${esc(p.d)}</small></span></a>`).join("")}</nav>`;
         return;
       }
+      if (!ps.length && parte.id === "textos") { caja.innerHTML = D.textos.map(porTexto).join(""); return; }
       let n = 0, antes = "";
       caja.innerHTML = BLOQUES.filter(([b]) => ps.length || parte.b.includes(b)).map(([b, nom]) => {
         const l = L.filter((f) => f.b === b && ps.every((p) => f.busca.includes(p)));
         n += l.length;
         if (!l.length) return "";
         const [aut, sub] = nom.split(" · "), nueva = ps.length && aut !== antes; antes = aut;
-        return (nueva ? `<h2 class="titulo-seccion">${aut}</h2>` : "") + (sub ? `<h3 class="if-sub">${sub}</h3>` : "") + `<div class="if-lista">` + l.map((f, i) => (f.sec && (!i || l[i - 1].sec !== f.sec) ? `<h4 class="lab">${esc(apartado(f.sec))}</h4>` : "") + (pc.matches ? `<a href="#${f.id}">${fila(f)}</a>` : una(f))).join("") + "</div>";
+        return (nueva ? `<h2 class="titulo-seccion">${aut}</h2>` : "") + (sub ? `<h3 class="if-sub">${sub}</h3>` : "") + `<div class="if-lista">` + l.map((f, i) => (f.sec && (!i || l[i - 1].sec !== f.sec) ? `<h4 class="lab">${esc(apartado(f.sec))}</h4>` : "") + entrada(f)).join("") + "</div>";
       }).join("") + (n ? "" : `<p class="suave">No hay ninguna respuesta con esas palabras.</p>`);
     };
+    /* Cada texto con el original (en el móvil, plegado) y, al lado o debajo, sus preguntas numeradas */
+    const porTexto = (x) => {
+      const l = L.filter((f) => f.x === x.id), corto = (f) => { const c = f.enun ? "Comentario (sin responder)" : f.t.split(": ").slice(1).join(": ") || "Comentario del texto"; return c[0].toUpperCase() + c.slice(1); };
+      return `<section class="if-por-texto" id="texto-de-${x.id}"><h3 class="if-sub">${esc(x.t)}</h3><p class="suave">Autoevaluación ${x.aut}</p><div class="if-dos">
+        <details class="panel"${pc.matches ? " open" : ""}><summary>El texto</summary><div class="if-original">${x.html}</div></details>
+        <div><p class="lab">${l.length > 1 ? "Preguntas" : "Pregunta"}</p><div class="if-lista">${l.map((f, i) => entrada(f, `${l.length > 1 ? `<i class="if-n">${i + 1}.</i>` : ""}<span>${esc(corto(f))}</span>`)).join("")}</div></div></div></section>`;
+    };
+    const entrada = (f, h = fila(f)) => pc.matches ? `<a href="#${f.id}">${h}</a>` : una(f, h);
     const fila = (f) => `${num(f) ? `<i class="if-n">${num(f).trim()}</i>` : ""}<span>${esc(f.t)}</span>`;
-    const una = (f) => `<details class="if-ficha" id="f-${f.id}"><summary>${fila(f)}</summary>${f.enun ? enunciado(f.enun) : cuerpo(f)}</details>`;
+    const una = (f, h) => `<details class="if-ficha" id="f-${f.id}"><summary>${h}</summary>${f.enun ? enunciado(f.enun) : cuerpo(f)}</details>`;
     const cuerpo = (f) => `${esquemasDe(f.id).length ? `<div class="pestanas" role="group" aria-label="Cómo verla"><button type="button" data-ver="texto" aria-pressed="true">Respuesta</button><button type="button" data-ver="esquema" aria-pressed="false">Esquema</button></div><div data-esquema="${f.id}" hidden></div>` : ""}<div class="if-dos"><div>
       <p class="lab">Guion</p><ol class="if-guion">${f.guion.map((g) => `<li>${esc(g.t)}</li>`).join("")}</ol>${ojo(f)}
       <p class="lab">No pueden faltar</p>${chips(MOTOR.claves(f))}
       <p class="suave">Molde: <a href="moldes.html#${f.molde}">${esc(molde(f).t)}</a> · ${largo(f)} palabras</p>
       <a class="ch" href="redactar.html#${f.id}">Redactarla</a></div>
       <div class="if-resp"><p class="lab">Respuesta completa</p>${f.html}</div></div>`;
-    const enunciado = (x) => `<div class="if-texto">${x.html}</div><p class="lab">Lo que pide el enunciado</p><ol>${x.tareas.map((t) => `<li>${esc(t)}</li>`).join("")}</ol><p class="if-duda"><b>Por aclarar:</b> ${esc(x.duda)}</p>`;
+    const enunciado = (x) => `<p class="lab">Lo que pide el enunciado</p><ol>${x.tareas.map((t) => `<li>${esc(t)}</li>`).join("")}</ol><p class="if-duda"><b>Por aclarar:</b> ${esc(x.duda)}</p>`;
     for (const f of L) f.busca = MOTOR.norm(f.t + " " + (f.html || f.enun.html).replace(/<[^>]+>/g, " "));
     let q, caja;
     function listar() {
@@ -92,7 +101,7 @@
       abierta = f;
       zona.innerHTML = `<div class="if-cab"><a class="if-volver" href="#${desde ? desde.id : ""}">‹ ${titDesde}</a><span class="suave">${k + 1} de ${L.length}</span>${pasos}</div>
         <p class="suave if-donde">${esc(f.enun ? "Textos" : donde(f))}</p><h2 class="if-preg" tabindex="-1">${tit(f)}</h2>
-        <div class="panel if-ficha">${f.enun ? enunciado(f.enun) : cuerpo(f)}</div><div class="if-cab if-cab-pie">${pasos}</div>`;
+        ${f.x ? texto(f.x, !!f.enun) : ""}<div class="panel if-ficha">${f.enun ? enunciado(f.enun) : cuerpo(f)}</div><div class="if-cab if-cab-pie">${pasos}</div>`;
       if (enEsquema) verEsquema(zona.querySelector("[data-ver=esquema]"));
       zona.querySelector(".if-preg").focus({ preventScroll: true });
     }

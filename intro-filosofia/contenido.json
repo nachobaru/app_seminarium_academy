@@ -3286,6 +3286,143 @@
    "ojo": "Las preguntas son del profesor; las respuestas salen de la obra completa, no solo del Texto 1.",
    "html": "<p>Se responden con la obra completa, porque el Texto 1 sólo recoge el comienzo.</p><ul>\n<li><p><strong>¿Quiénes van al cielo?</strong> El Pobre y la Discreción (la Religión) suben los primeros a la mesa del Autor.</p></li>\n<li><p><strong>¿Y al purgatorio quiénes van?</strong> El Rey, la Hermosura y el Labrador, que lloraron sus culpas y pidieron misericordia. Al Rey se le perdona enseguida la pena, porque dio la mano a la Religión; la Hermosura y el Labrador suben al final.</p></li>\n<li><p><strong>¿El rico va al infierno?</strong> Sí. El Autor lo arroja de su compañía «eternamente». El Niño, que no llegó a nacer, queda «sin pena ni gloria».</p></li>\n<li><p><strong>¿Es determinista la obra?</strong> No. El papel viene dado, pero no el modo de hacerlo. El Autor podría enmendar los yerros y no lo hace, porque dio a los hombres «albedrío superior a las pasiones humanas, por no quitarles la acción de merecer con sus obras», y los deja «hacer libres sus papeles».</p></li>\n<li><p><strong>¿No se pueden intercambiar los papeles?</strong> No: los reparte el Autor. El Pobre se queja del suyo, y la respuesta es que «con cualquier papel se gana»: cuenta igual quien hace bien de pobre que quien hace bien de rey. La libertad no está en elegir el papel, sino en representarlo bien: «Obrar bien, que Dios es Dios».</p></li>\n<li><p><strong>¿Qué tiene que ver todo esto con la persona como máscara?</strong> «Persona» (prósopon) era la máscara con la que el actor representaba. En la obra, el papel (rey, rico, pobre) es la máscara, y es prestado: al morir se devuelve, «salga tu persona desnuda de la farsa de la vida». Queda quien uno es de verdad, el alguien que ha actuado y que responde de sus obras.</p></li>\n<li><p><strong>¿Qué tipo de igualdad hay al final de la representación?</strong> La de la muerte, que quita a todos los atributos del papel: «del sepulcro iguales somos». Es también la igualdad de origen: el Pobre tiene «igual alma» que el Rey. Pero no es igualdad en el premio, que depende de cómo ha obrado cada uno.</p></li>\n</ul>",
    "x": "calderon"
+  },
+  {
+   "id": "t-8",
+   "t": "Fides et ratio: términos más relevantes y cómo se entienden",
+   "b": "txt",
+   "molde": "texto",
+   "guion": [
+    {
+     "t": "Creer / creencia: conocer fiándose de otro; aquí equivale a la fe, que es un conocimiento cierto",
+     "c": [
+      "creencia",
+      "confianza",
+      "fe",
+      "cierto"
+     ]
+    },
+    {
+     "t": "Evidencia lograda personalmente: lo que uno ve o comprueba por sí mismo",
+     "c": [
+      "evidencia",
+      "por sí mismo"
+     ]
+    },
+    {
+     "t": "Relación interpersonal y capacidad de confiar",
+     "c": [
+      "relación interpersonal",
+      "confiar"
+     ]
+    }
+   ],
+   "ojo": "El enunciado avisa en una nota: aquí «creencia» es la fe, no una convicción ni una opinión. Es lo primero que hay que decir.",
+   "duda": "Respuesta redactada por Claude a partir del texto y de tus respuestas 10 a 16. El profesor no la ha revisado.",
+   "html": "<ul><li><p><strong>Creer / creencia:</strong> conocer algo por la confianza en otra persona que lo sabe. Aquí equivale a la fe: un conocimiento cierto, basado en la revelación sobrenatural. No es la «creencia» como convicción a la que uno llega por experiencia, por cultura o por lo que piensan los demás, que da cierta seguridad, pero no absoluta.</p></li><li><p><strong>Evidencia lograda personalmente:</strong> lo que uno ve o comprueba por sí mismo, sin intermediarios.</p></li><li><p><strong>Forma imperfecta de conocimiento:</strong> la creencia lo es porque quien cree no ve por sí mismo lo que cree.</p></li><li><p><strong>Relación interpersonal:</strong> el vínculo entre el que cree y la persona a la que cree.</p></li><li><p><strong>Capacidad de confiar:</strong> la más radical, porque compromete a la persona entera y no solo a su inteligencia.</p></li></ul>",
+   "x": "fides"
+  },
+  {
+   "id": "t-9",
+   "t": "Fides et ratio: distinción entre ciencia y fe",
+   "b": "txt",
+   "molde": "texto",
+   "guion": [
+    {
+     "t": "La ciencia se apoya en la evidencia lograda personalmente",
+     "c": [
+      "ciencia",
+      "evidencia"
+     ]
+    },
+    {
+     "t": "La fe se apoya en los conocimientos adquiridos por otras personas",
+     "c": [
+      "fe",
+      "otras personas"
+     ]
+    },
+    {
+     "t": "Como conocimiento es más perfecta la evidencia; humanamente es más rica la creencia",
+     "c": [
+      "imperfecta",
+      "más rica"
+     ]
+    }
+   ],
+   "duda": "Respuesta redactada por Claude a partir del texto y de tus respuestas 10 a 16. El profesor no la ha revisado.",
+   "html": "<p>Se distinguen por aquello en lo que se apoyan. La <strong>ciencia</strong> se apoya en la «evidencia lograda personalmente»: sé porque lo veo o lo demuestro yo. La <strong>fe</strong> se apoya en los «conocimientos adquiridos por otras personas»: sé porque me fío de quien lo sabe.</p><p>Por eso, como conocimiento, la fe parece una forma «imperfecta», que la evidencia debe perfeccionar. Es imperfecta porque falta la evidencia propia, no porque falte certeza. Pero desde el punto de vista humano es «más rica», porque incluye una relación con otra persona. El texto no las opone: habla de una «tensión» entre las dos.</p>",
+   "x": "fides"
+  },
+  {
+   "id": "t-10",
+   "t": "Fides et ratio: tesis fundamental",
+   "b": "txt",
+   "molde": "texto",
+   "guion": [
+    {
+     "t": "Creer es menos perfecto que la evidencia como conocimiento",
+     "c": [
+      "creer",
+      "evidencia"
+     ]
+    },
+    {
+     "t": "Pero es más rico humanamente, porque une a las personas por la confianza",
+     "c": [
+      "más rico",
+      "personas",
+      "confianza"
+     ]
+    }
+   ],
+   "duda": "Respuesta redactada por Claude a partir del texto y de tus respuestas 10 a 16. El profesor no la ha revisado.",
+   "html": "<p>Creer es un modo de conocer menos perfecto que la evidencia personal, pero con frecuencia más rico humanamente, porque no solo da un conocimiento: une a las personas por la confianza.</p>",
+   "x": "fides"
+  },
+  {
+   "id": "t-11",
+   "t": "Fides et ratio: tesis que apoyan la tesis fundamental",
+   "b": "txt",
+   "molde": "texto",
+   "guion": [
+    {
+     "t": "Quien cree confía en lo que otros conocen",
+     "c": [
+      "confía"
+     ]
+    },
+    {
+     "t": "La creencia es imperfecta y se perfecciona con la evidencia",
+     "c": [
+      "imperfecta",
+      "evidencia"
+     ]
+    },
+    {
+     "t": "La creencia incluye una relación interpersonal",
+     "c": [
+      "relación interpersonal"
+     ]
+    },
+    {
+     "t": "Pone en juego la capacidad de confiar, no solo la de conocer",
+     "c": [
+      "capacidad",
+      "confiar"
+     ]
+    },
+    {
+     "t": "Lleva a una relación más estable e íntima",
+     "c": [
+      "estable",
+      "íntima"
+     ]
+    }
+   ],
+   "duda": "Respuesta redactada por Claude a partir del texto y de tus respuestas 10 a 16. El profesor no la ha revisado.",
+   "html": "<ol><li><p>Quien cree confía en los conocimientos adquiridos por otras personas.</p></li><li><p>Por una parte, la creencia parece un conocimiento imperfecto, que debe perfeccionarse poco a poco con la evidencia lograda personalmente.</p></li><li><p>Por otra, es más rica que la simple evidencia, porque incluye una relación interpersonal.</p></li><li><p>Pone en juego no solo la inteligencia, sino la capacidad más radical de confiar en otros.</p></li><li><p>Al confiar, se entra en una relación más estable e íntima con ellos.</p></li></ol>",
+   "x": "fides"
   }
  ],
  "contrastes": [
@@ -4153,24 +4290,20 @@
   {
    "id": "aristoteles",
    "t": "Energeia y kinesis (Metafísica IX, 6)",
-   "html": "<p><strong>\"</strong>Puesto que las acciones <strong>(<u>praxeon</u>)</strong> que tiene término <strong>(<u>peras</u>)</strong> ninguna es fin <strong>(<u>telos</u>)</strong> sino que todas están subordinadas al fin -por ejemplo, del adelgazar es fin la delgadez, y las partes del cuerpo, mientras adelgaza, están así en movimiento <strong>(<u>en kinesei</u>),</strong> no existiendo aquellas cosas a cuya consecución se ordena el movimiento, estos procesos no son una acción <strong>(<u>praxis)</u></strong> o al menos no una acción (<strong>praxis</strong>) perfecta (puesto que no un fin).</p><ul>\n<li><p><strong>Acción [praxis perfecta]</strong> es aquella en la que se da el fin... […]</p></li>\n</ul><ul>\n<li><p>Así, pues, unos pueden ser llamados movimientos (<strong>kinesis</strong>), y otros, <strong>actos (<u>enérgeia</u>).</strong></p></li>\n<li><p>Pues todo movimiento es imperfecto: así el adelgazamiento, el aprender, el caminar, la edificación; estos son, en efecto movimientos, y, por tanto, imperfectos, pues uno no camina y al mismo tiempo llega, ni edifica y termina de edificar, ni deviene <strong>(<u>gignetai</u>)</strong> y ha llegado a ser <strong>(<u>gégonen</u>),</strong> o se mueve y ha llegado al término del movimiento, sino que son cosas distintas, como también mover y haber movido.</p></li>\n<li><p>En cambio <strong>haber visto y ver al mismo tiempo es lo mismo</strong> y pensar y haber pensado. A esto llamo acto y a lo anterior movimiento<strong>\".</strong> (<em><strong>Met.,</strong></em> IX, 6, 1048b 19-35).</p></li>\n</ul>"
+   "html": "<p><strong>\"</strong>Puesto que las acciones <strong>(<u>praxeon</u>)</strong> que tiene término <strong>(<u>peras</u>)</strong> ninguna es fin <strong>(<u>telos</u>)</strong> sino que todas están subordinadas al fin -por ejemplo, del adelgazar es fin la delgadez, y las partes del cuerpo, mientras adelgaza, están así en movimiento <strong>(<u>en kinesei</u>),</strong> no existiendo aquellas cosas a cuya consecución se ordena el movimiento, estos procesos no son una acción <strong>(<u>praxis)</u></strong> o al menos no una acción (<strong>praxis</strong>) perfecta (puesto que no un fin).</p><ul>\n<li><p><strong>Acción [praxis perfecta]</strong> es aquella en la que se da el fin... […]</p></li>\n</ul><ul>\n<li><p>Así, pues, unos pueden ser llamados movimientos (<strong>kinesis</strong>), y otros, <strong>actos (<u>enérgeia</u>).</strong></p></li>\n<li><p>Pues todo movimiento es imperfecto: así el adelgazamiento, el aprender, el caminar, la edificación; estos son, en efecto movimientos, y, por tanto, imperfectos, pues uno no camina y al mismo tiempo llega, ni edifica y termina de edificar, ni deviene <strong>(<u>gignetai</u>)</strong> y ha llegado a ser <strong>(<u>gégonen</u>),</strong> o se mueve y ha llegado al término del movimiento, sino que son cosas distintas, como también mover y haber movido.</p></li>\n<li><p>En cambio <strong>haber visto y ver al mismo tiempo es lo mismo</strong> y pensar y haber pensado. A esto llamo acto y a lo anterior movimiento<strong>\".</strong> (<em><strong>Met.,</strong></em> IX, 6, 1048b 19-35).</p></li>\n</ul>",
+   "aut": 2
   },
   {
    "id": "calderon",
    "t": "El gran teatro del mundo (Texto 1)",
-   "html": "<p><b>MUNDO</b><br>¿Quién me saca de mí? ¿Quién me da voces?</p><p><b>AUTOR</b><br>Es tu Autor Soberano.<br>De mi voz un suspiro, de mi mano<br>un rasgo es quien te informa,<br>y a su obscura materia le da forma.</p><p><b>MUNDO</b><br>Pues ¿qué es lo que me mandas? ¿Qué me quieres?</p><p><b>AUTOR</b><br>Pues soy tu Autor, y tú mi hechura eres,<br>hoy, de un concepto mío<br>la ejecución a tus aplausos fío.<br>Una fiesta hacer quiero<br>a mi mismo poder, si considero<br>que solo a ostentación de mi grandeza<br>fiestas hará la gran naturaleza;<br>y como siempre ha sido<br>lo que más ha alegrado y divertido<br>la representación bien aplaudida,<br>y es representación la humana vida,<br>una comedia sea<br>la que hoy el cielo en tu teatro vea.<br>Si soy Autor y si la fiesta es mía,<br>por fuerza la ha de hacer mi compañía.<br>Y pues que yo escogí de los primeros<br>los hombres, y ellos son mis compañeros,<br>ellos, en el Teatro<br>del mundo, que contiene partes cuatro,<br>con estilo oportuno<br>han de representar. Yo a cada uno<br>el papel le daré que le convenga ,<br>y porque en fiesta igual su parte tenga<br>el hermoso aparato<br>de apariencias, de trajes el ornato,<br>hoy prevenido quiero<br>que, alegre, liberal y lisonjero,<br>fabriques apariencias<br>que de dudas se pasen a evidencias .<br>Seremos, yo el Autor , en un instante,<br>tú el teatro , y el hombre el recitante .</p>"
+   "html": "<p><b>MUNDO</b><br>¿Quién me saca de mí? ¿Quién me da voces?</p><p><b>AUTOR</b><br>Es tu Autor Soberano.<br>De mi voz un suspiro, de mi mano<br>un rasgo es quien te informa,<br>y a su obscura materia le da forma.</p><p><b>MUNDO</b><br>Pues ¿qué es lo que me mandas? ¿Qué me quieres?</p><p><b>AUTOR</b><br>Pues soy tu Autor, y tú mi hechura eres,<br>hoy, de un concepto mío<br>la ejecución a tus aplausos fío.<br>Una fiesta hacer quiero<br>a mi mismo poder, si considero<br>que solo a ostentación de mi grandeza<br>fiestas hará la gran naturaleza;<br>y como siempre ha sido<br>lo que más ha alegrado y divertido<br>la representación bien aplaudida,<br>y es representación la humana vida,<br>una comedia sea<br>la que hoy el cielo en tu teatro vea.<br>Si soy Autor y si la fiesta es mía,<br>por fuerza la ha de hacer mi compañía.<br>Y pues que yo escogí de los primeros<br>los hombres, y ellos son mis compañeros,<br>ellos, en el Teatro<br>del mundo, que contiene partes cuatro,<br>con estilo oportuno<br>han de representar. Yo a cada uno<br>el papel le daré que le convenga ,<br>y porque en fiesta igual su parte tenga<br>el hermoso aparato<br>de apariencias, de trajes el ornato,<br>hoy prevenido quiero<br>que, alegre, liberal y lisonjero,<br>fabriques apariencias<br>que de dudas se pasen a evidencias .<br>Seremos, yo el Autor , en un instante,<br>tú el teatro , y el hombre el recitante .</p>",
+   "aut": 2
   },
   {
    "id": "fides",
    "t": "Fides et ratio, n. 32",
-   "html": "<p>Cada uno, al creer, confía en los conocimientos adquiridos por otras <strong>persona</strong>s. En ello se puede percibir una tensión significativa:</p><ul>\n<li><p><strong>por una</strong> parte el conocimiento a través de una creencia parece una forma imperfecta de conocimiento, que debe perfeccionarse progresivamente mediante la evidencia lograda <strong>persona</strong>lmente;</p></li>\n<li><p><strong>por otra</strong>, la creencia con frecuencia resulta más rica desde el punto de vista humano que la simple evidencia, porque incluye una relación <strong>interpersona</strong>l y pone en juego no sólo las posibilidades cognoscitivas, sino también la capacidad más radical de confiar en otras <strong>persona</strong>s, entrando así en <strong>una relación más estable e íntima con ellas</strong>. (Juan Pablo II, <em>Fide et ratio</em>, pgr. 32.)</p></li>\n</ul>",
-   "tareas": [
-    "Términos más relevantes y cómo se entienden en el texto",
-    "¿Cómo se establece en el texto la distinción entre ciencia y fe?",
-    "Tesis fundamental",
-    "Tesis que apoyan la tesis fundamental"
-   ],
-   "duda": "El enunciado de la primera autoevaluación pide comentar este texto, pero la versión revisada no trae la respuesta. El enunciado avisa de que aquí «creencia» equivale a fe."
+   "html": "<p>Cada uno, al creer, confía en los conocimientos adquiridos por otras <strong>persona</strong>s. En ello se puede percibir una tensión significativa:</p><ul>\n<li><p><strong>por una</strong> parte el conocimiento a través de una creencia parece una forma imperfecta de conocimiento, que debe perfeccionarse progresivamente mediante la evidencia lograda <strong>persona</strong>lmente;</p></li>\n<li><p><strong>por otra</strong>, la creencia con frecuencia resulta más rica desde el punto de vista humano que la simple evidencia, porque incluye una relación <strong>interpersona</strong>l y pone en juego no sólo las posibilidades cognoscitivas, sino también la capacidad más radical de confiar en otras <strong>persona</strong>s, entrando así en <strong>una relación más estable e íntima con ellas</strong>. (Juan Pablo II, <em>Fide et ratio</em>, pgr. 32.)</p></li>\n</ul><p><small><b>Nota del enunciado:</b> Aquí la palabra creencia es equivalente a lo que hemos llamado fe, que es un conocimiento cierto basado en la revelación sobrenatural. Se distingue de la creencia en el sentido de convicciones a las que uno llega por experiencia propia, por cultura, por modos de ver compartidos con otras personas, etc. Esta “creencia” proporciona cierta seguridad de estar en la verdad, pero no absoluta como la ofrece la fe sobrenatural.</small></p>",
+   "aut": 1
   }
  ],
  "esquemas": [
