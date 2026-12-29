@@ -10,13 +10,15 @@
   const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const poner = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin espacio o privado */ } };
   const arriba = () => window.scrollTo({ top: 0 });
-  const BLOQUES = [["p1", "Autoevaluación 1"], ["p2", "Autoevaluación 2"], ["voc", "Vocabulario"], ["txt", "Textos"]];
+  /* En el orden de las autoevaluaciones: la segunda empieza por el vocabulario (cinco apartados) y sigue con las preguntas */
+  const BLOQUES = [["p1", "Autoevaluación 1"], ["voc", "Autoevaluación 2 · Vocabulario"], ["p2", "Autoevaluación 2 · Preguntas"], ["txt", "Textos"]];
   const APTO = 0.8;                                    // ideas que hay que tener para dar un nivel por superado
   let D, F;
   const ficha = (id) => F.get(id);
   const molde = (f) => D.moldes.find((m) => m.id === f.molde);
   const num = (f) => f.b === "p1" || f.b === "p2" ? f.id.split("-")[1] + ". " : "";
-  const donde = (f) => BLOQUES.find((b) => b[0] === f.b)[1] + (f.sec ? " · " + f.sec : "");
+  const donde = (f) => BLOQUES.find((b) => b[0] === f.b)[1] + (f.sec ? " · " + apartado(f.sec) : "");
+  const apartado = (sec) => { const l = [...new Set(D.fichas.map((f) => f.sec).filter(Boolean))]; return `${l.indexOf(sec) + 1}. ${sec}`; };
   const esquemasDe = (id) => (D.esquemas || []).filter((e) => e.f.includes(id));
   const largo = (f) => MOTOR.palabras(f.html.replace(/<[^>]+>/g, " "));
 
@@ -47,11 +49,13 @@
     let buscado = "", alto = 0, enEsquema = false, abierta = null;
     const pinta = () => {
       const ps = MOTOR.norm(q.value).split(" ").filter(Boolean);
-      let n = 0;
+      let n = 0, antes = "";
       caja.innerHTML = BLOQUES.map(([b, nom]) => {
         const l = D.fichas.filter((f) => f.b === b && ps.every((p) => f.busca.includes(p)));
         n += l.length;
-        return l.length ? `<h2 class="titulo-seccion">${nom}</h2>` + (pc.matches ? `<div class="if-lista">` : "") + l.map((f, i) => (f.sec && (!i || l[i - 1].sec !== f.sec) ? `<h3 class="lab">${esc(f.sec)}</h3>` : "") + (pc.matches ? `<a href="#${f.id}"><span>${tit(f)}</span></a>` : una(f))).join("") + (pc.matches ? "</div>" : "") : "";
+        if (!l.length) return "";
+        const [aut, sub] = nom.split(" · "), nueva = aut !== antes; antes = aut;
+        return (nueva ? `<h2 class="titulo-seccion">${aut}</h2>` : "") + (sub ? `<h3 class="if-sub">${sub}</h3>` : "") + (pc.matches ? `<div class="if-lista">` : "") + l.map((f, i) => (f.sec && (!i || l[i - 1].sec !== f.sec) ? `<h4 class="lab">${esc(apartado(f.sec))}</h4>` : "") + (pc.matches ? `<a href="#${f.id}"><span>${tit(f)}</span></a>` : una(f))).join("") + (pc.matches ? "</div>" : "");
       }).join("") + (ps.length ? "" : pendientes()) + (n ? "" : `<p class="suave">No hay ninguna respuesta con esas palabras.</p>`);
     };
     const una = (f) => `<details class="panel if-ficha" id="f-${f.id}"><summary><span>${tit(f)}</span></summary>${cuerpo(f)}</details>`;
@@ -216,7 +220,7 @@
 
   /* ---------- Práctica: esquemas tapados ---------- */
   function vEsquemas() {
-    const L = D.esquemas || [], grupo = (e) => e.aut === 1 ? "Autoevaluación 1" : e.sec === "Preguntas" ? "Autoevaluación 2" : e.sec.split(":")[0];
+    const L = D.esquemas || [], grupo = (e) => BLOQUES[e.aut === 1 ? 0 : e.sec === "Preguntas" ? 2 : e.sec === "Textos" ? 3 : 1][1];
     const grupos = [...new Set(L.map(grupo))], sabidos = () => PROGRESO.ajustes(E).sabidos || {}, fallados = () => { const x = PROGRESO.de(E).fallos; return L.filter((e) => x[e.id]); };
     let filtro = grupos[0], e = null;
     const enFiltro = (x) => filtro === "fallos" ? PROGRESO.de(E).fallos[x.id] : grupo(x) === filtro;

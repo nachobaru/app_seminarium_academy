@@ -54,3 +54,4 @@
 .if-lista > .lab { grid-column: 1 / -1; margin: 10px 0 0; } .if-sin { margin-top: 6px; }
 .if-pasos { display: flex; gap: 8px; } .if-pasos .ch[aria-disabled] { opacity: .45; cursor: default; }
 .if-cab > .if-volver { margin-right: auto; } .if-cab-pie { justify-content: flex-end; } .if-preg:focus { outline: none; }
+.if-sub { font: 600 1.25rem/1.25 var(--serif); margin: 14px 0 8px; } .if-sub + .if-lista > .lab:first-child { margin-top: 0; }
