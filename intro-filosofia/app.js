@@ -38,42 +38,78 @@
   const texto = (id) => { const x = D.textos.find((t) => t.id === id); return x ? `<details class="panel"><summary>Leer el texto <small>${esc(x.t)}</small></summary><div class="if-texto">${x.html}</div></details>` : ""; };
   const lista = (f, m) => `<ul class="if-marcar">${f.guion.map((g, i) => `<li><label><input type="checkbox" data-f="${f.id}" data-i="${i}"${m[i] ? " checked" : ""}><span>${esc(g.t)}</span></label></li>`).join("")}</ul>`;
 
-  /* ---------- Teoría: las respuestas ---------- */
+  /* ---------- Teoría: las respuestas ----------
+     En el móvil se despliegan en la misma lista. En el ordenador la lista solo lleva los títulos y cada respuesta se abre en su
+     pantalla (#id), con la anterior y la siguiente; si se está viendo el esquema, al pasar de una a otra se sigue en el esquema. */
   function vFichas() {
+    const pc = matchMedia("(min-width: 1000px)"), sinHacer = D.textos.filter((x) => x.tareas), tit = (f) => num(f) + esc(f.t);
+    const L = [...BLOQUES.flatMap(([b]) => D.fichas.filter((f) => f.b === b)), ...sinHacer.map((x) => ({ id: "texto-" + x.id, b: "txt", t: x.t + " (sin responder)", enun: x }))];
+    let buscado = "", alto = 0, enEsquema = false, abierta = null;
     const pinta = () => {
       const ps = MOTOR.norm(q.value).split(" ").filter(Boolean);
       let n = 0;
       caja.innerHTML = BLOQUES.map(([b, nom]) => {
         const l = D.fichas.filter((f) => f.b === b && ps.every((p) => f.busca.includes(p)));
         n += l.length;
-        return l.length ? `<h2 class="titulo-seccion">${nom}</h2>` + l.map((f, i) => (f.sec && (!i || l[i - 1].sec !== f.sec) ? `<h3 class="lab">${esc(f.sec)}</h3>` : "") + una(f)).join("") : "";
+        return l.length ? `<h2 class="titulo-seccion">${nom}</h2>` + (pc.matches ? `<div class="if-lista">` : "") + l.map((f, i) => (f.sec && (!i || l[i - 1].sec !== f.sec) ? `<h3 class="lab">${esc(f.sec)}</h3>` : "") + (pc.matches ? `<a href="#${f.id}"><span>${tit(f)}</span></a>` : una(f))).join("") + (pc.matches ? "</div>" : "") : "";
       }).join("") + (ps.length ? "" : pendientes()) + (n ? "" : `<p class="suave">No hay ninguna respuesta con esas palabras.</p>`);
     };
-    const una = (f) => `<details class="panel if-ficha" id="f-${f.id}"><summary><span>${num(f)}${esc(f.t)}</span></summary>${esquemasDe(f.id).length ? `<div class="pestanas" role="group" aria-label="Cómo verla"><button type="button" data-ver="texto" aria-pressed="true">Respuesta</button><button type="button" data-ver="esquema" aria-pressed="false">Esquema</button></div><div data-esquema="${f.id}" hidden></div>` : ""}<div class="if-dos"><div>
+    const una = (f) => `<details class="panel if-ficha" id="f-${f.id}"><summary><span>${tit(f)}</span></summary>${cuerpo(f)}</details>`;
+    const cuerpo = (f) => `${esquemasDe(f.id).length ? `<div class="pestanas" role="group" aria-label="Cómo verla"><button type="button" data-ver="texto" aria-pressed="true">Respuesta</button><button type="button" data-ver="esquema" aria-pressed="false">Esquema</button></div><div data-esquema="${f.id}" hidden></div>` : ""}<div class="if-dos"><div>
       <p class="lab">Guion</p><ol class="if-guion">${f.guion.map((g) => `<li>${esc(g.t)}</li>`).join("")}</ol>${ojo(f)}
       <p class="lab">No pueden faltar</p>${chips(MOTOR.claves(f))}
       <p class="suave">Molde: <a href="moldes.html#${f.molde}">${esc(molde(f).t)}</a> · ${largo(f)} palabras</p>
       <a class="ch" href="redactar.html#${f.id}">Redactarla</a></div>
-      <div class="if-resp"><p class="lab">Respuesta completa</p>${f.html}</div></div></details>`;
-    const pendientes = () => D.textos.filter((x) => x.tareas).map((x) => `<details class="panel if-ficha"><summary><span>${esc(x.t)} (sin responder)</span></summary>
-      <div class="if-texto">${x.html}</div><p class="lab">Lo que pide el enunciado</p><ol>${x.tareas.map((t) => `<li>${esc(t)}</li>`).join("")}</ol><p class="if-duda"><b>Por aclarar:</b> ${esc(x.duda)}</p></details>`).join("");
+      <div class="if-resp"><p class="lab">Respuesta completa</p>${f.html}</div></div>`;
+    const pendientes = () => pc.matches ? `<div class="if-lista if-sin">${L.filter((f) => f.enun).map((f) => `<a href="#${f.id}"><span>${tit(f)}</span></a>`).join("")}</div>`
+      : sinHacer.map((x) => `<details class="panel if-ficha"><summary><span>${esc(x.t)} (sin responder)</span></summary>${enunciado(x)}</details>`).join("");
+    const enunciado = (x) => `<div class="if-texto">${x.html}</div><p class="lab">Lo que pide el enunciado</p><ol>${x.tareas.map((t) => `<li>${esc(t)}</li>`).join("")}</ol><p class="if-duda"><b>Por aclarar:</b> ${esc(x.duda)}</p>`;
     for (const f of D.fichas) f.busca = MOTOR.norm(f.t + " " + f.html.replace(/<[^>]+>/g, " "));
-    zona.innerHTML = `<input type="search" class="if-buscar" placeholder="Buscar en las respuestas…" aria-label="Buscar en las respuestas"><div></div>`;
-    const q = zona.firstChild, caja = zona.lastChild;
-    q.addEventListener("input", pinta);
-    caja.addEventListener("click", (ev) => {
-      const b = ev.target.closest("[data-ver]"); if (!b) return;
-      const d = b.closest("details"), z = d.querySelector("[data-esquema]"), si = b.dataset.ver === "esquema";
+    let q, caja;
+    function listar() {
+      abierta = null;
+      zona.innerHTML = `<input type="search" class="if-buscar" placeholder="Buscar en las respuestas…" aria-label="Buscar en las respuestas"><div></div>`;
+      q = zona.firstChild; caja = zona.lastChild; q.value = buscado;
+      q.addEventListener("input", () => { buscado = q.value; pinta(); });
+      pinta();
+    }
+    function una1(f) {
+      const k = L.indexOf(f), otra = (d, t) => { const g = L[k + d]; return g ? `<a class="ch" href="#${g.id}" rel="${d < 0 ? "prev" : "next"}" title="${esc(num(g) + g.t)}">${t}</a>` : `<span class="ch" aria-disabled="true">${t}</span>`; };
+      const pasos = `<span class="if-pasos">${otra(-1, "‹ Anterior")}${otra(1, "Siguiente ›")}</span>`;
+      if (!abierta) alto = scrollY;
+      abierta = f;
+      zona.innerHTML = `<div class="if-cab"><a class="if-volver" href="#">‹ Todas las respuestas</a><span class="suave">${k + 1} de ${L.length}</span>${pasos}</div>
+        <p class="suave if-donde">${esc(f.enun ? "Textos" : donde(f))}</p><h2 class="if-preg" tabindex="-1">${tit(f)}</h2>
+        <div class="panel if-ficha">${f.enun ? enunciado(f.enun) : cuerpo(f)}</div><div class="if-cab if-cab-pie">${pasos}</div>`;
+      if (enEsquema) verEsquema(zona.querySelector("[data-ver=esquema]"));
+      zona.querySelector(".if-preg").focus({ preventScroll: true });
+    }
+    function verEsquema(b) {
+      if (!b) return;
+      const d = b.closest(".if-ficha"), z = d.querySelector("[data-esquema]"), si = b.dataset.ver === "esquema";
       if (si && !z.firstChild) for (const e of esquemasDe(z.dataset.esquema)) {       // se pinta la primera vez que se pide
         z.insertAdjacentHTML("beforeend", `<section>${esquemasDe(z.dataset.esquema).length > 1 ? `<h3>${esc(e.t)}</h3>` : ""}${ESQUEMAS.html(e)}<p><a href="esquemas.html#${e.id}">Tápalo y recuerda</a></p></section>`);
         ESQUEMAS.unir(z.lastChild);
       }
       z.hidden = !si; d.querySelector(".if-dos").hidden = si;
       for (const x of b.parentElement.children) x.setAttribute("aria-pressed", x === b);
+    }
+    zona.addEventListener("click", (ev) => { const b = ev.target.closest("[data-ver]"); if (b) { verEsquema(b); enEsquema = b.dataset.ver === "esquema"; } });
+    document.addEventListener("keydown", (ev) => {                                     // flechas: anterior y siguiente
+      if (!abierta || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.target.closest("input, textarea, select, dialog, [role=tab]")) return;
+      const a = zona.querySelector(ev.key === "ArrowLeft" ? "a[rel=prev]" : ev.key === "ArrowRight" ? "a[rel=next]" : "x");
+      if (a) { ev.preventDefault(); a.click(); }
     });
-    pinta();
-    const ir = () => { const d = document.getElementById("f-" + location.hash.slice(1)); if (d) { d.open = true; d.scrollIntoView(); } };
+    const ir = () => {
+      const f = L.find((x) => x.id === location.hash.slice(1));
+      if (pc.matches && f) { una1(f); return arriba(); }
+      const volvia = abierta;
+      if (volvia || !caja) listar();
+      if (pc.matches) { if (volvia) window.scrollTo({ top: alto }); return; }
+      const d = f && document.getElementById("f-" + f.id); if (d) { d.open = true; d.scrollIntoView(); }
+    };
     addEventListener("hashchange", ir); ir();
+    pc.addEventListener("change", () => { caja = null; ir(); });
   }
 
   /* ---------- Teoría: moldes ---------- */
