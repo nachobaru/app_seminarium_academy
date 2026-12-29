@@ -26,18 +26,19 @@ etiquetas de tema, autor y asunto), Resúmenes, Mapas conceptuales (árboles con
 Tablas de comparación, Test, Tarjetas y Preguntas de desarrollo. `node pruebas/pochi.test.js` valida los datos y que siga oculta.
 Para publicarla de verdad habría que moverla a su asignatura como las demás.
 
-## Asignatura privada: Introducción a la Filosofía (`intro-filosofia/`)
+## Asignatura sin anunciar: Introducción a la Filosofía (`intro-filosofia/`)
 
 Para aprender a redactar las respuestas del examen: respuestas con guion, el dibujo del hombre y sus direcciones, moldes de
-respuesta, Redactar en tres niveles, vocabulario por contrastes y simulacro en papel. Solo se abre con clave:
+respuesta, Redactar en tres niveles, «Tápalo y recuerda», vocabulario por contrastes y simulacro en papel.
 
-- El repositorio y la web son públicos, así que el contenido va cifrado (`contenido.cifrado.json`, AES-GCM). **No subir nunca el
-  contenido sin cifrar ni la clave**, tampoco en commits, pruebas o descripciones de PR.
-- La clave se escribe una vez por dispositivo (se llega con cinco toques seguidos en el escudo de la portada, que no lo anuncia) y queda en `academia.clave`. Sin ella
-  la asignatura no aparece en ninguna lista (`asignaturas.js`), y en ISET Academy no sale nunca.
-- Cambiar el contenido: editar el `contenido.json` privado y `CLAVE=… node herramientas/cifrar.js ruta/contenido.json`, que además
-  comprueba que las palabras exigidas en cada ficha están en su respuesta modelo. Después, subir `VERSION` en `sw.js`.
-- `motor.js` busca las palabras clave en lo escrito (por raíces, sin tildes) y cifra; `app.js` son las vistas. Progreso:
+- No sale en ninguna lista y en ISET Academy no sale nunca. Se llega por su dirección o con cinco toques seguidos en el escudo de la
+  portada; desde entonces ese dispositivo la recuerda (`academia.intro`). No lleva clave: basta con no enlazarla.
+- Cambiar el contenido: editar `intro-filosofia/contenido.json`, pasar `node herramientas/revisar-intro.js` (comprueba, entre otras
+  cosas, que las palabras exigidas en cada ficha están en su respuesta modelo) y subir `VERSION` en `sw.js`.
+- Los 80 esquemas van en ese mismo contenido (`esquemas`, cada uno con sus fichas en `f`). Se meten con
+  `node herramientas/unir-esquemas.js esquemas.json enlaces.json`. `esquemas.js` los pinta, une cada número del texto con su
+  bloque y los tapa; salen en «Las respuestas» (botón Esquema) y en «Tápalo y recuerda» (`esquemas.html`, progreso `intro-esquemas`).
+- `motor.js` busca las palabras clave en lo escrito (por raíces, sin tildes); `app.js` son las vistas. Progreso:
   `intro-redactar`, `intro-vocabulario`, `intro-simulacro`. `node pruebas/intro.test.js`.
 
 ## Qué hay

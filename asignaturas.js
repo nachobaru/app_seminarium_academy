@@ -153,10 +153,11 @@ const ASIGNATURAS = [
     ] },
 ];
 
-/* Asignatura privada: solo sale en los dispositivos donde se ha escrito su clave («academia.clave») y nunca en ISET Academy.
-   Su contenido está cifrado (intro-filosofia/contenido.cifrado.json). */
+/* Asignatura sin anunciar: se llega por su dirección o con cinco toques en el escudo de la portada. Desde entonces ese dispositivo
+   la recuerda («academia.intro») y la enseña en sus listas; a los demás no les sale, y en ISET Academy nunca.
+   «academia.clave» es la marca de cuando se abría con clave. */
 if (typeof localStorage !== "undefined" && !(typeof MARCA !== "undefined" && MARCA.iset)) try {
-  if (localStorage.getItem("academia.clave")) ASIGNATURAS.push({ id: "intro-filosofia", nombre: "Introducción a la Filosofía", inicial: "IF", desc: "Aprender a redactar las respuestas del examen. Solo en tus dispositivos.", url: "intro-filosofia/",
+  if (location.pathname.includes("/intro-filosofia/") || localStorage.getItem("academia.intro") || localStorage.getItem("academia.clave")) ASIGNATURAS.push({ id: "intro-filosofia", nombre: "Introducción a la Filosofía", inicial: "IF", desc: "Aprender a redactar las respuestas del examen.", url: "intro-filosofia/",
     guias: [
       { nombre: "Las respuestas", inicial: "R", desc: "Las preguntas, el vocabulario y los textos, con guion, respuesta completa y avisos.", url: "fichas.html" },
       { nombre: "El dibujo", inicial: "D", desc: "El hombre y sus cuatro direcciones, con lo que responde cada saber.", url: "dibujo.html" },
@@ -164,6 +165,7 @@ if (typeof localStorage !== "undefined" && !(typeof MARCA !== "undefined" && MAR
     ],
     practica: [
       { id: "intro-redactar", nombre: "Redactar", inicial: "✎", desc: "En tres niveles: con guion, con palabras clave y en blanco. Comparas con la respuesta modelo.", url: "redactar.html" },
+      { id: "intro-esquemas", nombre: "Tápalo y recuerda", inicial: "E", desc: "El esquema de cada respuesta con los bloques tapados: di lo que va en cada uno y compruébalo.", url: "esquemas.html" },
       { id: "intro-vocabulario", nombre: "Vocabulario por contrastes", inicial: "V", desc: "Define nociones que se confunden y di en qué se diferencian.", url: "vocabulario.html" },
       { id: "intro-simulacro", nombre: "Simulacro", inicial: "S", desc: "Preguntas al azar con reloj, para contestar en papel y corregir por ideas.", url: "simulacro.html" },
     ] });
