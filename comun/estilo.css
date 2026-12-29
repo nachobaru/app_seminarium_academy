@@ -623,6 +623,10 @@ html.pc .shell-lado { display: flex; flex-direction: column; gap: 10px; position
 .sl-pie { margin-top: auto; padding: 10px 8px 0; border-top: 1px solid rgb(255 255 255 / .15); font-size: .8rem; line-height: 1.5; }
 .sl-pie a { color: #e7c983; text-decoration: none; } .sl-pie a:hover { text-decoration: underline; } .sl-pie small { opacity: .75; }
 .shell-lado :focus-visible { outline-color: #fff; }
+/* Barra de desplazamiento: fina, dorada y sin fondo ni flechas */
+.shell-lado::-webkit-scrollbar { width: 10px; } .shell-lado::-webkit-scrollbar-track { background: transparent; } .shell-lado::-webkit-scrollbar-button { display: none; }
+.shell-lado::-webkit-scrollbar-thumb { background: rgb(231 201 131 / .32) padding-box; border: 3px solid transparent; border-radius: 99px; } .shell-lado::-webkit-scrollbar-thumb:hover { background-color: rgb(231 201 131 / .75); }
+@supports not selector(::-webkit-scrollbar) { .shell-lado { scrollbar-width: thin; scrollbar-color: rgb(231 201 131 / .4) transparent; } }
 
 /* Inicio en panel */
 .inicio-pc { display: none; }

@@ -38,7 +38,7 @@ respuesta, Redactar en tres niveles, «Tápalo y recuerda», vocabulario por con
 - Los 80 esquemas van en ese mismo contenido (`esquemas`, cada uno con sus fichas en `f`). Se meten con
   `node herramientas/unir-esquemas.js esquemas.json enlaces.json`. `esquemas.js` los pinta, une cada número del texto con su
   bloque y los tapa; salen en «Las respuestas» (botón Esquema) y en «Tápalo y recuerda» (`esquemas.html`, progreso `intro-esquemas`).
-- «Las respuestas»: en el móvil se despliegan en la lista; en el ordenador (desde 1000 px) la lista abre cada una en su pantalla
+- «Las respuestas»: la portada enlaza las dos autoevaluaciones y los textos (`#autoevaluacion-1`, `#autoevaluacion-2`, `#textos`). En el móvil se despliegan en la lista; en el ordenador (desde 1000 px) la lista abre cada una en su pantalla
   (`fichas.html#id`), con anterior y siguiente (también con las flechas del teclado).
 - `motor.js` busca las palabras clave en lo escrito (por raíces, sin tildes); `app.js` son las vistas. Progreso:
   `intro-redactar`, `intro-vocabulario`, `intro-simulacro`. `node pruebas/intro.test.js`.
