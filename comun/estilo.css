@@ -753,3 +753,15 @@ html.pc .btn-consulta kbd { margin-left: 6px; font: 600 .72rem system-ui, sans-s
   html.pc.con-cajon body { padding-right: min(640px, 44vw); }
   html.pc.con-cajon .acciones { right: min(640px, 44vw); }
 }
+
+/* ---------- Ocultar la barra lateral (ordenador) ---------- */
+.sl-mostrar { display: none; }
+html.pc .sl-ocultar { position: absolute; top: 14px; right: 10px; width: 28px; height: 28px; border: 1px solid rgb(231 201 131 / .5); border-radius: 8px; background: transparent; color: #f3e7c8; cursor: pointer; font-size: 1rem; line-height: 1; }
+html.pc .sl-ocultar:hover { background: rgb(255 255 255 / .12); }
+html.pc .shell-lado { padding-top: 16px; }
+html.pc.sin-lado { --lado: 0px; }
+html.pc.sin-lado .shell-lado { display: none; }
+html.pc.sin-lado .sl-mostrar { display: block; position: fixed; z-index: 45; left: 10px; top: 12px; width: 36px; height: 36px; border: 1.5px solid var(--oro); border-radius: 10px; background: var(--cab-a); color: #f3e7c8; cursor: pointer; font-size: 1.1rem; box-shadow: var(--sombra); }
+@media (min-width: 1000px) { :root.sin-lado:has(main .tarjetas, main .tablas, main #inicio-pc, main .mus-ficha, main #zona-ejercicio > .col-izq, main #zona-test, main #zona-juego, main article.teoria, main.main-ded, main [data-pestana]) { --ancho: 1260px; } }
+@media (min-width: 1500px) { :root.sin-lado:has(main .tarjetas, main .tablas, main #inicio-pc, main .mus-ficha, main #zona-ejercicio > .col-izq, main #zona-test, main #zona-juego, main article.teoria, main.main-ded, main [data-pestana]) { --ancho: 1500px; } }
+html.pc.sin-lado .top-in, html.pc.sin-lado .volver-a span { padding-left: 52px; }

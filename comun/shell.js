@@ -63,6 +63,29 @@
     h += `</nav><div class="sl-pie">${MARCA.iset ? "" : `<a href="${new URL("../app_seminarium/#apps", BASE).href}">← Volver a Seminarium</a><br>`}<small>Tu progreso se guarda en este ordenador</small></div>`;
     aside.innerHTML = h;
     document.body.appendChild(aside);
+    // Ocultar/mostrar la barra para dar más sitio al contenido (se recuerda; tecla «[»)
+    const raiz = document.documentElement;
+    const poner = (oculto) => {
+      raiz.classList.toggle("sin-lado", oculto);
+      try { localStorage.setItem("academia.lado", oculto ? "oculto" : "visible"); } catch (e) { /* nada */ }
+    };
+    let guardado = null;
+    try { guardado = localStorage.getItem("academia.lado"); } catch (e) { /* nada */ }
+    raiz.classList.toggle("sin-lado", guardado === "oculto");
+    const ocultar = document.createElement("button");
+    ocultar.type = "button"; ocultar.className = "sl-ocultar"; ocultar.title = "Ocultar la barra lateral ( [ )";
+    ocultar.setAttribute("aria-label", "Ocultar la barra lateral"); ocultar.textContent = "«";
+    aside.insertBefore(ocultar, aside.firstChild);
+    const mostrar = document.createElement("button");
+    mostrar.type = "button"; mostrar.className = "sl-mostrar"; mostrar.title = "Mostrar la barra lateral ( [ )";
+    mostrar.setAttribute("aria-label", "Mostrar la barra lateral"); mostrar.textContent = "»";
+    document.body.appendChild(mostrar);
+    ocultar.addEventListener("click", () => { poner(true); mostrar.focus(); });
+    mostrar.addEventListener("click", () => { poner(false); ocultar.focus(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "[" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, textarea, select, [contenteditable]")) return;
+      poner(!raiz.classList.contains("sin-lado"));
+    });
     // Que la página actual se vea en la barra
     const on = aside.querySelector('.sl-sub [aria-current="page"]');
     if (on) aside.scrollTop = Math.max(0, on.offsetTop - aside.clientHeight / 2);
