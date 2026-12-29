@@ -1,0 +1,53 @@
+/* Esquemas (esquemas.js). Los cuatro colores separan ramas; amarillo: lo que marcó el profesor; azul: lo que añadió él. */
+.esq { --am: #ffd65a; --am-t: #2a2420; --pf: #1f4fbf; --pf-f: #e6eeff; --bloque: #fff; --raiz: #12343f; line-height: 1.32; container-type: inline-size; }
+.esq .N { --q: #b4471f; --l: #fcefe6; } .esq .R { --q: #0e5a6d; --l: #e4f1f3; } .esq .V { --q: #6b3a78; --l: #f3eaf5; } .esq .G { --q: #4d6420; --l: #eef2e1; }
+:root[data-tema-efectivo=oscuro] .esq { --am: #6d5510; --am-t: #fff3cf; --pf: #7ea2ff; --pf-f: #1b2541; --bloque: #2b221e; --raiz: #28505d; }
+:root[data-tema-efectivo=oscuro] .esq .N { --q: #f0a27f; --l: #38231a; } :root[data-tema-efectivo=oscuro] .esq .R { --q: #86cbdc; --l: #16303a; }
+:root[data-tema-efectivo=oscuro] .esq .V { --q: #d6a9e2; --l: #302038; } :root[data-tema-efectivo=oscuro] .esq .G { --q: #b9d183; --l: #272e17; }
+.esq h2, .esq h3, .esq h4, .esq p, .esq ul, .esq ol { margin: 0; }
+.esq mark { background: var(--am); color: var(--am-t); padding: 0 2px; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.esq-texto { font: 1.08rem/1.5 var(--serif); padding: 4px 0 14px; max-width: 76ch; } .esq-texto > * + * { margin-top: 8px !important; }
+.esq-texto ul, .esq-texto ol { padding-left: 20px; } .esq-texto li + li { margin-top: 5px; } .esq-texto h4 { font: 600 1.15rem var(--serif); }
+.esq-ayuda { margin-bottom: 12px; } .esq-ayuda > summary { cursor: pointer; color: var(--suave); padding: 6px 0; }
+.esq sup, .esq-dibujo h2 i, .esq-dibujo h3 i, .esq-dibujo td i, .esq-dibujo .k i, .esq-dibujo .m i { font: 700 .78rem/20px system-ui, sans-serif; display: inline-block; min-width: 20px; height: 20px; border-radius: 10px; text-align: center; vertical-align: 1px; margin-right: 5px; background: var(--q); color: var(--tarjeta); cursor: pointer; }
+.esq-dibujo h2 i, .esq-dibujo .sc td i, .esq-dibujo .v5 td i { background: var(--tarjeta); color: var(--q); } .esq-dibujo .m i { background: #fff; color: #12343f; }
+.esq .root { text-align: center; margin: 0 0 12px; } .esq .root b { display: inline-block; background: var(--raiz); color: #fff; font: 600 1.25rem/1.15 var(--serif); padding: 7px 20px 9px; border-radius: 8px; }
+.esq .e, .esq .x { display: grid; gap: 12px 16px; grid-template-columns: minmax(0, 1fr); } .esq .x { gap: 7px; }
+.esq .col { border-radius: 10px; background: var(--l); min-width: 0; overflow: hidden; } .esq .after { margin-top: 12px; }
+.esq h2 { font: 600 1.2rem/1.2 var(--serif); color: var(--tarjeta); background: var(--q); text-align: center; padding: 7px 10px 9px; text-wrap: balance; }
+.esq .bl { padding: 11px 12px 13px; background: var(--l); min-width: 0; } .esq .bl + .bl { border-top: 2px solid var(--tarjeta); }
+.esq .bl h3 { font: 600 1.1rem/1.2 var(--serif); color: var(--q); margin: 0 0 7px; } .esq .bl h3:only-child { margin: 0; }
+.esq .c { background: var(--bloque); border-radius: 7px; padding: 7px 10px; min-width: 0; overflow-wrap: break-word; }
+.esq .k { display: block; font: 600 1.12rem/1.2 var(--serif); } .esq .s { display: block; font-size: .86rem; font-weight: 700; color: var(--q); }
+.esq .c + .c, .esq .c + .x, .esq .x + *, .esq .p + *, .esq table + * { margin-top: 7px; } .esq .x > .c { margin-top: 0; }
+.esq .no { background: none; border: 2px dashed #a9a29b; } .esq .no .s { color: inherit; opacity: .8; }
+.esq .to { text-align: center; font-weight: 700; line-height: 1; color: var(--q); margin: 7px 0; } .esq .to + * { margin-top: 0; }
+.esq table { width: 100%; border-collapse: separate; border-spacing: 0 5px; } .esq td { background: var(--bloque); padding: 7px 9px; vertical-align: top; overflow-wrap: break-word; } .esq th { text-align: left; font: 600 1.05rem/1.2 var(--serif); color: var(--q, var(--tinta)); padding: 4px 9px 0; }
+.esq td:first-child { border-radius: 7px 0 0 7px; color: var(--q); font-weight: 700; font-size: .9rem; width: 30%; } .esq td:last-child { border-radius: 0 7px 7px 0; } .esq .pt td { font-size: .88rem; padding: 5px 6px; width: auto; }
+.esq .sc td:first-child, .esq .v5 td:first-child { background: var(--q); color: var(--tarjeta); font-size: 1rem; } .esq .sc td + td, .esq .v5 td + td { background: var(--l); }
+.esq .p2 { text-align: center; margin-bottom: 8px; }
+.esq .cr { display: grid; gap: 10px; align-items: center; } .esq .ar { display: none; } .esq .cr .bl { border-radius: 10px; } .esq .cr .m { order: -1; }
+.esq .m { background: var(--raiz); color: #fff; border-radius: 12px; padding: 12px; text-align: center; } .esq .m b { font: 600 1.25rem/1.1 var(--serif); display: block; }
+.esq .tag { display: inline-block; background: var(--pf); color: var(--tarjeta); font: 700 .72rem/17px system-ui, sans-serif; padding: 0 7px; border-radius: 9px; margin: 0 5px; vertical-align: 2px; }
+.esq .pf { background: var(--pf-f); border: 2px solid var(--pf); } .esq .pf .s { color: var(--pf); } .esq .pf > .tag:first-child, .esq .f > .tag { margin-left: 0; }
+.esq .f { margin-top: 12px; padding: 9px 12px; background: var(--pf-f); border: 2px solid var(--pf); border-radius: 9px; } .esq .nb { background: none; border-color: var(--borde); }
+/* En pantalla ancha, las ramas en columnas como en la ficha impresa; en el móvil, una debajo de otra */
+@container (min-width: 380px) { .esq .x[data-c="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 640px) {
+  .esq .e[data-c] { grid-template-columns: repeat(2, minmax(0, 1fr)); } .esq .e[data-c="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } .esq .e[data-c="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .esq .x[data-c="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } .esq .x[data-c="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .esq [data-w="2"] { grid-column: span 2; } .esq [data-w="3"] { grid-column: span 3; } .esq [data-w="4"] { grid-column: span 4; }
+  .esq .cr { grid-template-columns: 1fr minmax(170px, 24%) 1fr; } .esq .cr .m { order: 0; } .esq .u, .esq .d { grid-column: 1 / -1; width: min(100%, 560px); margin: auto; } .esq .cr .ar { display: block; text-align: center; font-weight: 700; line-height: 1.4; }
+}
+/* Número y bloque unidos */
+.esq-foco { outline-offset: -4px; animation: esq-foco 1.8s ease-out; } @keyframes esq-foco { 0%, 60% { outline: 4px solid var(--oro); } 100% { outline: 4px solid transparent; } }
+/* Tápalo y recuerda */
+.esq-tapa { position: relative; } .k + .esq-tapa, .m .esq-tapa { margin-top: 6px; } .esq-tapa:not(.visto) { min-height: 44px; } .esq-tapa:not(.visto) > div { visibility: hidden; max-height: 110px; overflow: hidden; }
+.esq-tapa > button { position: absolute; inset: 0; width: 100%; border: 2px dashed var(--q, var(--suave)); border-radius: 8px; background: var(--tarjeta); color: var(--q, var(--tinta)); font-weight: 600; cursor: pointer; }
+.esq .m .esq-tapa > button { color: var(--tinta); } .esq-tapa > button:hover { border-style: solid; }
+.esq-pie { position: sticky; bottom: 0; background: var(--papel); padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); }
+@media print { .esq-pie, .esq-tapa > button { display: none; } }
+/* Móvil: las tablas de cuatro columnas (las pasiones) caben sin cortarse */
+@container (max-width: 379px) { .esq .pt td { font-size: .82rem; padding: 5px 4px; } .esq .pt th { font-size: .95rem; padding: 4px 4px 0; } }
+.if-ficha > .pestanas { margin-top: 10px; }
+[data-vista=esquemas] .panel > .boton-grande { margin-top: 10px; }

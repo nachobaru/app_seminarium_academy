@@ -20,6 +20,11 @@ const MOTOR = require("../intro-filosofia/motor.js");
     if (r.faltan.length) avisos.push(`${f.id}: ${r.faltan.join(", ")}`);
   }
   for (const z of D.dibujo.zonas) assert(z.ver.every((i) => ids.has(i)), z.id + ": ficha desconocida");
+  const deEsq = new Set();
+  for (const e of D.esquemas || []) {
+    assert(e.id && e.t && e.texto && e.esquema && !deEsq.has(e.id), (e.id || "esquema") + ": incompleto o repetido"); deEsq.add(e.id);
+    assert(e.f.every((i) => ids.has(i)), e.id + ": ficha desconocida");
+  }
   if (avisos.length) { console.error("Claves que no están en la respuesta modelo:\n" + avisos.join("\n")); process.exit(1); }
   const salida = path.join(__dirname, "..", "intro-filosofia", "contenido.cifrado.json");
   const c = await MOTOR.cifrar(JSON.stringify(D), clave);

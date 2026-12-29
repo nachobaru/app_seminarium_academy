@@ -7,7 +7,7 @@ const MOTOR = require("../intro-filosofia/motor.js");
 const lee = (f) => fs.readFileSync(path.join(raiz, f), "utf8");
 (async () => {
   // Nada sin cifrar: solo los ficheros previstos, y el de datos con los cuatro campos del cifrado
-  const previstos = ["app.js", "contenido.cifrado.json", "dibujo.html", "fichas.html", "index.html", "intro.css", "moldes.html", "motor.js", "redactar.html", "simulacro.html", "vocabulario.html"];
+  const previstos = ["app.js", "contenido.cifrado.json", "dibujo.html", "esquemas.css", "esquemas.html", "esquemas.js", "fichas.html", "index.html", "intro.css", "moldes.html", "motor.js", "redactar.html", "simulacro.html", "vocabulario.html"];
   assert.deepStrictEqual(fs.readdirSync(dir).sort(), previstos);
   const c = JSON.parse(lee("intro-filosofia/contenido.cifrado.json"));
   assert.deepStrictEqual(Object.keys(c).sort(), ["datos", "iv", "sal", "v"]);

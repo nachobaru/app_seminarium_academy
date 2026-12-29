@@ -29,7 +29,7 @@ Para publicarla de verdad habría que moverla a su asignatura como las demás.
 ## Asignatura privada: Introducción a la Filosofía (`intro-filosofia/`)
 
 Para aprender a redactar las respuestas del examen: respuestas con guion, el dibujo del hombre y sus direcciones, moldes de
-respuesta, Redactar en tres niveles, vocabulario por contrastes y simulacro en papel. Solo se abre con clave:
+respuesta, Redactar en tres niveles, «Tápalo y recuerda», vocabulario por contrastes y simulacro en papel. Solo se abre con clave:
 
 - El repositorio y la web son públicos, así que el contenido va cifrado (`contenido.cifrado.json`, AES-GCM). **No subir nunca el
   contenido sin cifrar ni la clave**, tampoco en commits, pruebas o descripciones de PR.
@@ -37,6 +37,9 @@ respuesta, Redactar en tres niveles, vocabulario por contrastes y simulacro en p
   la asignatura no aparece en ninguna lista (`asignaturas.js`), y en ISET Academy no sale nunca.
 - Cambiar el contenido: editar el `contenido.json` privado y `CLAVE=… node herramientas/cifrar.js ruta/contenido.json`, que además
   comprueba que las palabras exigidas en cada ficha están en su respuesta modelo. Después, subir `VERSION` en `sw.js`.
+- Los 80 esquemas van en ese mismo contenido (`esquemas`, cada uno con sus fichas en `f`). Se meten con
+  `node herramientas/unir-esquemas.js contenido.json esquemas.json enlaces.json`. `esquemas.js` los pinta, une cada número del texto con su
+  bloque y los tapa; salen en «Las respuestas» (botón Esquema) y en «Tápalo y recuerda» (`esquemas.html`, progreso `intro-esquemas`).
 - `motor.js` busca las palabras clave en lo escrito (por raíces, sin tildes) y cifra; `app.js` son las vistas. Progreso:
   `intro-redactar`, `intro-vocabulario`, `intro-simulacro`. `node pruebas/intro.test.js`.
 

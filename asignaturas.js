@@ -164,6 +164,7 @@ if (typeof localStorage !== "undefined" && !(typeof MARCA !== "undefined" && MAR
     ],
     practica: [
       { id: "intro-redactar", nombre: "Redactar", inicial: "✎", desc: "En tres niveles: con guion, con palabras clave y en blanco. Comparas con la respuesta modelo.", url: "redactar.html" },
+      { id: "intro-esquemas", nombre: "Tápalo y recuerda", inicial: "E", desc: "El esquema de cada respuesta con los bloques tapados: di lo que va en cada uno y compruébalo.", url: "esquemas.html" },
       { id: "intro-vocabulario", nombre: "Vocabulario por contrastes", inicial: "V", desc: "Define nociones que se confunden y di en qué se diferencian.", url: "vocabulario.html" },
       { id: "intro-simulacro", nombre: "Simulacro", inicial: "S", desc: "Preguntas al azar con reloj, para contestar en papel y corregir por ideas.", url: "simulacro.html" },
     ] });

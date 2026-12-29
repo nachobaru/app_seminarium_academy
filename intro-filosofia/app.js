@@ -1,10 +1,10 @@
 "use strict";
 /* Introducción a la Filosofía: aprender a redactar las respuestas del examen. Asignatura privada: el contenido está cifrado en
    contenido.cifrado.json y solo se abre con la clave, que se escribe una vez en cada dispositivo («academia.clave»).
-   Cada página pone su vista en <body data-vista="…">: portada, fichas, dibujo, moldes, redactar, vocabulario o simulacro. */
+   Cada página pone su vista en <body data-vista="…">: portada, fichas, dibujo, moldes, redactar, esquemas, vocabulario o simulacro. */
 (function () {
   const zona = document.getElementById("intro"), vista = document.body.dataset.vista;
-  const LS = "academia.clave", R = "intro-redactar", V = "intro-vocabulario", S = "intro-simulacro", BORR = "academia.intro.borradores";
+  const LS = "academia.clave", R = "intro-redactar", V = "intro-vocabulario", S = "intro-simulacro", E = "intro-esquemas", BORR = "academia.intro.borradores";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const azar = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
@@ -17,6 +17,7 @@
   const molde = (f) => D.moldes.find((m) => m.id === f.molde);
   const num = (f) => f.b === "p1" || f.b === "p2" ? f.id.split("-")[1] + ". " : "";
   const donde = (f) => BLOQUES.find((b) => b[0] === f.b)[1] + (f.sec ? " · " + f.sec : "");
+  const esquemasDe = (id) => (D.esquemas || []).filter((e) => e.f.includes(id));
   const largo = (f) => MOTOR.palabras(f.html.replace(/<[^>]+>/g, " "));
 
   /* ---------- la clave ---------- */
@@ -66,7 +67,7 @@
         return l.length ? `<h2 class="titulo-seccion">${nom}</h2>` + l.map((f, i) => (f.sec && (!i || l[i - 1].sec !== f.sec) ? `<h3 class="lab">${esc(f.sec)}</h3>` : "") + una(f)).join("") : "";
       }).join("") + (ps.length ? "" : pendientes()) + (n ? "" : `<p class="suave">No hay ninguna respuesta con esas palabras.</p>`);
     };
-    const una = (f) => `<details class="panel if-ficha" id="f-${f.id}"><summary><span>${num(f)}${esc(f.t)}</span></summary><div class="if-dos"><div>
+    const una = (f) => `<details class="panel if-ficha" id="f-${f.id}"><summary><span>${num(f)}${esc(f.t)}</span></summary>${esquemasDe(f.id).length ? `<div class="pestanas" role="group" aria-label="Cómo verla"><button type="button" data-ver="texto" aria-pressed="true">Respuesta</button><button type="button" data-ver="esquema" aria-pressed="false">Esquema</button></div><div data-esquema="${f.id}" hidden></div>` : ""}<div class="if-dos"><div>
       <p class="lab">Guion</p><ol class="if-guion">${f.guion.map((g) => `<li>${esc(g.t)}</li>`).join("")}</ol>${ojo(f)}
       <p class="lab">No pueden faltar</p>${chips(MOTOR.claves(f))}
       <p class="suave">Molde: <a href="moldes.html#${f.molde}">${esc(molde(f).t)}</a> · ${largo(f)} palabras</p>
@@ -78,6 +79,16 @@
     zona.innerHTML = `<input type="search" class="if-buscar" placeholder="Buscar en las respuestas…" aria-label="Buscar en las respuestas"><div></div>`;
     const q = zona.firstChild, caja = zona.lastChild;
     q.addEventListener("input", pinta);
+    caja.addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-ver]"); if (!b) return;
+      const d = b.closest("details"), z = d.querySelector("[data-esquema]"), si = b.dataset.ver === "esquema";
+      if (si && !z.firstChild) for (const e of esquemasDe(z.dataset.esquema)) {       // se pinta la primera vez que se pide
+        z.insertAdjacentHTML("beforeend", `<section>${esquemasDe(z.dataset.esquema).length > 1 ? `<h3>${esc(e.t)}</h3>` : ""}${ESQUEMAS.html(e)}<p><a href="esquemas.html#${e.id}">Tápalo y recuerda</a></p></section>`);
+        ESQUEMAS.unir(z.lastChild);
+      }
+      z.hidden = !si; d.querySelector(".if-dos").hidden = si;
+      for (const x of b.parentElement.children) x.setAttribute("aria-pressed", x === b);
+    });
     pinta();
     const ir = () => { const d = document.getElementById("f-" + location.hash.slice(1)); if (d) { d.open = true; d.scrollIntoView(); } };
     addEventListener("hashchange", ir); ir();
@@ -185,6 +196,46 @@
     abrirFicha();
   }
 
+  /* ---------- Práctica: esquemas tapados ---------- */
+  function vEsquemas() {
+    const L = D.esquemas || [], grupo = (e) => e.aut === 1 ? "Autoevaluación 1" : e.sec === "Preguntas" ? "Autoevaluación 2" : e.sec.split(":")[0];
+    const grupos = [...new Set(L.map(grupo))], sabidos = () => PROGRESO.ajustes(E).sabidos || {}, fallados = () => { const x = PROGRESO.de(E).fallos; return L.filter((e) => x[e.id]); };
+    let filtro = grupos[0], e = null;
+    const enFiltro = (x) => filtro === "fallos" ? PROGRESO.de(E).fallos[x.id] : grupo(x) === filtro;
+    function inicio() {
+      const s = sabidos(), fa = fallados().length;
+      if (filtro === "fallos" && !fa) filtro = grupos[0];
+      zona.innerHTML = L.length ? `<div class="panel"><p style="margin:0"><b>${L.filter((x) => s[x.id]).length} de ${L.length}</b> esquemas sabidos.</p><button type="button" class="boton-grande" data-azar>Uno al azar de esta lista</button></div>
+        <div class="fila if-filtros">${[...grupos.map((g) => [g, g]), ...(fa ? [["fallos", `Por repasar (${fa})`]] : [])].map(([g, t]) => `<button type="button" class="ch mini" data-filtro="${esc(g)}" aria-pressed="${filtro === g}">${esc(t)}</button>`).join("")}</div>
+        <div class="if-lista">${L.filter(enFiltro).map((x) => `<a href="#${x.id}"><span>${esc(x.t)}${x.sec.includes(":") ? `<small>${esc(x.sec.split(": ")[1])}</small>` : ""}</span>${s[x.id] ? `<b class="t-bien">Sabido</b>` : ""}</a>`).join("")}</div>` : `<p class="panel">Todavía no hay esquemas en el contenido.</p>`;
+    }
+    function uno() {
+      zona.innerHTML = `<a class="if-volver" href="#">‹ Todos los esquemas</a><p class="suave if-donde">${esc(grupo(e))}</p><h2 class="if-preg">${esc(e.t)}</h2>${ESQUEMAS.html(e, true)}<div class="esq-pie"></div>`;
+      const pie = zona.lastChild; let c = null;
+      ESQUEMAS.unir(zona);
+      c = ESQUEMAS.tapar(zona, (n, t) => {
+        pie.innerHTML = n ? `<div class="if-botones"><button type="button" class="boton-grande" data-todo>Destapar todo (quedan ${n} de ${t})</button></div>`
+          : `<div class="if-botones"><button type="button" class="ch" data-r="0">Me ha faltado algo</button><button type="button" class="boton-grande" data-r="1">Lo tenía todo</button></div>`;
+      });
+      pie.addEventListener("click", (ev) => { if (ev.target.closest("[data-todo]")) c.todo(); });
+    }
+    function valorar(ok) {
+      const a = PROGRESO.ajustes(E), s = { ...a.sabidos }, l = L.filter((x) => grupo(x) === grupo(e)), sig = l[(l.indexOf(e) + 1) % l.length];
+      if (ok) s[e.id] = 1; else delete s[e.id];
+      PROGRESO.ajustes(E, { ...a, sabidos: s });
+      PROGRESO.anotar(E, { acierto: ok, conPista: false, clave: e.id, cats: [["Bloque", grupo(e)]] });
+      location.hash = sig.id;
+    }
+    zona.addEventListener("click", (ev) => {
+      const b = ev.target.closest("button"); if (!b) return;
+      if (b.dataset.filtro) { filtro = b.dataset.filtro; inicio(); }
+      else if ("azar" in b.dataset) location.hash = azar(L.filter(enFiltro))[0].id;
+      else if (b.dataset.r) valorar(b.dataset.r === "1");
+    });
+    const ir = () => { e = L.find((x) => x.id === location.hash.slice(1)) || null; if (e) uno(); else inicio(); arriba(); };
+    addEventListener("hashchange", ir); ir();
+  }
+
   /* ---------- Práctica: vocabulario por contrastes ---------- */
   function vVocabulario() {
     const temas = [...new Set(D.contrastes.map((c) => c.b))], clave = (c) => c.b + ": " + c.t.map((t) => t.t).join(" / ");
@@ -276,7 +327,7 @@
     pintarTarjetas(document.getElementById("guias"), a.guias, "");
     pintarTarjetas(document.getElementById("practica-lista"), a.practica, "");
   }
-  const VISTAS = { portada: vPortada, fichas: vFichas, moldes: vMoldes, dibujo: vDibujo, redactar: vRedactar, vocabulario: vVocabulario, simulacro: vSimulacro };
+  const VISTAS = { portada: vPortada, fichas: vFichas, moldes: vMoldes, dibujo: vDibujo, redactar: vRedactar, esquemas: vEsquemas, vocabulario: vVocabulario, simulacro: vSimulacro };
   const enlace = vista === "portada" && /^#clave=(.+)/.exec(location.hash);   // enlace que ya trae la clave
   if (MARCA.iset) { cerrada(); zona.innerHTML = `<p class="panel">Esta página no está disponible.</p>`; }
   else if (enlace) { pedirClave(); entrar(enlace[1], true); }
