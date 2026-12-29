@@ -1,10 +1,10 @@
 "use strict";
-/* Introducción a la Filosofía: aprender a redactar las respuestas del examen. Asignatura privada: el contenido está cifrado en
-   contenido.cifrado.json y solo se abre con la clave, que se escribe una vez en cada dispositivo («academia.clave»).
+/* Introducción a la Filosofía: aprender a redactar las respuestas del examen. El contenido está en contenido.json. Se llega por
+   la dirección o con cinco toques en el escudo de la portada; queda recordada en ese dispositivo («academia.intro», que mira asignaturas.js).
    Cada página pone su vista en <body data-vista="…">: portada, fichas, dibujo, moldes, redactar, esquemas, vocabulario o simulacro. */
 (function () {
   const zona = document.getElementById("intro"), vista = document.body.dataset.vista;
-  const LS = "academia.clave", R = "intro-redactar", V = "intro-vocabulario", S = "intro-simulacro", E = "intro-esquemas", BORR = "academia.intro.borradores";
+  const R = "intro-redactar", V = "intro-vocabulario", S = "intro-simulacro", E = "intro-esquemas", BORR = "academia.intro.borradores";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const azar = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
@@ -20,30 +20,12 @@
   const esquemasDe = (id) => (D.esquemas || []).filter((e) => e.f.includes(id));
   const largo = (f) => MOTOR.palabras(f.html.replace(/<[^>]+>/g, " "));
 
-  /* ---------- la clave ---------- */
-  const guardada = () => { try { return localStorage.getItem(LS) || ""; } catch (e) { return ""; } };
-  async function abrir(clave) {
-    const r = await fetch("contenido.cifrado.json");
-    if (!r.ok) throw new Error("red");
-    const c = await r.json();
-    try { return JSON.parse(await MOTOR.descifrar(c, clave)); } catch (e) { throw new Error("clave"); }
-  }
-  /* En la portada se quitan las pestañas (antes de que pestanas.js las monte) */
-  function cerrada() { for (const s of document.querySelectorAll("[data-privado]")) s.remove(); zona.hidden = false; }
-  function pedirClave(aviso) {
-    cerrada();
-    zona.innerHTML = `<form class="panel if-clave"><h2>Asignatura con clave</h2><p>Escribe la clave. Solo hace falta una vez en este dispositivo.</p>
-      <input type="text" id="if-clave" aria-label="Clave" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
-      <p class="t-mal" role="alert">${esc(aviso || "")}</p><button class="boton-grande">Abrir</button></form>`;
-    zona.querySelector("form").addEventListener("submit", (e) => { e.preventDefault(); entrar(document.getElementById("if-clave").value, true); });
-  }
-  async function entrar(clave, nueva) {
+  async function entrar() {
     try {
-      D = await abrir(clave);
-    } catch (e) {
-      return pedirClave(e.message === "clave" ? "Esa clave no es correcta." : "No se ha podido cargar el contenido. Comprueba la conexión.");
-    }
-    if (nueva) { try { localStorage.setItem(LS, MOTOR.limpiar(clave)); } catch (e) { /* nada */ } history.replaceState(null, "", location.pathname); return location.reload(); }
+      const r = await fetch("contenido.json");
+      if (!r.ok) throw new Error("red");
+      D = await r.json();
+    } catch (e) { zona.innerHTML = `<p class="panel" role="alert">No se ha podido cargar el contenido. Comprueba la conexión.</p>`; return; }
     F = new Map(D.fichas.map((f) => [f.id, f]));
     VISTAS[vista]();
   }
@@ -328,10 +310,9 @@
     pintarTarjetas(document.getElementById("practica-lista"), a.practica, "");
   }
   const VISTAS = { portada: vPortada, fichas: vFichas, moldes: vMoldes, dibujo: vDibujo, redactar: vRedactar, esquemas: vEsquemas, vocabulario: vVocabulario, simulacro: vSimulacro };
-  const enlace = vista === "portada" && /^#clave=(.+)/.exec(location.hash);   // enlace que ya trae la clave
-  if (MARCA.iset) { cerrada(); zona.innerHTML = `<p class="panel">Esta página no está disponible.</p>`; }
-  else if (enlace) { pedirClave(); entrar(enlace[1], true); }
-  else if (!guardada()) pedirClave();
+  if (!MARCA.iset) poner("academia.intro", 1);
+  /* En ISET no sale. En la portada se quitan las pestañas (antes de que pestanas.js las monte) */
+  if (MARCA.iset) { for (const s of document.querySelectorAll("[data-privado]")) s.remove(); zona.hidden = false; zona.innerHTML = `<p class="panel">Esta página no está disponible.</p>`; }
   else if (vista === "portada") vPortada();
-  else entrar(guardada());
+  else entrar();
 })();

@@ -1,6 +1,6 @@
 "use strict";
 /* Esquemas de Introducción a la Filosofía: el texto de la respuesta con números y, debajo, el mismo texto desgajado en bloques.
-   Los datos van cifrados con el resto (contenido.json → «esquemas»). Aquí solo se pintan, se une cada número con su bloque
+   Los datos van con el resto (contenido.json → «esquemas»). Aquí solo se pintan, se une cada número con su bloque
    y, en «Tápalo y recuerda», se tapan los bloques. Lo usa app.js. */
 const ESQUEMAS = (function () {
   const html = (e, tapado) => {
