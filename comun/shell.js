@@ -46,6 +46,7 @@
       <nav class="sl-nav" aria-label="Asignaturas"><a href="${INICIO}"${esInicio ? ' aria-current="page"' : ""}><i>⌂</i>Inicio</a>`;
     for (const a of ASIGNATURAS) {
       const en = a === carpetaActual;
+      if (!en && OCULTAS.esta(a.id)) continue;   // oculta por esta persona (si está dentro de ella, sigue saliendo)
       h += `<a href="${new URL(a.url, BASE).pathname}"${en ? ' class="sl-on"' : ""}><i>${esc(a.inicial)}</i>${esc(a.nombre.replace(/^Historia de la /, "").replace(/^El /, ""))}</a>`;
       if (!en) continue;
       h += `<div class="sl-sub">`;
@@ -226,7 +227,7 @@
 
   function arrancar() {
     const todo = indice();
-    todoGlobal = todo;
+    todoGlobal = todo.filter((x) => !OCULTAS.esta(x.asig.id));
     document.body.classList.add("con-shell");
     if (esInicio) document.body.classList.add("es-inicio");
     const actual = construirLateral(todo);
@@ -237,7 +238,7 @@
   function cuando() {
     if (typeof ASIGNATURAS !== "undefined") return arrancar();
     const s = document.createElement("script");
-    s.src = BASE + "asignaturas.js?v=28";
+    s.src = BASE + "asignaturas.js?v=29";
     s.onload = arrancar;
     document.head.appendChild(s);
   }

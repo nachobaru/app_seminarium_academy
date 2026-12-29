@@ -778,3 +778,11 @@ html.pc.sin-lado .sl-mostrar:hover { transform: translateX(3px); box-shadow: 0 8
 html.pc.sin-lado .top-in, html.pc.sin-lado .volver-a span { padding-left: 100px; }
 .sl-ocultar:focus-visible, .sl-mostrar:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
 html.pc .sl-logo { padding-right: 46px; }
+
+/* Elegir qué asignaturas se ven (portada) */
+.gestor { margin: 22px 0 8px; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 4px 16px; }
+.gestor summary { cursor: pointer; padding: 12px 0; font-weight: 600; color: var(--granate); }
+.gestor-fila { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--borde); cursor: pointer; }
+.gestor-fila input { width: 20px; height: 20px; accent-color: var(--granate); flex: none; }
+.gestor-grupo { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0 4px; border-top: 1px solid var(--borde); }
+.gestor-grupo button { border: 1px solid var(--borde); background: transparent; color: var(--granate); border-radius: 99px; padding: 4px 12px; font: inherit; font-size: .85rem; cursor: pointer; }

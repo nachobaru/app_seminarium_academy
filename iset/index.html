@@ -34,15 +34,17 @@
 <p class="suave" style="margin-top:0">Ejercicios para practicar las asignaturas. Tu progreso se guarda en este dispositivo.</p>
 <div class="tarjetas" id="asignaturas"></div>
 <div class="inicio-pc" id="inicio-pc"></div>
+<div id="gestor"></div>
 </main>
 <script src="../comun/tema.js?v=17"></script>
 <script src="../comun/progreso.js?v=18"></script>
 <script src="../comun/favoritos.js?v=17"></script>
 <script src="../comun/inicio.js?v=2"></script>
 <script src="../comun/atajos.js?v=1"></script>
-<script src="../asignaturas.js?v=28"></script>
-<script>pintarTarjetas(document.getElementById("asignaturas"), ASIGNATURAS, "../");
-pintarInicio(document.getElementById("inicio-pc"), ASIGNATURAS, "../");</script>
+<script src="../asignaturas.js?v=29"></script>
+<script>pintarTarjetas(document.getElementById("asignaturas"), asignaturasVisibles(), "../");
+pintarInicio(document.getElementById("inicio-pc"), asignaturasVisibles(), "../");
+pintarGestor(document.getElementById("gestor"));</script>
 <script src="../comun/registro-sw.js?v=17" data-sw="../sw.js"></script>
 </body>
 </html>
