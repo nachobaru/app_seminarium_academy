@@ -50,3 +50,7 @@
   .if-escribir > div:last-child { position: sticky; top: 16px; }
   .if-lista { grid-template-columns: 1fr 1fr; }
 }
+/* Las respuestas en el ordenador: lista de títulos y una pantalla por respuesta */
+.if-lista > .lab { grid-column: 1 / -1; margin: 10px 0 0; } .if-sin { margin-top: 6px; }
+.if-pasos { display: flex; gap: 8px; } .if-pasos .ch[aria-disabled] { opacity: .45; cursor: default; }
+.if-cab > .if-volver { margin-right: auto; } .if-cab-pie { justify-content: flex-end; } .if-preg:focus { outline: none; }
