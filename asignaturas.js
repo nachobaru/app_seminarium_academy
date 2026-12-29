@@ -171,6 +171,59 @@ if (typeof localStorage !== "undefined" && !(typeof MARCA !== "undefined" && MAR
     ] });
 } catch (e) { /* sin almacenamiento */ }
 
+/* Asignaturas que cada persona oculta en su dispositivo («academia.ocultas»: lista de id). Solo afecta a las portadas, la barra
+   lateral y el buscador; ASIGNATURAS sigue entera (las páginas de dentro la usan) y la asignatura oculta se abre por su dirección. */
+const OCULTAS = (function () {
+  const CLAVE = "academia.ocultas";
+  const leer = () => { try { const l = JSON.parse(localStorage.getItem(CLAVE)); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
+  return {
+    esta: (id) => leer().includes(id),
+    poner(ids, oculto) {
+      const l = leer().filter((x) => !ids.includes(x));
+      if (oculto) l.push(...ids);
+      try { localStorage.setItem(CLAVE, JSON.stringify(l)); } catch (e) { /* sin espacio o privado */ }
+    },
+    alternar(id) {
+      const l = leer(), i = l.indexOf(id);
+      if (i >= 0) l.splice(i, 1); else l.push(id);
+      try { localStorage.setItem(CLAVE, JSON.stringify(l)); } catch (e) { /* sin espacio o privado */ }
+    },
+  };
+})();
+const asignaturasVisibles = () => ASIGNATURAS.filter((a) => !OCULTAS.esta(a.id));
+
+/* «Elegir asignaturas» en la portada: casillas para ocultar o volver a mostrar cada una. Al cambiar se recarga la página
+   (así la barra lateral, el Inicio y las tarjetas quedan igual) y el panel sigue abierto. */
+function pintarGestor(caja) {
+  if (!caja) return;
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let abierto = false;
+  try { abierto = sessionStorage.getItem("academia.gestor") === "1"; } catch (e) { /* nada */ }
+  // Todas son de 2.º de Filosofía menos Música: así quien no cursa ese año las oculta de una vez
+  const grupos = [["2.º de Filosofía", ASIGNATURAS.filter((a) => a.id !== "musica")], ["Música", ASIGNATURAS.filter((a) => a.id === "musica")]].filter(([, l]) => l.length);
+  const ocultas = ASIGNATURAS.filter((a) => OCULTAS.esta(a.id)).length;
+  caja.innerHTML = `<details class="gestor"${abierto ? " open" : ""}><summary>Elegir asignaturas${ocultas ? ` · ${ocultas} oculta${ocultas > 1 ? "s" : ""}` : ""}</summary>
+    <p class="suave">Quita la marca a las que no quieras ver. Solo cambia en este dispositivo y puedes volver a mostrarlas aquí.</p>
+    ${grupos.map(([nombre, l]) => `<div class="gestor-grupo"><b>${esc(nombre)}</b>
+      <button type="button" data-grupo="${esc(l.map((a) => a.id).join(","))}" data-oculto="${l.every((a) => OCULTAS.esta(a.id)) ? "0" : "1"}">${l.every((a) => OCULTAS.esta(a.id)) ? "Mostrar todas" : "Ocultar todas"}</button></div>
+      ${l.map((a) => `<label class="gestor-fila"><input type="checkbox" data-id="${esc(a.id)}"${OCULTAS.esta(a.id) ? "" : " checked"}> <span>${esc(a.nombre)}</span></label>`).join("")}`).join("")}
+    ${asignaturasVisibles().length ? "" : '<p class="suave">Ahora mismo no ves ninguna asignatura.</p>'}</details>`;
+  const det = caja.querySelector("details");
+  det.addEventListener("toggle", () => { try { sessionStorage.setItem("academia.gestor", det.open ? "1" : "0"); } catch (e) { /* nada */ } });
+  caja.addEventListener("change", (e) => {
+    const c = e.target.closest("input[data-id]");
+    if (!c) return;
+    OCULTAS.alternar(c.dataset.id);
+    location.reload();
+  });
+  caja.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-grupo]");
+    if (!b) return;
+    OCULTAS.poner(b.dataset.grupo.split(","), b.dataset.oculto === "1");
+    location.reload();
+  });
+}
+
 /* Pinta tarjetas con el avance guardado en este móvil. En el ordenador (CSS, desde 1000 px) las tarjetas se sustituyen por una
    tabla (ejercicios: hechas, aciertos y fallos por repasar) o un listado (teoría y cursos), que se pintan aquí mismo. */
 function pintarTarjetas(caja, lista, base) {
