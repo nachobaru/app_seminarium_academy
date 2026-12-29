@@ -26,14 +26,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema=claro]) {
     color-scheme: dark;
-    --papel: #17110f; --tarjeta: #221a17; --tinta: #efe6da; --suave: #b3a493; --borde: #3a2e28;
+    --papel: #121212; --tarjeta: #1c1c1c; --tinta: #ececec; --suave: #aaaaaa; --borde: #2e2e2e;
     --granate: #c9566a; --oro-claro: #3a2f1c; --oro-tinta: #e6cf95; --bien: #7fc893; --mal: #f08a84;
     --sombra: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .25);
   }
 }
 :root[data-tema=oscuro] {
   color-scheme: dark;
-  --papel: #17110f; --tarjeta: #221a17; --tinta: #efe6da; --suave: #b3a493; --borde: #3a2e28;
+  --papel: #121212; --tarjeta: #1c1c1c; --tinta: #ececec; --suave: #aaaaaa; --borde: #2e2e2e;
   --granate: #c9566a; --oro-claro: #3a2f1c; --oro-tinta: #e6cf95; --bien: #7fc893; --mal: #f08a84;
   --sombra: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .25);
 }
@@ -428,9 +428,9 @@ a.ch[aria-current=true] .gen { color: rgba(255, 255, 255, .82); }
    «--granate» es el color principal: aquí vale azul. Los oscuros tienen más especificidad para ganar al claro. */
 :root[data-marca=iset] { --granate: #1f4180; --granate-2: #142c58; --papel: #f4f2ec; --borde: #dcd8cc; }
 @media (prefers-color-scheme: dark) {
-  :root[data-marca=iset]:not([data-tema=claro]) { --granate: #5a86d8; --papel: #0f141d; --tarjeta: #18202d; --borde: #2a3446; }
+  :root[data-marca=iset]:not([data-tema=claro]) { --granate: #5a86d8; --papel: #121212; --tarjeta: #1c1c1c; --borde: #2e2e2e; }
 }
-:root[data-marca=iset][data-tema=oscuro] { --granate: #5a86d8; --papel: #0f141d; --tarjeta: #18202d; --borde: #2a3446; }
+:root[data-marca=iset][data-tema=oscuro] { --granate: #5a86d8; --papel: #121212; --tarjeta: #1c1c1c; --borde: #2e2e2e; }
 :root[data-marca=iset] { --cab-a: #10244a; --cab-b: #1f4180; --ico-b: #2c5199; }
 :root[data-marca=iset] header.top { background: linear-gradient(135deg, #10244a, #1f4180); }
 :root[data-marca=iset] a.ch[aria-current=true] .gen { color: #dfe7f6; }
